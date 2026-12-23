@@ -1,0 +1,58 @@
+name: HyperPull CI & Windows Release
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry & build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run full workspace unit & E2E test suite (0-warning gate)
+        run: cargo test --workspace
+
+      - name: Build optimized release workspace (core, host, cli)
+        run: cargo build --release --workspace
+
+      - name: Package Single Portable HyperPull.exe & Shareable Portable Installer (.exe)
+        shell: cmd
+        run: |
+          mkdir dist
+          set "CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          "%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll "/resource:target\release\hyperpull-core.exe,hyperpull-core.exe" "/resource:target\release\hyperpull-host.exe,hyperpull-host.exe" "/resource:target\release\hyperpull-cli.exe,hyperpull-cli.exe" "/resource:assets\hyperpull.ico,hyperpull.ico" tray\HyperPullTray.cs
+          powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' -DestinationPath 'dist\HyperPull_Chrome_Edge_Extension.zip' -Force; Compress-Archive -Path 'extension-firefox\*' -DestinationPath 'dist\HyperPull_Firefox_Extension.zip' -Force"
+          "%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull_Portable_Setup_v12.0.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:dist\HyperPull.exe,HyperPull.exe" "/resource:dist\HyperPull_Chrome_Edge_Extension.zip,extension.zip" "/resource:dist\HyperPull_Firefox_Extension.zip,extension-firefox.zip" "/resource:Uninstall_HyperPull.cmd,Uninstall_HyperPull.cmd" "/resource:assets\hyperpull.ico,hyperpull.ico" installer\HyperPullInstaller.cs
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperPull-Windows-x64
+          path: |
+            dist\HyperPull_Portable_Setup_*.exe
+            dist\HyperPull.exe
+            dist\HyperPull_Chrome_Edge_Extension.zip
+            dist\HyperPull_Firefox_Extension.zip
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist\HyperPull_Portable_Setup_*.exe
+            dist\HyperPull.exe
+            dist\HyperPull_Chrome_Edge_Extension.zip
+            dist\HyperPull_Firefox_Extension.zip

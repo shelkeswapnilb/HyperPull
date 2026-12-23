@@ -1,0 +1,31 @@
+# Changelog
+
+## [12.0.0] — 2026-12-24
+### Added
+* **Shareable Portable Installer & Uninstaller (`installer/HyperPullInstaller.cs`, `Build_Portable_Installer.cmd`):** Single-file zero-UAC Windows GUI installer (`HyperPull_Portable_Setup_v12.0.exe`) that embeds `HyperPull.exe` + Chrome/Firefox extensions, auto-installs optional CLI dependencies (`FFmpeg`, `yt-dlp`, `aria2c`) via `winget`, creates Desktop/Start Menu shortcuts, registers Native Messaging & Windows Apps Uninstaller, and supports `--uninstall`.
+* **Complete GitHub Repository Documentation Suite:** Added `docs/ARCHITECTURE.md`, `docs/HOW_TO_USE.md`, `docs/DEPENDENCIES.md`, `docs/BUILD_AND_RELEASE.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `.github/` issue & PR templates.
+
+### Fixed
+* **Browser Extension Runtime Fixes (`extension/` & `extension-firefox/`):**
+  * Fixed undefined `API_BASE` reference (`ENGINE_BASE`) in `background.js` `GET_DESKTOP_STATUS` and `OPEN_DESKTOP_DASHBOARD`.
+  * Wired popover **Intercept** checkbox (`hpInterceptEnabled`) directly into `chrome.downloads.onCreated` and enabled `Send Selected → Studio` with asset checkboxes.
+  * Consolidated `HP_SHOW_TOAST` inside the main `isExtAlive()`-guarded listener in `content.js`, completed flat Sanzo Wada Deep Indigo styling for the in-page dropdown menu (removing leftover blur/shadows/purple), added a 1-click **Ignore this domain** button in the floating pill menu, and wired 2-second Cossack Green confirmation toasts on right-click context menu clicks.
+* **GitHub Privacy & Secret-Scanner Hygiene:** Replaced local drive path placeholders and test fixture strings, strengthened `.gitignore`, and updated `.github/workflows/release.yml` to publish `HyperPull_Portable_Setup_v12.0.exe`.
+
+## [11.6.0] — 2026-12-23
+* Fixed sidebar header clipping via `flex-shrink: 0`, standardized all keycaps (`⌘N`/`⌘K`/`⌘,`), added bespoke `16×16`/`20×20` SVGs, 3-step Quick Setup sheet, searchable 7-category Settings Hub, `360×480` Sanzo Wada extension popover, and `/design-system` Component Catalog.
+
+## [11.5.0] — 2026-12-23
+* Unified 3-zone `StudioShell` across LinkGrabber, H.265/NVENC Converter, Site Grabber, Transfer Analytics, and Storage & Cleanup with resizable `320px` splitters and inline Cross-Studio Pipeline chips.
+
+## [11.4.0] — 2026-12-23
+* Refactored Left Navigation Rail into 3 scannable tiers with `More Tools` popover, Deep Indigo `⌘K` fuzzy Command & Studio Launcher, and `HYPERPULL_LAUNCHER_DIR` helper discovery.
+
+## [11.3.0] — 2026-12-23
+* Added Smart Batch URL/Checksum Modal, Expandable Torrent File-Tree, 7×24 Paintable Bandwidth Matrix, 60fps Windowed Virtualization (2,500+ rows) with GPU `scaleX()` patching, WCAG ARIA grid/roving tabindex, and 320px Sanzo Wada System-Tray Mini-Widget.
+
+## [11.2.0] — 2026-12-23
+* Complete Sanzo Wada Swiss-Grid UI overhaul (Light & Dark archival palettes, Top Telemetry Bar with dual-series SVG sparkline, high-density hover-action rows, Slide-Out Inspector Drawer with 64-block segment grid).
+
+## [11.1.1] — 2026-12-23
+* Hardened security audit (9 fixes across hooks, preview allowlist, DOM XSS, CSP/Origin headers, FTP CRLF, aria2c flags, archive symlinks, converter allowlist, and LAN token TTL), single-EXE packaging (`RuntimeExtractor`), and explicit `[ON]`/`[OFF]` System Tray toggles.

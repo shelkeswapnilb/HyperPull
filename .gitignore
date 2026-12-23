@@ -1,0 +1,34 @@
+# Rust & Packaging Build Artifacts
+/target/
+/dist/
+*.exe
+*.msi
+*.zip
+*.lnk
+
+# Runtime Databases, Session Tokens & Logs
+*.db
+*.db-wal
+*.db-shm
+*.token
+*.token.tmp
+*.log
+*.tmp
+*.part
+tray_prefs.ini
+
+# Local Secrets, Cookies & Native Host Manifests
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+cookies*.txt
+io.hyperpull.bridge*.json
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
