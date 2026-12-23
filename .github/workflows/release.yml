@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: write
+
 jobs:
   build-and-test:
     runs-on: windows-latest
@@ -14,7 +17,7 @@ jobs:
       RUSTFLAGS: "-D warnings"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -29,16 +32,62 @@ jobs:
         run: cargo build --release --workspace
 
       - name: Package Single Portable HyperPull.exe & Shareable Portable Installer (.exe)
-        shell: cmd
+        shell: pwsh
         run: |
-          mkdir dist
-          set "CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-          "%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll "/resource:target\release\hyperpull-core.exe,hyperpull-core.exe" "/resource:target\release\hyperpull-host.exe,hyperpull-host.exe" "/resource:target\release\hyperpull-cli.exe,hyperpull-cli.exe" "/resource:assets\hyperpull.ico,hyperpull.ico" tray\HyperPullTray.cs
-          powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' -DestinationPath 'dist\HyperPull_Chrome_Edge_Extension.zip' -Force; Compress-Archive -Path 'extension-firefox\*' -DestinationPath 'dist\HyperPull_Firefox_Extension.zip' -Force"
-          "%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull_Portable_Setup_v12.0.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:dist\HyperPull.exe,HyperPull.exe" "/resource:dist\HyperPull_Chrome_Edge_Extension.zip,extension.zip" "/resource:dist\HyperPull_Firefox_Extension.zip,extension-firefox.zip" "/resource:Uninstall_HyperPull.cmd,Uninstall_HyperPull.cmd" "/resource:assets\hyperpull.ico,hyperpull.ico" installer\HyperPullInstaller.cs
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+
+          $tagVer = if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME) {
+            $env:GITHUB_REF_NAME
+          } else {
+            $m = Select-String -Path "crates\hyperpull-core\Cargo.toml" -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+            "v" + $m.Matches[0].Groups[1].Value
+          }
+          $setupExe = "dist\HyperPull_Portable_Setup_$tagVer.exe"
+
+          $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull.exe" `
+            /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll `
+            "/resource:target\release\hyperpull-core.exe,hyperpull-core.exe" `
+            "/resource:target\release\hyperpull-host.exe,hyperpull-host.exe" `
+            "/resource:target\release\hyperpull-cli.exe,hyperpull-cli.exe" `
+            "/resource:assets\hyperpull.ico,hyperpull.ico" `
+            "tray\HyperPullTray.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Compress-Archive -Path "extension\*" -DestinationPath "dist\HyperPull_Chrome_Edge_Extension.zip" -Force
+          Compress-Archive -Path "extension-firefox\*" -DestinationPath "dist\HyperPull_Firefox_Extension.zip" -Force
+
+          & $csc /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:$setupExe" `
+            /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll `
+            /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+            "/resource:dist\HyperPull.exe,HyperPull.exe" `
+            "/resource:dist\HyperPull_Chrome_Edge_Extension.zip,extension.zip" `
+            "/resource:dist\HyperPull_Firefox_Extension.zip,extension-firefox.zip" `
+            "/resource:Uninstall_HyperPull.cmd,Uninstall_HyperPull.cmd" `
+            "/resource:assets\hyperpull.ico,hyperpull.ico" `
+            "installer\HyperPullInstaller.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $targets = @(
+            Get-ChildItem -Path "dist\HyperPull_Portable_Setup_*.exe"
+            Get-Item -Path "dist\HyperPull.exe"
+            Get-Item -Path "dist\HyperPull_Chrome_Edge_Extension.zip"
+            Get-Item -Path "dist\HyperPull_Firefox_Extension.zip"
+          ) | Sort-Object Name
+
+          $lines = foreach ($f in $targets) {
+            $h = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $($f.Name)"
+          }
+          $sumsPath = Join-Path (Resolve-Path "dist").Path "SHA256SUMS.txt"
+          [System.IO.File]::WriteAllText($sumsPath, (($lines -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+          Get-Content -LiteralPath $sumsPath
 
       - name: Upload Build Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: HyperPull-Windows-x64
           path: |
@@ -46,13 +95,15 @@ jobs:
             dist\HyperPull.exe
             dist\HyperPull_Chrome_Edge_Extension.zip
             dist\HyperPull_Firefox_Extension.zip
+            dist\SHA256SUMS.txt
 
       - name: Publish GitHub Release on version tag
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist\HyperPull_Portable_Setup_*.exe
             dist\HyperPull.exe
             dist\HyperPull_Chrome_Edge_Extension.zip
             dist\HyperPull_Firefox_Extension.zip
+            dist\SHA256SUMS.txt
