@@ -150,7 +150,7 @@ namespace HyperPullTray
 
     internal static class RuntimeExtractor
     {
-        public const string RuntimeVersion = "12.0.0";
+        public const string RuntimeVersion = "12.0.1";
 
         public static string EnsureRuntimeDir()
         {
@@ -634,7 +634,7 @@ namespace HyperPullTray
 
             _trayIcon = new NotifyIcon();
             _trayIcon.Icon = LoadAppIcon();
-            _trayIcon.Text = "HyperPull v12.0 - Starting...";
+            _trayIcon.Text = "HyperPull v12.0.1 - Starting...";
             _trayIcon.ContextMenuStrip = menu;
             _trayIcon.Visible = true;
             _trayIcon.DoubleClick += OnOpenDashboard;
@@ -1268,6 +1268,11 @@ namespace HyperPullTray
                 if (cmd == "--uninstall-shortcuts")
                 {
                     ShellShortcutHelper.UninstallShortcuts();
+                    return;
+                }
+                if (cmd == "--prepare-runtime")
+                {
+                    RuntimeExtractor.EnsureRuntimeDir();
                     return;
                 }
             }

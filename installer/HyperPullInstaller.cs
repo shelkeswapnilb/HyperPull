@@ -1,4 +1,4 @@
-// HyperPull v12.0 — Shareable Single-File Portable Windows Installer & Uninstaller
+// HyperPull v12.0.1 — Shareable Single-File Portable Windows Installer & Uninstaller
 // Pure C# 5.0 (compiles natively with Windows .NET Framework 4.x csc.exe — Zero external packager required!)
 // Embeds: HyperPull.exe, extension.zip, extension-firefox.zip, Uninstall_HyperPull.cmd, hyperpull.ico
 using Microsoft.Win32;
@@ -17,7 +17,7 @@ namespace HyperPullSetup
 {
     internal sealed class SetupForm : Form
     {
-        private const string AppVersion = "12.0.0";
+        private const string AppVersion = "12.0.1";
         private readonly string _installDir;
         private readonly CheckBox _chkDesktop;
         private readonly CheckBox _chkStartup;
@@ -36,7 +36,7 @@ namespace HyperPullSetup
             string localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             _installDir = Path.Combine(localApp, "HyperPull", "App");
 
-            this.Text = "HyperPull v12.0 — Portable Installer & Uninstaller";
+            this.Text = "HyperPull v12.0.1 — Portable Installer & Uninstaller";
             this.ClientSize = new Size(560, 445);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -63,7 +63,7 @@ namespace HyperPullSetup
             header.Padding = new Padding(18, 12, 18, 10);
 
             Label title = new Label();
-            title.Text = "HyperPull v12.0 — Turbo Download Studio";
+            title.Text = "HyperPull v12.0.1 — Turbo Download Studio";
             title.Font = new Font("Segoe UI", 13.5f, FontStyle.Bold);
             title.ForeColor = Color.FromArgb(248, 242, 200);
             title.AutoSize = true;
@@ -126,7 +126,7 @@ namespace HyperPullSetup
             this.Controls.Add(_logBox);
 
             _btnInstall = new Button();
-            _btnInstall.Text = "Install HyperPull v12.0";
+            _btnInstall.Text = "Install HyperPull v12.0.1";
             _btnInstall.BackColor = Color.FromArgb(0, 147, 165); // Cerulean Blue #0093A5
             _btnInstall.ForeColor = Color.FromArgb(5, 18, 48);
             _btnInstall.FlatStyle = FlatStyle.Flat;
@@ -337,7 +337,7 @@ namespace HyperPullSetup
                     KillRunningHyperPull();
                     Thread.Sleep(400);
 
-                    SetProgress(28, "Extracting HyperPull v12.0 single-EXE & companion extensions...");
+                    SetProgress(28, "Extracting HyperPull v12.0.1 single-EXE & companion extensions...");
                     Log("[2/6] Extracting application payload to " + _installDir);
                     Directory.CreateDirectory(_installDir);
                     string appExe = Path.Combine(_installDir, "HyperPull.exe");
@@ -352,7 +352,17 @@ namespace HyperPullSetup
                     Log("[OK] Extracted HyperPull.exe, Chrome/Edge MV3 extension & Firefox add-on.");
 
                     SetProgress(46, "Preparing runtime & registering Native Messaging bridges...");
-                    Log("[3/6] Registering Add/Remove Programs & Browser Native Messaging manifests...");
+                    Log("[3/6] Extracting runtime & registering Add/Remove Programs + Browser Bridges...");
+                    try
+                    {
+                        ProcessStartInfo prPsi = new ProcessStartInfo();
+                        prPsi.FileName = appExe;
+                        prPsi.Arguments = "--prepare-runtime";
+                        prPsi.UseShellExecute = false;
+                        prPsi.CreateNoWindow = true;
+                        using (Process pr = Process.Start(prPsi)) { if (pr != null) pr.WaitForExit(10000); }
+                    }
+                    catch { }
                     string localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
                     string rtDir = Path.Combine(localApp, "HyperPull", "Runtime", "v" + AppVersion);
                     string hostExe = Path.Combine(rtDir, "hyperpull-host.exe");
@@ -436,7 +446,7 @@ namespace HyperPullSetup
                         Log("[5/6] Skipped optional CLI dependencies per user selection.");
                     }
 
-                    SetProgress(100, "HyperPull v12.0 installed successfully!");
+                    SetProgress(100, "HyperPull v12.0.1 installed successfully!");
                     Log("[6/6] Installation complete! Chrome/Edge extension: " + Path.Combine(_installDir, "extension"));
                     if (doLaunch)
                     {
@@ -445,7 +455,7 @@ namespace HyperPullSetup
                         lp.WorkingDirectory = _installDir;
                         lp.UseShellExecute = true;
                         Process.Start(lp);
-                        Log("[OK] Launched HyperPull v12.0.");
+                        Log("[OK] Launched HyperPull v12.0.1.");
                     }
                 }
                 catch (Exception ex)

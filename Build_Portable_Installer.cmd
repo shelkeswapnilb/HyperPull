@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ====================================================================
-echo   HyperPull v12.0 - Build Shareable Portable Installer (.exe)
+echo   HyperPull v12.0.1 - Build Shareable Portable Installer (.exe)
 echo ====================================================================
 
 echo [1/4] Stopping any running HyperPull processes...
@@ -58,8 +58,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [4/4] Compiling shareable GUI Portable Installer dist\HyperPull_Portable_Setup_v12.0.exe...
-"%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull_Portable_Setup_v12.0.exe" ^
+echo [4/4] Compiling shareable GUI Portable Installer dist\HyperPull_Portable_Setup_v12.0.1.exe...
+"%CSC%" /nologo /optimize+ /target:winexe "/win32icon:assets\hyperpull.ico" "/out:dist\HyperPull_Portable_Setup_v12.0.1.exe" ^
     /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.dll ^
     /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll ^
     "/resource:dist\HyperPull.exe,HyperPull.exe" ^
@@ -80,7 +80,7 @@ del /F /Q "dist\extension-firefox.zip" >nul 2>&1
 echo.
 echo ====================================================================
 echo   BUILD COMPLETE! Ready to share with anyone:
-echo     - Portable Installer: dist\HyperPull_Portable_Setup_v12.0.exe
+echo     - Portable Installer: dist\HyperPull_Portable_Setup_v12.0.1.exe
 echo     - Portable App Only:  dist\HyperPull.exe
 echo ====================================================================
 pause

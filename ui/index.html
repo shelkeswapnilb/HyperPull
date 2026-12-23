@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperPull v12.0 — Universal Turbo Download Studio</title>
+  <title>HyperPull v12.0.1 — Universal Turbo Download Studio</title>
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -1005,8 +1005,9 @@
       align-items: center;
       justify-content: center;
       height: 18px;
-      min-width: 24px;
-      padding: 0 5px;
+      min-width: auto;
+      padding: 0 6px;
+      white-space: nowrap;
       border-radius: 4px;
       border: 1px solid var(--keycap-border);
       background: transparent;
@@ -1584,7 +1585,7 @@
         <div class="brand">
           <img class="brand-icon" src="/icon-192.png" alt="HyperPull" />
           <span class="brand-text">HyperPull</span>
-          <span class="brand-ver">v12.0</span>
+          <span class="brand-ver">v12.0.1</span>
         </div>
         <button class="icon-btn desktop-collapse-btn" title="Collapse / Expand Rail (Ctrl+B)" onclick="toggleCollapse()">
           <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
@@ -1597,7 +1598,7 @@
           <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="13.8" y2="13.8"/></svg>
           <span class="nav-label">Jump to studio…</span>
         </span>
-        <span class="nav-kbd">⌘K</span>
+        <span class="nav-kbd">Ctrl+K</span>
       </button>
 
       <div class="drawer-scroll">
@@ -1681,21 +1682,21 @@
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
             <span class="nav-label">LinkGrabber</span>
           </span>
-          <span class="nav-kbd">⌘2</span>
+          <span class="nav-kbd">Ctrl+2</span>
         </button>
         <button class="nav-btn" data-page="converter" title="H.265 / NVENC Media Converter (Ctrl+3)" onclick="openConverterModal()">
           <span class="nav-left">
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="8.5" rx="1.2"/><line x1="5.5" y1="13.5" x2="10.5" y2="13.5"/><line x1="8" y1="11" x2="8" y2="13.5"/></svg>
             <span class="nav-label">Media Converter</span>
           </span>
-          <span class="nav-kbd">⌘3</span>
+          <span class="nav-kbd">Ctrl+3</span>
         </button>
         <button class="nav-btn" data-page="scheduler" title="Bandwidth Scheduler &amp; Named Queues" onclick="openSchedulerPage()">
           <span class="nav-left">
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3" width="11.6" height="10.8" rx="1.4"/><line x1="5.2" y1="1.8" x2="5.2" y2="4.2"/><line x1="10.8" y1="1.8" x2="10.8" y2="4.2"/><line x1="2.2" y1="6.5" x2="13.8" y2="6.5"/></svg>
             <span class="nav-label">Queue Scheduler</span>
           </span>
-          <span class="nav-kbd">⌘S</span>
+          <span class="nav-kbd">Ctrl+S</span>
         </button>
 
         <div class="more-tools-wrap">
@@ -1714,23 +1715,23 @@
             </div>
             <button class="nav-btn" data-page="remotezip" onclick="closeMoreToolsPopover(); openRemoteZipModal()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2L13.5 5v6L8 14 2.5 11V5L8 2z"/><polyline points="2.5 5 8 8 13.5 5"/><line x1="8" y1="8" x2="8" y2="14"/></svg><span class="nav-label">Remote ZIP Picker</span></span>
-              <span class="nav-kbd">⌘4</span>
+              <span class="nav-kbd">Ctrl+4</span>
             </button>
             <button class="nav-btn" data-page="torrent" onclick="closeMoreToolsPopover(); openTorrentModal()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.2 9.5a3.8 3.8 0 1 0 7.6 0V3.2H9.8v6.3a1.8 1.8 0 1 1-3.6 0V3.2H4.2z"/></svg><span class="nav-label">Torrent / Magnet</span></span>
-              <span class="nav-kbd">⌘5</span>
+              <span class="nav-kbd">Ctrl+5</span>
             </button>
             <button class="nav-btn" data-page="metalink" onclick="closeMoreToolsPopover(); openMetalinkModal()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.8 8.8a3.2 3.2 0 0 0 4.5.3l1.7-1.7a3.2 3.2 0 0 0-4.5-4.5l-1 1"/><path d="M9.2 7.2a3.2 3.2 0 0 0-4.5-.3L3 8.6a3.2 3.2 0 0 0 4.5 4.5l1-1"/></svg><span class="nav-label">Metalink / Mirrors</span></span>
-              <span class="nav-kbd">⌘6</span>
+              <span class="nav-kbd">Ctrl+6</span>
             </button>
             <button class="nav-btn" data-page="playlist" onclick="closeMoreToolsPopover(); openPlaylistModal()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="5.5" y1="4.2" x2="13.5" y2="4.2"/><line x1="5.5" y1="8" x2="13.5" y2="8"/><line x1="5.5" y1="11.8" x2="13.5" y2="11.8"/><circle cx="2.8" cy="4.2" r="0.6" fill="currentColor"/><circle cx="2.8" cy="8" r="0.6" fill="currentColor"/><circle cx="2.8" cy="11.8" r="0.6" fill="currentColor"/></svg><span class="nav-label">Playlist / Channel</span></span>
-              <span class="nav-kbd">⌘7</span>
+              <span class="nav-kbd">Ctrl+7</span>
             </button>
             <button class="nav-btn" data-page="grabber" onclick="closeMoreToolsPopover(); openGrabberModal()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.8"/><line x1="2.2" y1="8" x2="13.8" y2="8"/><path d="M8 2.2a8.5 8.5 0 0 1 2.4 5.8A8.5 8.5 0 0 1 8 13.8 8.5 8.5 0 0 1 5.6 8 8.5 8.5 0 0 1 8 2.2z"/></svg><span class="nav-label">Site Grabber Crawler</span></span>
-              <span class="nav-kbd">⌘8</span>
+              <span class="nav-kbd">Ctrl+8</span>
             </button>
             <button class="nav-btn" data-page="rss" onclick="closeMoreToolsPopover(); openRssPage()">
               <span class="nav-left"><svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 7.5a5.5 5.5 0 0 1 5.5 5.5"/><path d="M3 3.2A9.8 9.8 0 0 1 12.8 13"/><circle cx="3.8" cy="12.2" r="0.9" fill="currentColor" stroke="none"/></svg><span class="nav-label">RSS / Atom Feeds</span></span>
@@ -1749,7 +1750,7 @@
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="13" x2="12" y2="6.5"/><line x1="8" y1="13" x2="8" y2="3"/><line x1="4" y1="13" x2="4" y2="9"/></svg>
             <span class="nav-label">Transfer Analytics</span>
           </span>
-          <span class="nav-kbd">⌘9</span>
+          <span class="nav-kbd">Ctrl+9</span>
         </button>
         <button class="nav-btn" data-page="logs" title="Live Engine Activity Log" onclick="openLogsPage()">
           <span class="nav-left">
@@ -1762,7 +1763,7 @@
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .2 1.2l.1.1a1.3 1.3 0 1 1-1.9 1.9l-.1-.1a1.1 1.1 0 0 0-1.2-.2 1.1 1.1 0 0 0-.7 1v.1a1.3 1.3 0 1 1-2.6 0v-.1a1.1 1.1 0 0 0-.7-1 1.1 1.1 0 0 0-1.2.2l-.1.1a1.3 1.3 0 1 1-1.9-1.9l.1-.1a1.1 1.1 0 0 0 .2-1.2 1.1 1.1 0 0 0-1-.7h-.1a1.3 1.3 0 1 1 0-2.6h.1a1.1 1.1 0 0 0 1-.7 1.1 1.1 0 0 0-.2-1.2l-.1-.1a1.3 1.3 0 1 1 1.9-1.9l.1.1a1.1 1.1 0 0 0 1.2.2 1.1 1.1 0 0 0 .7-1v-.1a1.3 1.3 0 1 1 2.6 0v.1a1.1 1.1 0 0 0 .7 1 1.1 1.1 0 0 0 1.2-.2l.1-.1a1.3 1.3 0 1 1 1.9 1.9l-.1.1a1.1 1.1 0 0 0-.2 1.2 1.1 1.1 0 0 0 1 .7h.1a1.3 1.3 0 1 1 0 2.6h-.1a1.1 1.1 0 0 0-1 .7z"/></svg>
             <span class="nav-label">Settings &amp; Extensions</span>
           </span>
-          <span class="nav-kbd">⌘,</span>
+          <span class="nav-kbd">Ctrl+,</span>
         </button>
 
         <div class="rail-status-bar">
@@ -1782,7 +1783,7 @@
           </button>
           <button id="openAddModalBtn" class="btn" onclick="openAddUrlModal()" title="Add URL, cURL, Magnet, or Torrent (Ctrl+N)">
             <span>+ Add URL / Torrent</span>
-            <span class="cta-kbd">⌘N</span>
+            <span class="cta-kbd">Ctrl+N</span>
           </button>
           <div class="hdr-sep"></div>
           <div class="hdr-batch">
@@ -1834,7 +1835,7 @@
           <button id="demoModeBtn" class="crumb-pill" onclick="toggleDemoQueueMode()" title="Toggle realistic 7-item simulated live queue (500ms telemetry + 64-block segments)">◎ Demo Queue</button>
           <button id="stress2500Btn" class="crumb-pill" onclick="runStressTest2500()" title="Stress-test 60fps windowed virtualization with 2,500 queued transfers">⚡ 2,500 Test</button>
           <button id="miniWidgetBtn" class="crumb-pill" onclick="toggleMiniWidgetPreview()" title="Toggle 320px System-Tray Mini-Widget popover">▣ Mini-Widget</button>
-          <button class="crumb-pill" title="Command &amp; Studio Launcher (Ctrl+K / Cmd+K)" onclick="openCommandPalette()">⌘K Studios</button>
+          <button class="crumb-pill" title="Command &amp; Studio Launcher (Ctrl+K / Cmd+K)" onclick="openCommandPalette()">Ctrl+K Studios</button>
           <button class="crumb-pill" title="Keyboard Shortcuts (?)" onclick="openShortcutsModal()">⌨ Keys</button>
           <button class="crumb-pill" title="Collapse Breadcrumb Bar (Ctrl+Shift+B)" onclick="toggleBreadcrumbBar()">▴</button>
         </div>
@@ -2035,7 +2036,7 @@
                       <input id="rtTags" type="text" placeholder="Auto Tags" />
                       <div style="display:flex;gap:5px;"><input id="rtLanes" type="number" min="0" max="64" value="0" style="width:68px;" /><button class="btn btn-sm" onclick="addRoutingRule()">+ Rule</button></div>
                     </div>
-                    <div id="routingRulesList" class="vault-list" style="max-height:110px;"></div>
+                    <div id="routingList" class="vault-list" style="max-height:110px;"></div>
                   </div>
                 </div>
               </div>
@@ -2133,6 +2134,7 @@
                       <button id="diagRunBtn" class="btn btn-ghost btn-sm" onclick="runConnectionDiagnostic()">Probe</button>
                       <button class="btn btn-ghost btn-sm" onclick="clearHostStatesNow()">Reset H2 Cache</button>
                     </div>
+                    <div id="hostStatesList" class="vault-list" style="max-height:86px;margin-top:4px;"></div>
                     <div id="diagResult" style="display:none;background:var(--bg-canvas);border:1px solid var(--border-hairline);border-radius:5px;padding:8px;font-size:11px;"></div>
                   </div>
                 </div>
@@ -2181,7 +2183,7 @@
                   <div class="set-row-ctrl">
                     <label style="display:flex;gap:5px;align-items:center;font-size:11.5px;"><input id="setDefender" type="checkbox" checked onchange="autoSaveSettingField()" /> Defender Scan</label>
                     <label style="display:flex;gap:5px;align-items:center;font-size:11.5px;"><input id="setAutoExtract" type="checkbox" onchange="autoSaveSettingField()" /> Auto-Extract</label>
-                    <label style="display:flex;gap:5px;align-items:center;font-size:11.5px;"><input id="setDeleteArc" type="checkbox" onchange="autoSaveSettingField()" /> Delete Archive</label>
+                    <label style="display:flex;gap:5px;align-items:center;font-size:11.5px;"><input id="setDeleteAfterExtract" type="checkbox" onchange="autoSaveSettingField()" /> Delete Archive</label>
                   </div>
                 </div>
                 <div class="set-row" data-set-kw="dpapi password vault site logins archive passwords cookies">
@@ -2245,7 +2247,7 @@
                     </div>
                     <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
                       <div id="lanQrWrap" class="qr-box"></div>
-                      <code id="lanUrlCode" class="mono" style="font-size:11px;">http://...</code>
+                      <div style="display:flex;flex-direction:column;gap:4px;"><code id="lanUrlCode" class="mono" style="font-size:11px;">http://...</code><code id="rpcUrlCode" class="mono" style="font-size:10.5px;color:var(--ink-secondary);">http://127.0.0.1:49217/jsonrpc</code></div>
                     </div>
                   </div>
                 </div>
@@ -4051,6 +4053,12 @@
         btn.textContent = "+ Queue Download";
       }
     }
+
+    let soundsEnabled = true;
+    let smartConfig = { enabled: false, preset: "1080p_mp4", dir: "" };
+    let searchQuery = "";
+    let sortMode = "newest";
+    const knownJobStatus = new Map();
 
     function playChime(kind) {
       if (!soundsEnabled) return;
@@ -6284,7 +6292,7 @@
             `<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--wada-cerulean)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v3a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 17 16v-3"/><polyline points="6.5 9.5 10 13 13.5 9.5"/><line x1="10" y1="3" x2="10" y2="13"/></svg>` +
             `<div class="empty-title">Drop URLs, .torrent, or .metalink files anywhere</div>` +
             `<div class="empty-sub">Zero-clutter Swiss-grid queue for <b>${escHtml(activeTitle)}</b>. Multi-threaded Turbo-TCP sockets engage automatically.</div>` +
-            `<div class="empty-kbd-row"><span><span class="nav-kbd">⌘V</span> Paste Clipboard</span><span><span class="nav-kbd">⌘N</span> Batch Add</span><span><span class="nav-kbd">⌘K</span> All Studios</span></div>` +
+            `<div class="empty-kbd-row"><span><span class="nav-kbd">Ctrl+V</span> Paste Clipboard</span><span><span class="nav-kbd">Ctrl+N</span> Batch Add</span><span><span class="nav-kbd">Ctrl+K</span> All Studios</span></div>` +
             `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">` +
             `<button class="btn btn-sm" onclick="openAddUrlModal()">+ Add URL / Torrent</button>` +
             `<button class="btn btn-ghost btn-sm" onclick="openAnalyticsModal(); setTimeout(runBandwidthBenchmarkNow, 150)">Test 100 MB Speed Benchmark</button>` +
@@ -8192,22 +8200,22 @@
 
     const COMMAND_ITEMS = [
       // Studios & Workspaces
-      { group: "Studios & Workspaces", title: "All Transfers Queue", sub: "Main high-density transfer list & live telemetry", kbd: "⌘1", run: () => navigatePage("downloads") },
-      { group: "Studios & Workspaces", title: "LinkGrabber Studio", sub: "Wildcard sequences, pre-flight check, IDM .ef2 & WebDAV browser", kbd: "⌘2", run: () => openBatchModal() },
-      { group: "Studios & Workspaces", title: "H.265 / NVENC Converter", sub: "Hardware GPU batch video & audio transcoder", kbd: "⌘3", run: () => openConverterModal() },
-      { group: "Studios & Workspaces", title: "Remote ZIP Picker", sub: "Inspect & extract individual files from remote ZIP archives", kbd: "⌘4", run: () => openRemoteZipModal() },
-      { group: "Studios & Workspaces", title: "Torrent / Magnet Studio", sub: "Hierarchical file-tree picker, priorities & aria2c DHT", kbd: "⌘5", run: () => openTorrentModal() },
-      { group: "Studios & Workspaces", title: "Metalink / Mirrors", sub: "Pool multiple mirrors & parse .meta4 XML", kbd: "⌘6", run: () => openMetalinkModal() },
-      { group: "Studios & Workspaces", title: "Playlist / Channel Downloader", sub: "Batch queue YouTube & media playlists", kbd: "⌘7", run: () => openPlaylistModal() },
-      { group: "Studios & Workspaces", title: "Site Grabber Crawler", sub: "Crawl pages & linked subpages for bulk media", kbd: "⌘8", run: () => openGrabberModal() },
-      { group: "Studios & Workspaces", title: "Transfer Analytics & Benchmark", sub: "5-min timeline, in-RAM bandwidth benchmark & CSV export", kbd: "⌘9", run: () => openAnalyticsModal() },
-      { group: "Studios & Workspaces", title: "Queue Scheduler & 7×24 Matrix", sub: "Named queues, paintable speed matrix & automation rules", kbd: "⌘S", run: () => openSchedulerPage() },
+      { group: "Studios & Workspaces", title: "All Transfers Queue", sub: "Main high-density transfer list & live telemetry", kbd: "Ctrl+1", run: () => navigatePage("downloads") },
+      { group: "Studios & Workspaces", title: "LinkGrabber Studio", sub: "Wildcard sequences, pre-flight check, IDM .ef2 & WebDAV browser", kbd: "Ctrl+2", run: () => openBatchModal() },
+      { group: "Studios & Workspaces", title: "H.265 / NVENC Converter", sub: "Hardware GPU batch video & audio transcoder", kbd: "Ctrl+3", run: () => openConverterModal() },
+      { group: "Studios & Workspaces", title: "Remote ZIP Picker", sub: "Inspect & extract individual files from remote ZIP archives", kbd: "Ctrl+4", run: () => openRemoteZipModal() },
+      { group: "Studios & Workspaces", title: "Torrent / Magnet Studio", sub: "Hierarchical file-tree picker, priorities & aria2c DHT", kbd: "Ctrl+5", run: () => openTorrentModal() },
+      { group: "Studios & Workspaces", title: "Metalink / Mirrors", sub: "Pool multiple mirrors & parse .meta4 XML", kbd: "Ctrl+6", run: () => openMetalinkModal() },
+      { group: "Studios & Workspaces", title: "Playlist / Channel Downloader", sub: "Batch queue YouTube & media playlists", kbd: "Ctrl+7", run: () => openPlaylistModal() },
+      { group: "Studios & Workspaces", title: "Site Grabber Crawler", sub: "Crawl pages & linked subpages for bulk media", kbd: "Ctrl+8", run: () => openGrabberModal() },
+      { group: "Studios & Workspaces", title: "Transfer Analytics & Benchmark", sub: "5-min timeline, in-RAM bandwidth benchmark & CSV export", kbd: "Ctrl+9", run: () => openAnalyticsModal() },
+      { group: "Studios & Workspaces", title: "Queue Scheduler & 7×24 Matrix", sub: "Named queues, paintable speed matrix & automation rules", kbd: "Ctrl+S", run: () => openSchedulerPage() },
       { group: "Studios & Workspaces", title: "RSS / Atom Feeds", sub: "Subscribe & auto-download podcasts, ISOs & torrent feeds", kbd: "", run: () => openRssPage() },
       { group: "Studios & Workspaces", title: "Storage & Cleanup", sub: "Category footprint, orphan temp cleaner, SHA-256 duplicates & .001 joiner", kbd: "", run: () => openStoragePage() },
       { group: "Studios & Workspaces", title: "Activity & Event Log", sub: "Inspect H2 fallbacks, retries, watch folder & RSS audit events", kbd: "", run: () => openLogsPage() },
 
       // Quick Actions
-      { group: "Quick Actions", title: "Paste / Add URL, cURL, or Torrent", sub: "Open Smart Add & Batch Parser modal", kbd: "⌘N", run: () => openAddUrlModal() },
+      { group: "Quick Actions", title: "Paste / Add URL, cURL, or Torrent", sub: "Open Smart Add & Batch Parser modal", kbd: "Ctrl+N", run: () => openAddUrlModal() },
       { group: "Quick Actions", title: "Pause All Downloads", sub: "Pause every active transfer cleanly", kbd: "", run: () => batchControlAction("pause-all") },
       { group: "Quick Actions", title: "Start / Resume All Downloads", sub: "Resume all paused or queued transfers", kbd: "", run: () => batchControlAction("resume-all") },
       { group: "Quick Actions", title: "Limit Speed: Quiet Mode (5 MB/s)", sub: "Apply global 5 MB/s bandwidth throttle immediately", kbd: "", run: () => applyGlobalSpeedCap(5) },
@@ -8220,13 +8228,13 @@
       { group: "Quick Actions", title: "Run 2,500-Transfer Virtualization Test", sub: "Verify locked 60fps windowed scrolling & GPU scaleX()", kbd: "", run: () => runStressTest2500() },
 
       // Settings & System
-      { group: "Settings & System", title: "Settings & Extensions", sub: "Engine lanes, yt-dlp media options, watch folder & extension ID", kbd: "⌘,", run: () => openSettings() },
+      { group: "Settings & System", title: "Settings & Extensions", sub: "Engine lanes, yt-dlp media options, watch folder & extension ID", kbd: "Ctrl+,", run: () => openSettings() },
       { group: "Settings & System", title: "Settings: Per-Host Rules & Diagnostics", sub: "Auto H2 fallback, per-domain proxy & custom headers", kbd: "", run: () => { openSettings().then(() => switchSettingsTab("rules")); } },
       { group: "Settings & System", title: "Settings: DPAPI Password & Cookie Vault", sub: "Encrypted site logins, archive passwords & Netscape cookies", kbd: "", run: () => { openSettings().then(() => switchSettingsTab("logins")); } },
       { group: "Settings & System", title: "Settings: Auto-Routing & Category Folders", sub: "Wildcard routing & per-category custom drives", kbd: "", run: () => { openSettings().then(() => switchSettingsTab("routing")); } },
       { group: "Settings & System", title: "Settings: LAN Remote, CLI & Webhooks", sub: "Mobile QR remote, webhooks & post-download commands", kbd: "", run: () => { openSettings().then(() => switchSettingsTab("remote")); } },
       { group: "Settings & System", title: "Switch Light / Dark Sanzo Wada Theme", sub: "Toggle Warm Paper archival Light & Deep Indigo Dark themes", kbd: "", run: () => toggleTheme() },
-      { group: "Settings & System", title: "Collapse / Expand Left Navigation Rail", sub: "Toggle compact icon-only sidebar", kbd: "⌘B", run: () => toggleCollapse() },
+      { group: "Settings & System", title: "Collapse / Expand Left Navigation Rail", sub: "Toggle compact icon-only sidebar", kbd: "Ctrl+B", run: () => toggleCollapse() },
       { group: "Settings & System", title: "Export Settings Backup (.json)", sub: "Download portable settings, queues & rules backup", kbd: "", run: () => exportSettingsBackup() },
       { group: "Settings & System", title: "Open Sanzo Wada Design System Catalog", sub: "Interactive token matrix, WCAG verifier & component sandbox (/design-system)", kbd: "", run: () => window.open("/design-system", "_blank") },
       { group: "Settings & System", title: "Reopen 3-Step Quick Setup Sheet", sub: "Calibrate download path, Wada theme, row density & companion", kbd: "", run: () => reopenOnboardingSheet() },
@@ -9448,9 +9456,9 @@
         const res = await fetch("/api/v1/system/check-update", { headers: authHeaders() });
         if (!res.ok) { showToast("Update check failed", "err"); return; }
         const d = await res.json();
-        showToast(d.message || "HyperPull v12.0 Gold Master is up to date ✓", "ok");
+        showToast(d.message || "HyperPull v12.0.1 Gold Master is up to date ✓", "ok");
       } catch (e) {
-        showToast("Offline — running HyperPull v12.0 Gold Master", "ok");
+        showToast("Offline — running HyperPull v12.0.1 Gold Master", "ok");
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = "🔍 Check Updates"; }
       }
@@ -10060,7 +10068,7 @@
       const fnLow = (job.filename || "").toLowerCase();
       if (fnLow.endsWith(".zip") && job.url && /^https?:\/\//i.test(job.url)) {
         openRemoteZipModal();
-        const inp = document.getElementById("rzUrl");
+        const inp = document.getElementById("rzipUrl");
         if (inp) inp.value = job.url;
         showToast(`Pipeline Handoff: "${middleTruncateFilename(job.filename, 34)}" loaded in Remote ZIP Picker ✓`, "ok");
         return;

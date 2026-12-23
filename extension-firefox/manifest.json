@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HyperPull Turbo Capture (Firefox)",
-  "version": "12.0.0",
+  "version": "12.0.1",
   "description": "Sub-15ms universal video, YouTube, stream, iframe, audio, image, GIF & 3D model capture for HyperPull.",
   "browser_specific_settings": {
     "gecko": {
@@ -15,7 +15,7 @@
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "HyperPull v12.0 \u2014 Instant Sub-15ms Capture",
+    "default_title": "HyperPull v12.0.1 \u2014 Instant Sub-15ms Capture",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",

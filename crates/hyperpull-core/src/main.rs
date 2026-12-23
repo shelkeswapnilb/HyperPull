@@ -502,8 +502,9 @@ async fn main() -> anyhow::Result<()> {
     sync_lan_remote_server(&state);
     sync_live_speed_cap(&state);
     sync_main_queue_from_settings(&state);
+    sync_native_messaging_on_startup(&state);
     prune_completed_history(&state);
-    activity_log().record("OK", "SYSTEM", "HyperPull v12.0 engine started on 127.0.0.1:49217");
+    activity_log().record("OK", "SYSTEM", "HyperPull v12.0.1 engine started on 127.0.0.1:49217");
 
     let sched_state = state.clone();
     tokio::spawn(async move {
@@ -726,7 +727,7 @@ async fn main() -> anyhow::Result<()> {
         .merge(api_routes)
         .with_state(state.clone());
 
-    println!("HyperPull v12.0 Engine Active -> http://{addr}/?token={token}");
+    println!("HyperPull v12.0.1 Engine Active -> http://{addr}/?token={token}");
 
     let shutdown_state = state.clone();
     axum::serve(listener, app)
@@ -1046,18 +1047,32 @@ async fn graceful_pause_and_flush(state: &Arc<AppState>) {
 
 fn load_registered_ext_origins() -> HashSet<String> {
     let mut set = HashSet::new();
+    let mut candidate_dirs: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            let manifest = dir.join("io.hyperpull.bridge.json");
-            if let Ok(raw) = std::fs::read_to_string(&manifest) {
-                if let Ok(val) = serde_json::from_str::<serde_json::Value>(&raw) {
-                    if let Some(arr) = val.get("allowed_origins").and_then(|v| v.as_array()) {
-                        for item in arr {
-                            if let Some(s) = item.as_str() {
-                                let norm = s.trim().trim_end_matches('/').to_ascii_lowercase();
-                                if norm.starts_with("chrome-extension://") && !norm.contains("aaaaaaaa") {
-                                    set.insert(norm);
-                                }
+            candidate_dirs.push(dir.to_path_buf());
+        }
+    }
+    if let Ok(ld) = std::env::var("HYPERPULL_LAUNCHER_DIR") {
+        let p = PathBuf::from(ld.trim());
+        if !ld.trim().is_empty() {
+            candidate_dirs.push(p);
+        }
+    }
+    if let Ok(la) = std::env::var("LOCALAPPDATA") {
+        candidate_dirs.push(PathBuf::from(&la).join(r"HyperPull\App"));
+    }
+
+    for dir in candidate_dirs {
+        let manifest = dir.join("io.hyperpull.bridge.json");
+        if let Ok(raw) = std::fs::read_to_string(&manifest) {
+            if let Ok(val) = serde_json::from_str::<serde_json::Value>(&raw) {
+                if let Some(arr) = val.get("allowed_origins").and_then(|v| v.as_array()) {
+                    for item in arr {
+                        if let Some(s) = item.as_str() {
+                            let norm = s.trim().trim_end_matches('/').to_ascii_lowercase();
+                            if norm.starts_with("chrome-extension://") && !norm.contains("aaaaaaaa") {
+                                set.insert(norm);
                             }
                         }
                     }
@@ -1066,6 +1081,47 @@ fn load_registered_ext_origins() -> HashSet<String> {
         }
     }
     set
+}
+
+/// Keeps browser Native Messaging manifests & HKCU registry keys pinned to the active version's hyperpull-host.exe.
+fn sync_native_messaging_on_startup(state: &Arc<AppState>) {
+    let mut origins: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+
+    // 1. Persisted extension_ids from SQLite settings
+    let saved_ids = state.settings.read().extension_ids.clone();
+    for raw_id in saved_ids.split(|c: char| c == ',' || c.is_whitespace()) {
+        let clean = raw_id.trim().to_ascii_lowercase();
+        if !clean.is_empty() && validate_extension_id(&clean).is_ok() {
+            let origin = format!("chrome-extension://{clean}/");
+            if seen.insert(origin.clone()) {
+                origins.push(origin);
+            }
+        }
+    }
+
+    // 2. Preserve any previously registered real extension IDs from prior manifests
+    for existing in load_registered_ext_origins() {
+        let with_slash = if existing.ends_with('/') { existing } else { format!("{existing}/") };
+        if seen.insert(with_slash.clone()) {
+            origins.push(with_slash);
+        }
+    }
+
+    if !origins.is_empty() {
+        if register_native_messaging_origins(&origins).is_ok() {
+            let mut w = state.allowed_ext_origins.write();
+            w.clear();
+            for o in &origins {
+                w.insert(o.trim_end_matches('/').to_ascii_lowercase());
+            }
+        }
+    } else {
+        // Always ensure Firefox manifest points to the active Runtime hyperpull-host.exe
+        let _ = register_native_messaging_origins(&[
+            "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".to_string(),
+        ]);
+    }
 }
 
 async fn auth_and_origin_guard(
@@ -1222,7 +1278,7 @@ async fn get_system_status(State(state): State<Arc<AppState>>) -> Json<SystemSta
     let sched_active = !s.schedule_enabled || state.scheduler_force_running.load(Ordering::Relaxed) || is_within_schedule_days_and_window(&s.schedule_days, &s.schedule_start, &s.schedule_stop);
     let (_, alt_active, active_mbps) = compute_active_speed_cap(&s);
     Json(SystemStatus {
-        version: "12.0.0",
+        version: "12.0.1",
         ffmpeg_available: media_convert::find_ffmpeg().is_some(),
         ytdlp_available: media_convert::find_ytdlp().is_some(),
         js_runtime_available: media_convert::find_js_runtime().is_some(),
@@ -4948,14 +5004,14 @@ async fn webdav_list_dir(
 }
 
 async fn check_app_update(State(state): State<Arc<AppState>>) -> Json<Value> {
-    const CURRENT: &str = "12.0.0";
+    const CURRENT: &str = "12.0.1";
     let client = state.client_h1.read().clone();
     let res = tokio::time::timeout(
         std::time::Duration::from_secs(6),
         client
             .get("https://api.github.com/repos/hyperpull-app/hyperpull/releases/latest")
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "HyperPull/12.0.0")
+            .header("User-Agent", "HyperPull/12.0.1")
             .send(),
     )
     .await;

@@ -5,7 +5,7 @@
 | Tool | Requirement | Install Command |
 |---|---|---|
 | **Rust (stable, 2021 edition)** | Required to compile `hyperpull-core`, `hyperpull-host`, and `hyperpull-cli` | `winget install Rustlang.Rustup` |
-| **Windows .NET Framework 4.x (`csc.exe`)** | Built into Windows 10/11 (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`) — compiles `HyperPull.exe` and `HyperPull_Portable_Setup_v12.0.exe` | Pre-installed on Windows |
+| **Windows .NET Framework 4.x (`csc.exe`)** | Built into Windows 10/11 (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`) — compiles `HyperPull.exe` and `HyperPull_Portable_Setup_v12.0.1.exe` | Pre-installed on Windows |
 | **PowerShell 5.1+** | Built into Windows — archives MV3 extension folders during installer packaging | Pre-installed on Windows |
 
 ## 2. Rust Crate Dependencies (`Cargo.toml`)

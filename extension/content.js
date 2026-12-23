@@ -1035,7 +1035,7 @@
     };
 
     const dlLabel = document.createElement("span");
-    dlLabel.textContent = "⚡ HyperPull v12.0 ▾";
+    dlLabel.textContent = "⚡ HyperPull v12.0.1 ▾";
     dlLabel.style.cssText = "font-weight:700;font-size:12px;cursor:pointer;";
     dlLabel.onclick = (e) => {
       if (dragMoved) {
