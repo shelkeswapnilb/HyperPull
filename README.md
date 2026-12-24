@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/hero-banner.png" alt="HyperPull v12.2.0 — Universal Turbo Download Studio" width="100%" />
+<img src="docs/screenshots/hero-banner.png" alt="HyperPull v12.2.1 — Universal Turbo Download Studio" width="100%" />
 
 <br />
 
@@ -8,7 +8,7 @@
 [![Windows CI & Release](https://img.shields.io/badge/Windows%20CI-Verified%20%C2%B7%2012--Case%20DPI%20QA-437742?style=flat-square)](https://github.com/shelkeswapnilb/HyperPull/releases/latest)
 [![CodeQL & Cargo Audit](https://img.shields.io/badge/Security-CodeQL%20v4%20%2B%20Cargo%20Audit-00978D?style=flat-square)](SECURITY.md)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-12354E?style=flat-square)](#installation--quick-start)
-[![Tests](https://img.shields.io/badge/Automated%20Tests-115%20Passing%20%C2%B7%200%20Warnings-437742?style=flat-square)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/Automated%20Tests-117%20Passing%20%C2%B7%200%20Warnings-437742?style=flat-square)](CHANGELOG.md)
 
 <p>
   <a href="#why-hyperpull-exists">Why HyperPull</a> &nbsp;·&nbsp;
@@ -145,10 +145,10 @@ flowchart LR
 ## Installation & Quick Start
 
 ### Option 1 — Portable Installer (Recommended · Zero Administrator Rights)
-1. Download **`HyperPull_Portable_Setup_v12.2.0.exe`** from the [**Latest GitHub Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
+1. Download **`HyperPull_Portable_Setup_v12.2.1.exe`** from the [**Latest GitHub Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
 2. *(Optional)* Verify the download integrity against **`SHA256SUMS.txt`** in PowerShell:
    ```powershell
-   Get-FileHash .\HyperPull_Portable_Setup_v12.2.0.exe -Algorithm SHA256
+   Get-FileHash .\HyperPull_Portable_Setup_v12.2.1.exe -Algorithm SHA256
    ```
 3. Run the installer—it installs into `%LOCALAPPDATA%\HyperPull\App` with Desktop/Start Menu shortcuts, browser extension bundles, and optional `winget` tools (`FFmpeg`, `yt-dlp`, `aria2c`).
 
@@ -167,7 +167,7 @@ flowchart LR
 | [**Dependencies & Toolchain**](docs/DEPENDENCIES.md) | Rust crates, Windows `.NET 4.x` packaging pipeline, and optional `winget` CLI integrations |
 | [**Build & Release Guide**](CHANGELOG.md) | Running the 109-test verification suite, local packaging, `--qa-audit`, and automated GitHub Releases |
 | [**Security Policy**](SECURITY.md) | Threat model, DPAPI encryption, SSRF/path-traversal protections, and private vulnerability reporting |
-| [**Changelog**](CHANGELOG.md) | Full release history from `v12.0.0` through `v12.2.0` |
+| [**Changelog**](CHANGELOG.md) | Full release history from `v12.0.0` through `v12.2.1` |
 
 ---
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [12.2.1] — 2026-12-25
+### Fixed & Added
+* **Fixed Audio Export Failure (`libmp3lame` 96 kHz error):** Added codec-aware sample-rate clamping (`clamp_sample_rate_for_format`) in `audio_studio.rs` and auto-synced `#audioSampleRate` in `ui/index.html` (MP3/M4R/M4A/Opus/OGG capped cleanly at `48 kHz`; `96 kHz` enabled for FLAC/WAV), plus `summarize_ffmpeg_error()` and compact scrollable `.toast` bounds.
+* **Choose From Local PC (`Browse…`) or Any Link (`From Link`):** Added a native Windows File Explorer picker (`POST /api/v1/audio/browse` via Win32 `comdlg32::GetOpenFileNameW`) and a direct URL/YouTube/SoundCloud audio fetcher (`POST /api/v1/audio/fetch-url`) straight inside **Music & Ringtone Studio**.
+* **Sanzo Wada Swiss-Grid Layout Polish (`ui/index.html`):** Fixed wrapped `Bass Trim` / `Treble Trim` labels via `.field-hdr`, eliminated right-pane horizontal overflow & clipped `Lyricist` input by enforcing `minmax(0, 1fr)` / `min-width: 0` / `overflow-x: hidden`, grouped the 3 ringtone presets cleanly into a 3-column row, and moved `Set In` / `Set Out` directly into the waveform audition toolbar.
+
 ## [12.2.0] — 2026-12-25
 ### Added
 * **Music & Ringtone Studio (`crates/hyperpull-core/src/audio_studio.rs`, `main.rs`, `ui/index.html` — `Ctrl+M`):**
