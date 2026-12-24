@@ -1,5 +1,14 @@
 # Changelog
 
+## [12.2.0] — 2026-12-25
+### Added
+* **Music & Ringtone Studio (`crates/hyperpull-core/src/audio_studio.rs`, `main.rs`, `ui/index.html` — `Ctrl+M`):**
+  * **Audio Cutter & Ringtone Maker:** Interactive 120-bar Sanzo Wada waveform player with HTTP `Range`-capable local audition streaming, Start/End trim controls, Fade-In/Fade-Out, and 1-click ringtone presets (`30s Ringtone`, `40s iPhone .m4r`, Android `.ogg`/`.mp3`/`.m4a`/`.opus`, lossless `.flac`/`.wav`).
+  * **Open-Source FFmpeg DSP Enhancement:** 6 mastering presets (**Studio Master EBU R128**, **Loud Ringtone -11 LUFS**, **Vocal Clarity**, **Deep Bass Punch**, **Restore/Denoise + Declick**, **Original Clean**) plus custom Bass/Treble dB sliders, FFT Denoise, Loudness Normalization, Stereo Widening, and `44.1 / 48 / 96 kHz` output.
+  * **Album Poster & Full Song Credits Editor:** Embeds cover art (`-disposition:v:0 attached_pic` for MP3 ID3v2.3, M4A, M4R, FLAC) plus **Title, Singers/Artists, Composer(s), Musicians/Instruments, Lyricist, Album, Year, Genre, Track #, Publisher, Lyrics, and Comment**.
+  * **Open-Source Metadata & Poster Scraper:** Queries **MusicBrainz (CC0)** (including `artist-rels` & `work-rels` for composers, musicians, lyricists, and vocalists), **Cover Art Archive**, and **iTunes Public Catalog** (high-res `600×600` poster upgrade) with zero API keys required.
+* **Installer & Private CI Sync:** Bundled the WinForms `ReferenceEquals` font-disposal fix in `installer/HyperPullInstaller.cs`, private-to-public release workflow (`.github/workflows/release.yml`), and `cargo-audit` CVE workflow (`.github/workflows/codeql.yml`).
+
 ## [12.1.1] — 2026-12-24
 ### Security & Hardening
 * **Least-Privilege CI/CD & CodeQL Scanning (`.github/workflows/release.yml`, `.github/workflows/codeql.yml`):** Locked default workflow permissions to `contents: read`, disabled persisted git credentials (`persist-credentials: false`), isolated `contents: write` strictly to the tag-only `publish-release` job, added `concurrency` cancellation, and enabled automated GitHub CodeQL analysis (`javascript-typescript` & `actions`).
