@@ -18,7 +18,7 @@ hex = "0.4"
 getrandom = "0.2"
 subtle = "2.6"
 uuid = { version = "1", features = ["v4"] }
-directories = "5"
+directories = "6"
 rusqlite = { version = "0.32", features = ["bundled"] }
 roxmltree = "0.20"
 flate2 = "1"
