@@ -53,7 +53,7 @@ use remote::{detect_lan_ipv4, generate_six_digit_pin, render_qr_svg, LanAuthStat
 use rss_feeds::{fetch_and_parse_feed, filter_feed_items, ParsedFeed};
 use remote_zip::{extract_remote_zip_entries, inspect_remote_zip, RemoteZipEntry, RemoteZipExtractResult, RemoteZipManifest};
 use metalink::{fetch_and_parse_metalink, parse_metalink_xml, MetalinkManifest};
-use media_convert::{convert_local_media, detect_nvenc_caps, scan_local_media_files, update_ytdlp, ConvertJobSnapshot, LocalMediaFile, NvencCaps};
+use media_convert::{convert_local_media, detect_nvenc_caps, normalize_target_format, scan_local_media_files, update_ytdlp, ConvertJobSnapshot, ConvertOptions, LocalMediaFile, NvencCaps};
 use futures_util::stream;
 use parking_lot::RwLock;
 use reqwest::Client;
@@ -430,7 +430,12 @@ struct ConvertScanResponse {
 struct StartConvertRequest {
     paths: Vec<String>,
     preset: String,
+    target_format: Option<String>,
+    video_codec: Option<String>,
+    crf: Option<u8>,
+    scale: Option<String>,
     delete_source: Option<bool>,
+    keep_smaller_original: Option<bool>,
 }
 
 #[tokio::main]
@@ -504,7 +509,7 @@ async fn main() -> anyhow::Result<()> {
     sync_main_queue_from_settings(&state);
     sync_native_messaging_on_startup(&state);
     prune_completed_history(&state);
-    activity_log().record("OK", "SYSTEM", "HyperPull v12.0.2 engine started on 127.0.0.1:49217");
+    activity_log().record("OK", "SYSTEM", "HyperPull v12.1.0 engine started on 127.0.0.1:49217");
 
     let sched_state = state.clone();
     tokio::spawn(async move {
@@ -727,7 +732,7 @@ async fn main() -> anyhow::Result<()> {
         .merge(api_routes)
         .with_state(state.clone());
 
-    println!("HyperPull v12.0.2 Engine Active -> http://{addr}/?token={token}");
+    println!("HyperPull v12.1.0 Engine Active -> http://{addr}/?token={token}");
 
     let shutdown_state = state.clone();
     axum::serve(listener, app)
@@ -1278,7 +1283,7 @@ async fn get_system_status(State(state): State<Arc<AppState>>) -> Json<SystemSta
     let sched_active = !s.schedule_enabled || state.scheduler_force_running.load(Ordering::Relaxed) || is_within_schedule_days_and_window(&s.schedule_days, &s.schedule_start, &s.schedule_stop);
     let (_, alt_active, active_mbps) = compute_active_speed_cap(&s);
     Json(SystemStatus {
-        version: "12.0.2",
+        version: "12.1.0",
         ffmpeg_available: media_convert::find_ffmpeg().is_some(),
         ytdlp_available: media_convert::find_ytdlp().is_some(),
         js_runtime_available: media_convert::find_js_runtime().is_some(),
@@ -2214,6 +2219,11 @@ async fn start_convert_jobs(
     }
     .to_string();
     let delete_source = req.delete_source.unwrap_or(false);
+    let keep_smaller_original = req.keep_smaller_original.unwrap_or(true);
+    let target_format = req.target_format.clone();
+    let video_codec = req.video_codec.clone();
+    let crf = req.crf;
+    let scale = req.scale.clone();
 
     let mut targets: Vec<PathBuf> = Vec::new();
     for raw in &req.paths {
@@ -2265,18 +2275,26 @@ async fn start_convert_jobs(
             .and_then(|n| n.to_str())
             .unwrap_or("media")
             .to_string();
+        let resolved_fmt = normalize_target_format(&preset, target_format.as_deref())
+            .unwrap_or_else(|_| "mp4".into())
+            .to_uppercase();
         let snap = ConvertJobSnapshot {
             id: id.clone(),
             input_path: strip_verbatim_prefix(&path).to_string_lossy().to_string(),
             output_path: String::new(),
             input_name: in_name,
             preset: preset.clone(),
+            target_format: resolved_fmt,
             encoder: String::new(),
             status: "Queued".into(),
             detail: "Waiting for GPU/FFmpeg slot...".into(),
             input_bytes: in_bytes,
             output_bytes: 0,
             saved_pct: 0.0,
+            progress_pct: 0.0,
+            speed_x: String::new(),
+            eta_secs: 0,
+            duration_secs: 0.0,
             elapsed_secs: 0.0,
             created_at: now_ms,
         };
@@ -2285,6 +2303,15 @@ async fn start_convert_jobs(
 
         let st = state.clone();
         let pr = preset.clone();
+        let conv_opts = ConvertOptions {
+            preset: pr.clone(),
+            target_format: target_format.clone(),
+            video_codec: video_codec.clone(),
+            crf,
+            scale: scale.clone(),
+            delete_source,
+            keep_smaller_original,
+        };
         tokio::spawn(async move {
             let Ok(_permit) = st.convert_sem.clone().acquire_owned().await else {
                 return;
@@ -2297,9 +2324,37 @@ async fn start_convert_jobs(
                 }
             }
 
-            match convert_local_media(&path, &pr, delete_source).await {
-                Ok((out_path, enc_used, secs)) => {
-                    let out_bytes = std::fs::metadata(&out_path).map(|m| m.len()).unwrap_or(0);
+            let st_prog = st.clone();
+            let id_prog = id.clone();
+            match convert_local_media(&path, &conv_opts, move |p| {
+                let mut list = st_prog.convert_jobs.write();
+                if let Some(j) = list.iter_mut().find(|x| x.id == id_prog) {
+                    j.encoder = p.encoder_label;
+                    j.progress_pct = p.progress_pct;
+                    j.speed_x = p.speed_x.clone();
+                    j.eta_secs = p.eta_secs;
+                    j.duration_secs = p.duration_secs;
+                    let spd_part = if p.speed_x.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" · {}", p.speed_x)
+                    };
+                    let eta_part = if p.eta_secs > 0 {
+                        format!(" · ETA {:02}:{:02}", p.eta_secs / 60, p.eta_secs % 60)
+                    } else {
+                        String::new()
+                    };
+                    j.detail = if p.duration_secs > 0.0 {
+                        format!("{} · {:.1}%{}{}", j.encoder, p.progress_pct, spd_part, eta_part)
+                    } else {
+                        format!("{} · {:.0}s encoded{}", j.encoder, p.out_time_secs, spd_part)
+                    };
+                }
+            })
+            .await
+            {
+                Ok(res) => {
+                    let out_bytes = std::fs::metadata(&res.output_path).map(|m| m.len()).unwrap_or(0);
                     let saved = if in_bytes > 0 {
                         (1.0 - (out_bytes as f64 / in_bytes as f64)) * 100.0
                     } else {
@@ -2307,17 +2362,29 @@ async fn start_convert_jobs(
                     };
                     let mut list = st.convert_jobs.write();
                     if let Some(j) = list.iter_mut().find(|x| x.id == id) {
-                        j.output_path = out_path.to_string_lossy().to_string();
-                        j.encoder = enc_used;
+                        j.output_path = res.output_path.to_string_lossy().to_string();
+                        j.encoder = res.encoder_used;
                         j.output_bytes = out_bytes;
                         j.saved_pct = saved;
-                        j.elapsed_secs = secs;
-                        j.status = "Completed".into();
-                        j.detail = format!(
-                            "Saved to {} ({:.1}s)",
-                            out_path.file_name().and_then(|n| n.to_str()).unwrap_or("output"),
-                            secs
-                        );
+                        j.progress_pct = 100.0;
+                        j.eta_secs = 0;
+                        j.elapsed_secs = res.elapsed_secs;
+                        if res.kept_smaller_original {
+                            j.status = "Kept Original".into();
+                            j.detail = format!(
+                                "Discarded larger {:.2} MB encode — kept smaller {:.2} MB original ({:.1}s)",
+                                res.discarded_output_bytes as f64 / 1_048_576.0,
+                                in_bytes as f64 / 1_048_576.0,
+                                res.elapsed_secs
+                            );
+                        } else {
+                            j.status = "Completed".into();
+                            j.detail = format!(
+                                "Saved to {} ({:.1}s)",
+                                res.output_path.file_name().and_then(|n| n.to_str()).unwrap_or("output"),
+                                res.elapsed_secs
+                            );
+                        }
                     }
                 }
                 Err(e) => {
@@ -5004,14 +5071,14 @@ async fn webdav_list_dir(
 }
 
 async fn check_app_update(State(state): State<Arc<AppState>>) -> Json<Value> {
-    const CURRENT: &str = "12.0.2";
+    const CURRENT: &str = "12.1.0";
     let client = state.client_h1.read().clone();
     let res = tokio::time::timeout(
         std::time::Duration::from_secs(6),
         client
             .get("https://api.github.com/repos/hyperpull-app/hyperpull/releases/latest")
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "HyperPull/12.0.2")
+            .header("User-Agent", "HyperPull/12.1.0")
             .send(),
     )
     .await;

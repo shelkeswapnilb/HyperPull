@@ -530,9 +530,16 @@ chrome.webRequest.onHeadersReceived.addListener(
 
     const ext = extractExtension(lowerUrl);
     const isMediaInitiator = details.type === "media";
-    const isHls = ct.includes("mpegurl") || ext === "m3u8";
-    const isDash = ct.includes("dash+xml") || ext === "mpd";
-    const isTs = (ext === "ts" || ext === "m2ts") && ct.includes("mp2t");
+    const isHls = ct.includes("mpegurl") || ext === "m3u8" || lowerUrl.includes(".m3u8");
+    const isDash = ct.includes("dash+xml") || ext === "mpd" || lowerUrl.includes(".mpd");
+    const isMp2tChunk = ct.includes("mp2t") || ext === "ts" || ext === "m4s" || (ext === "m4v" && lowerUrl.includes("seg"));
+    const looksLikeHlsSegment =
+      isMp2tChunk && (cl === 0 || cl < 20 * 1024 * 1024) &&
+      (/(seg|chunk|frag|part|media|hls|index|_[0-9]{2,}|-[0-9]{2,}|\.ts(\?|$)|\.m4s(\?|$))/i.test(lowerUrl) || ct.includes("mp2t"));
+    const existingTabSet = tabMediaMap.get(details.tabId);
+    const tabHasManifest = existingTabSet ? Array.from(existingTabSet.values()).some((v) => v.isManifest) : false;
+    if (looksLikeHlsSegment && (tabHasManifest || (cl > 0 && cl < 12 * 1024 * 1024))) return;
+    const isTs = (ext === "ts" || ext === "m2ts") && ct.includes("mp2t") && cl >= 20 * 1024 * 1024;
     const is3D = ct.startsWith("model/") || MODEL_3D_EXTS.has(ext);
     const isGif = (ct.includes("image/gif") || ext === "gif") && cl >= 153600;
     const isOctetVideo =
@@ -601,6 +608,13 @@ chrome.webRequest.onHeadersReceived.addListener(
         }
       }
     }
+    if (isHls || isDash) {
+      for (const [k, existing] of tabSet.entries()) {
+        if (!existing.isManifest && (existing.raw_mime === "video/mp2t" || existing.mime === "MP2T" || existing.mime === "TS Video (-> MP4)")) {
+          tabSet.delete(k);
+        }
+      }
+    }
     tabSet.set(dedupeKey, {
       url: details.url,
       mime: label,
@@ -626,6 +640,12 @@ function pushTabStreams(tabId) {
     .sort((a, b) => {
       const pDiff = kindPriority(b.kind) - kindPriority(a.kind);
       if (pDiff !== 0) return pDiff;
+      const mDiff = (b.isManifest ? 1 : 0) - (a.isManifest ? 1 : 0);
+      if (mDiff !== 0) return mDiff;
+      const hDiff = (b.height || 0) - (a.height || 0);
+      if (hDiff !== 0) return hDiff;
+      const bDiff = (b.bandwidth || 0) - (a.bandwidth || 0);
+      if (bDiff !== 0) return bDiff;
       return (b.size || 0) - (a.size || 0);
     })
     .slice(0, 16)
@@ -679,6 +699,119 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "MODIFIER_STATE") {
     bypassActive = Boolean(msg.bypass);
     sendResponse({ ok: true });
+  } else if (msg.type === "HLS_PLAYLIST_CAPTURED") {
+    const tabId = sender.tab?.id;
+    if (tabId == null || tabId < 0 || !msg.url) return;
+    if (!tabMediaMap.has(tabId)) tabMediaMap.set(tabId, new Map());
+    const tabSet = tabMediaMap.get(tabId);
+
+    for (const [k, existing] of tabSet.entries()) {
+      if (!existing.isManifest && (existing.raw_mime === "video/mp2t" || existing.mime === "MP2T" || existing.mime === "TS Video (-> MP4)")) {
+        tabSet.delete(k);
+      }
+    }
+
+    const fmtDur = (secs) => {
+      if (!secs || secs < 1) return "";
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = Math.floor(secs % 60);
+      if (h > 0) return `${h}h ${m}m`;
+      if (m > 0) return `${m}m ${s}s`;
+      return `${s}s`;
+    };
+
+    const refHdrs = { referer: msg.frameUrl || sender.tab?.url || "" };
+    if (msg.kind === "hls_master" && Array.isArray(msg.variants) && msg.variants.length > 0) {
+      tabSet.delete(buildDedupeKey(msg.url));
+      const sorted = [...msg.variants].sort((a, b) => (b.height - a.height) || (b.bandwidth - a.bandwidth));
+      for (const v of sorted.slice(0, 6)) {
+        const resTag = v.height > 0 ? `${v.height}p${v.height >= 720 ? " HD" : ""}` : "Stream";
+        const kbps = v.bandwidth > 0 ? `${Math.round(v.bandwidth / 1000)} kbps` : "";
+        const metaStr = [resTag, kbps].filter(Boolean).join(" · ");
+        for (const outExt of ["mp4", "ts"]) {
+          const vKey = `hls_${outExt}_${buildDedupeKey(v.url)}`;
+          const prev = tabSet.get(vKey);
+          const durStr = prev?.durationSecs ? fmtDur(prev.durationSecs) : "";
+          const badgeLbl = `${outExt.toUpperCase()} · ${metaStr}${durStr ? " · " + durStr : ""}`;
+          tabSet.set(vKey, {
+            url: v.url,
+            mime: badgeLbl,
+            raw_mime: "application/vnd.apple.mpegurl",
+            kind: "video",
+            category: "Video",
+            ext: outExt,
+            output_format: outExt,
+            height: v.height || 0,
+            bandwidth: v.bandwidth || 0,
+            durationSecs: prev?.durationSecs || 0,
+            size: prev?.size || 0,
+            isManifest: true,
+            headers: { ...refHdrs, ...(prev?.headers || {}) }
+          });
+        }
+      }
+      pushTabStreams(tabId);
+    } else if (msg.kind === "hls_media") {
+      const durSecs = msg.durationSecs || 0;
+      const durStr = fmtDur(durSecs);
+      let updatedVariant = false;
+      const targetKey = buildDedupeKey(msg.url);
+      for (const entry of tabSet.values()) {
+        if (entry.isManifest && (buildDedupeKey(entry.url) === targetKey || entry.durationSecs === 0)) {
+          if (durSecs > 0 && (!entry.durationSecs || buildDedupeKey(entry.url) === targetKey)) {
+            entry.durationSecs = durSecs;
+            if (entry.bandwidth > 0) {
+              entry.size = Math.round((entry.bandwidth / 8) * durSecs);
+            }
+            if (durStr && !entry.mime.includes(durStr)) {
+              entry.mime = `${entry.mime} · ${durStr}`;
+            }
+            if (buildDedupeKey(entry.url) === targetKey) updatedVariant = true;
+          }
+        }
+      }
+      if (!updatedVariant) {
+        const hasMasterVariants = Array.from(tabSet.values()).some((e) => e.isManifest && (e.height > 0 || e.bandwidth > 0));
+        if (!hasMasterVariants) {
+          for (const outExt of ["mp4", "ts"]) {
+            const mKey = `hls_${outExt}_${targetKey}`;
+            tabSet.set(mKey, {
+              url: msg.url,
+              mime: `${outExt.toUpperCase()} · HLS Stream${durStr ? " · " + durStr : ""}`,
+              raw_mime: "application/vnd.apple.mpegurl",
+              kind: "video",
+              category: "Video",
+              ext: outExt,
+              output_format: outExt,
+              height: 0,
+              bandwidth: 0,
+              durationSecs: durSecs,
+              size: 0,
+              isManifest: true,
+              headers: refHdrs
+            });
+          }
+        }
+      }
+      pushTabStreams(tabId);
+    } else if (msg.kind === "dash_manifest") {
+      const dKey = `dash_${buildDedupeKey(msg.url)}`;
+      tabSet.set(dKey, {
+        url: msg.url,
+        mime: "MP4 · MPEG-DASH Stream",
+        raw_mime: "application/dash+xml",
+        kind: "video",
+        category: "Video",
+        ext: "mp4",
+        output_format: "mp4",
+        size: 0,
+        isManifest: true,
+        headers: refHdrs
+      });
+      pushTabStreams(tabId);
+    }
+    sendResponse({ ok: true });
   } else if (msg.type === "DOM_MEDIA_FOUND") {
     const tabId = sender.tab?.id;
     if (tabId == null || tabId < 0 || !msg.url) return;
@@ -711,6 +844,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           .sort((a, b) => {
             const pDiff = kindPriority(b.kind) - kindPriority(a.kind);
             if (pDiff !== 0) return pDiff;
+            const mDiff = (b.isManifest ? 1 : 0) - (a.isManifest ? 1 : 0);
+            if (mDiff !== 0) return mDiff;
+            const hDiff = (b.height || 0) - (a.height || 0);
+            if (hDiff !== 0) return hDiff;
+            const bDiff = (b.bandwidth || 0) - (a.bandwidth || 0);
+            if (bDiff !== 0) return bDiff;
             return (b.size || 0) - (a.size || 0);
           })
           .map(({ headers, ...rest }) => rest)
@@ -737,18 +876,23 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     let matched = null;
     if (tabSet) {
       for (const entry of tabSet.values()) {
-        if (entry.url === msg.url) { matched = entry; break; }
+        if (entry.url === msg.url && (!msg.output_format || entry.ext === msg.output_format)) { matched = entry; break; }
+      }
+      if (!matched) {
+        for (const entry of tabSet.values()) {
+          if (entry.url === msg.url) { matched = entry; break; }
+        }
       }
     }
     sendDownloadToEngine({
       url: msg.url,
       audio_url: matched?.audio_url || msg.audio_url || null,
-      known_size: matched?.size > 0 && !matched?.audio_url ? matched.size : null,
+      known_size: matched?.size > 0 && !matched?.audio_url && !matched?.isManifest ? matched.size : null,
       known_mime: matched?.raw_mime || null,
-      output_format: matched?.ext || null,
+      output_format: msg.output_format || matched?.output_format || matched?.ext || null,
       filename: msg.filename || null,
       page_title: msg.page_title || sender.tab?.title || null,
-      referer: sender.tab?.url || "",
+      referer: matched?.headers?.referer || sender.tab?.url || "",
       capturedHeaders: matched?.headers || {},
       incognito: Boolean(sender.tab?.incognito),
       category: msg.category || matched?.category || null
@@ -766,7 +910,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const r = await fetch(`${ENGINE_BASE}/api/v1/downloads`, { headers: { Authorization: "Bearer " + tok } });
         if (!r.ok) { sendResponse({ connected: false, jobs: [] }); return; }
         const jobs = await r.json();
-        sendResponse({ connected: true, version: "12.0.2", jobs });
+        sendResponse({ connected: true, version: "12.1.0", jobs });
       } catch (_) {
         sendResponse({ connected: false, jobs: [] });
       }

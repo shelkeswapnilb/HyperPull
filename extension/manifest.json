@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HyperPull Turbo Capture",
-  "version": "12.0.2",
+  "version": "12.1.0",
   "description": "Sub-15ms instant YouTube player extractor, universal video/stream/iframe/audio/image/GIF/3D capture for HyperPull.",
   "icons": {
     "16": "icon16.png",
@@ -9,7 +9,7 @@
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "HyperPull v12.0.2 \u2014 Instant Sub-15ms Capture",
+    "default_title": "HyperPull v12.1.0 \u2014 Instant Sub-15ms Capture",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",
@@ -34,6 +34,18 @@
     "service_worker": "background.js"
   },
   "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "stream_bridge.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    },
     {
       "matches": [
         "https://www.youtube.com/*",

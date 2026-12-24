@@ -11,7 +11,7 @@ use crate::media_convert::{convert_audio_file, convert_ts_to_mp4, mux_dash_strea
 use crate::security::{
     apply_mark_of_the_web, check_disk_space_available, dpapi_unprotect, is_within_schedule_window,
     mark_file_sparse,
-    percent_decode, safe_destination_path,
+    percent_decode, safe_destination_path, sanitize_filename_stem,
     sanitize_headers, scan_with_defender, validate_url_ssrf, verify_file_checksum,
     DefenderScanResult,
 };
@@ -2524,7 +2524,7 @@ async fn run_download_inner(
                     if let Some(t) = html_title {
                         let cur = job.filename.lock().clone();
                         if cur.is_empty() || cur.starts_with("Resolving ") || cur == "Initializing..." {
-                            *job.filename.lock() = format!("{}.mp4", clean_page_title(&t));
+                            *job.filename.lock() = format!("{}.mp4", sanitize_filename_stem(&clean_page_title(&t)));
                         }
                     }
                     parsed_url = media_parsed;
@@ -2580,10 +2580,55 @@ async fn run_download_inner(
         .iter()
         .any(|ext| url_lower.split('?').next().unwrap_or("").ends_with(ext));
 
-    let media_type = if url_lower.contains(".m3u8") || probe.content_type.contains("mpegurl") {
-        "HLS"
-    } else if url_lower.contains(".mpd") || probe.content_type.contains("dash+xml") {
-        "DASH"
+    let known_mime_low = job
+        .known_mime
+        .as_deref()
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    let mut detected_manifest: Option<&'static str> = if url_lower.contains(".m3u8")
+        || probe.content_type.contains("mpegurl")
+        || known_mime_low.contains("mpegurl")
+    {
+        Some("HLS")
+    } else if url_lower.contains(".mpd")
+        || probe.content_type.contains("dash+xml")
+        || known_mime_low.contains("dash+xml")
+    {
+        Some("DASH")
+    } else {
+        None
+    };
+
+    if detected_manifest.is_none()
+        && probe.total_size < 512 * 1024
+        && (probe.content_type.is_empty()
+            || probe.content_type.contains("text/plain")
+            || probe.content_type.contains("octet-stream")
+            || probe.content_type.contains("xml"))
+    {
+        if let Ok(peek_resp) = client
+            .get(parsed_url.as_str())
+            .headers(headers.clone())
+            .header(reqwest::header::RANGE, "bytes=0-1023")
+            .send()
+            .await
+        {
+            if peek_resp.status().is_success() {
+                if let Ok(peek_bytes) = peek_resp.bytes().await {
+                    let head_txt = String::from_utf8_lossy(&peek_bytes);
+                    let trimmed = head_txt.trim_start_matches('\u{feff}').trim_start();
+                    if trimmed.starts_with("#EXTM3U") {
+                        detected_manifest = Some("HLS");
+                    } else if trimmed.contains("<MPD") && trimmed.contains("dash:schema:mpd") {
+                        detected_manifest = Some("DASH");
+                    }
+                }
+            }
+        }
+    }
+
+    let media_type = if let Some(m) = detected_manifest {
+        m
     } else if is_3d {
         "3D MODEL"
     } else if probe.content_type == "image/gif" || url_lower.split('?').next().unwrap_or("").ends_with(".gif") {
@@ -2652,12 +2697,18 @@ async fn run_download_inner(
                     .and_then(|r| url::Url::parse(r).ok())
                     .and_then(|u| u.host_str().map(|s| s.to_string()))
                     .unwrap_or_else(|| job.host.clone());
-                clean_page_title_with_host(t, &ref_host, None)
+                sanitize_filename_stem(&clean_page_title_with_host(t, &ref_host, None))
             })
             .filter(|s| !s.is_empty())
         {
+            let hls_want_ts = media_type == "HLS"
+                && job
+                    .output_format
+                    .as_deref()
+                    .map(|s| s.eq_ignore_ascii_case("ts"))
+                    .unwrap_or(false);
             let ext = if media_type == "HLS" || media_type == "DASH" {
-                "mp4"
+                if hls_want_ts { "ts" } else { "mp4" }
             } else {
                 Path::new(&url_leaf)
                     .extension()
@@ -2673,13 +2724,28 @@ async fn run_download_inner(
             format!("download.{}", mime_ext.unwrap_or("bin"))
         };
 
-        if (media_type == "HLS" || media_type == "DASH")
-            && !derived.to_ascii_lowercase().ends_with(".mp4")
-        {
-            derived = format!(
-                "{}.mp4",
-                derived.trim_end_matches(".m3u8").trim_end_matches(".mpd")
-            );
+        if media_type == "HLS" || media_type == "DASH" {
+            let want_ext = if media_type == "HLS"
+                && job
+                    .output_format
+                    .as_deref()
+                    .map(|s| s.eq_ignore_ascii_case("ts"))
+                    .unwrap_or(false)
+            {
+                "ts"
+            } else {
+                "mp4"
+            };
+            let suffix = format!(".{want_ext}");
+            if !derived.to_ascii_lowercase().ends_with(&suffix) {
+                let cleaned_base = derived
+                    .trim_end_matches(".m3u8")
+                    .trim_end_matches(".mpd")
+                    .trim_end_matches(".txt")
+                    .trim_end_matches(".mp4")
+                    .trim_end_matches(".ts");
+                derived = format!("{cleaned_base}.{want_ext}");
+            }
         } else {
             let cur_ext = Path::new(&derived)
                 .extension()
@@ -2688,8 +2754,20 @@ async fn run_download_inner(
                 .unwrap_or_default();
             if cur_ext.is_empty() || matches!(cur_ext.as_str(), "php" | "asp" | "aspx" | "jsp" | "cgi") {
                 let target_ext = mime_ext.unwrap_or(if job.category == "Video" { "mp4" } else if job.category == "Audio" { "mp3" } else { "bin" });
-                let stem_clean = Path::new(&derived).file_stem().and_then(|s| s.to_str()).unwrap_or(&derived);
+                let base_no_cgi = if cur_ext.is_empty() {
+                    derived.as_str()
+                } else {
+                    derived.rsplit_once('.').map(|(s, _)| s).unwrap_or(&derived)
+                };
+                let stem_clean = sanitize_filename_stem(base_no_cgi);
                 derived = format!("{stem_clean}.{target_ext}");
+            } else {
+                // Sanitize slashes inside any title-derived filename while preserving the real extension
+                if let Some((stem_part, ext_part)) = derived.rsplit_once('.') {
+                    if stem_part.contains('/') || stem_part.contains('\\') {
+                        derived = format!("{}.{ext_part}", sanitize_filename_stem(stem_part));
+                    }
+                }
             }
         }
 
@@ -4105,7 +4183,12 @@ async fn download_cached_stream_pair(
         Some(f) if !f.is_empty() && f != "auto" => f.to_string(),
         _ => pair.ext.clone(),
     };
-    let clean_title = clean_page_title(&pair.title);
+    let raw_title = if !pair.title.trim().is_empty() && pair.title.trim().to_ascii_lowercase() != "youtube" {
+        pair.title.as_str()
+    } else {
+        job.page_title.as_deref().unwrap_or("video")
+    };
+    let clean_title = sanitize_filename_stem(&clean_page_title_with_host(raw_title, "youtube.com", Some("YouTube")));
     let final_dest = safe_destination_path(target_dir, &format!("{clean_title}.{out_ext}"), true)?;
 
     {
@@ -4603,6 +4686,23 @@ mod tests {
             clean_page_title_with_host("Blender 3D Model - Free Download - AssetHub.io", "assethub.io", None),
             "Blender 3D Model"
         );
+    }
+
+    #[test]
+    fn test_video_title_with_slash_preserves_full_filename() {
+        let cleaned = sanitize_filename_stem(&clean_page_title_with_host(
+            "Champions League Highlights 2026/27 - YouTube",
+            "www.youtube.com",
+            Some("YouTube"),
+        ));
+        assert_eq!(cleaned, "Champions League Highlights 2026-27");
+        let tmp = std::env::temp_dir().join("hp_slash_title_test");
+        let dest = safe_destination_path(&tmp, &format!("{cleaned}.mkv"), false).unwrap();
+        assert_eq!(
+            dest.file_name().and_then(|s| s.to_str()),
+            Some("Champions League Highlights 2026-27.mkv")
+        );
+        let _ = std::fs::remove_dir_all(&tmp);
     }
 
     #[test]

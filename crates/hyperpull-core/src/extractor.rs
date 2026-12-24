@@ -893,6 +893,7 @@ pub async fn download_via_extractor(
         if job.cancel_flag.load(Ordering::Acquire) || job.pause_flag.load(Ordering::Acquire) {
             let _ = child.kill().await;
             let _ = child.wait().await;
+            cleanup_ytdlp_temp_files(&clean_dir, &ascii_prefix, None);
             if job.cancel_flag.load(Ordering::Acquire) {
                 return Err(anyhow!("Cancelled"));
             }
@@ -916,9 +917,9 @@ pub async fn download_via_extractor(
         }
 
         if let Some(title) = line.strip_prefix("HP_TITLE|") {
-            let t = title.trim();
-            if !t.is_empty() && t != "NA" {
-                *job.filename.lock() = t.to_string();
+            let t = sanitize_filename_stem(title.trim());
+            if !t.is_empty() && t != "NA" && t != "download" {
+                *job.filename.lock() = t.clone();
                 *job.detail.lock() = format!("Downloading: {t}");
             }
         } else if let Some(prog) = line.strip_prefix("HP_PROG|") {
@@ -988,6 +989,7 @@ pub async fn download_via_extractor(
     let status = child.wait().await?;
 
     if !status.success() {
+        cleanup_ytdlp_temp_files(&clean_dir, &ascii_prefix, None);
         let msg = if last_err.is_empty() {
             format!("yt-dlp exited with {status}")
         } else {
@@ -1037,11 +1039,35 @@ pub async fn download_via_extractor(
         }
     };
 
+    // Remove any unmerged `hp_<id>.f*.mp4/webm` fragments left behind by yt-dlp
+    cleanup_ytdlp_temp_files(&clean_dir, &ascii_prefix, Some(&final_resolved));
+
     if let Ok(meta) = std::fs::metadata(&final_resolved) {
         job.total_bytes.store(meta.len(), Ordering::Relaxed);
         job.downloaded_bytes.store(meta.len(), Ordering::Relaxed);
     }
     Ok(final_resolved)
+}
+
+/// Removes temporary `hp_<short_id>.*` yt-dlp fragments (e.g. `hp_30522447a7.f399.mp4`),
+/// optionally preserving `keep_path` when cleaning up after a completed download.
+fn cleanup_ytdlp_temp_files(dir: &Path, ascii_prefix: &str, keep_path: Option<&Path>) {
+    let prefix_dot = format!("{}.", ascii_prefix.to_ascii_lowercase());
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in rd.flatten() {
+        let p = entry.path();
+        if let Some(keep) = keep_path {
+            if p == keep {
+                continue;
+            }
+        }
+        let fname = entry.file_name().to_string_lossy().to_ascii_lowercase();
+        if fname.starts_with(&prefix_dot) && p.is_file() {
+            let _ = std::fs::remove_file(&p);
+        }
+    }
 }
 
 fn find_newest_output_file(dir: &Path, since: SystemTime) -> Option<PathBuf> {

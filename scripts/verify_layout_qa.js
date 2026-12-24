@@ -1,5 +1,5 @@
 /**
- * HyperPull v12.0.2 — Programmatic Geometric Anti-Clipping & WCAG Contrast QA Suite
+ * HyperPull v12.1.0 — Programmatic Geometric Anti-Clipping & WCAG Contrast QA Suite
  * Usage:
  *   1. Loaded automatically by installer/installer-preview.html (Ctrl+Shift+D stress harness)
  *   2. Paste into DevTools on HyperPull Dashboard (127.0.0.1:49217) or run inside Playwright/CI:

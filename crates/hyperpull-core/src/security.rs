@@ -239,7 +239,8 @@ pub fn sanitize_filename_stem(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len().min(110));
     for c in raw.chars() {
         let mapped = match c {
-            '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*' | '\0'..='\x1f' | '\x7f' => ' ',
+            '/' | '\\' => '-',
+            '<' | '>' | ':' | '"' | '|' | '?' | '*' | '\0'..='\x1f' | '\x7f' => ' ',
             '\u{2013}' | '\u{2014}' | '\u{2212}' => '-',
             '\u{2018}' | '\u{2019}' => '\'',
             '\u{201c}' | '\u{201d}' => ' ',

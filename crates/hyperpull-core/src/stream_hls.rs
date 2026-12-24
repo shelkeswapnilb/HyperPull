@@ -745,7 +745,22 @@ async fn finalize_hls_to_mp4(
     job: &Arc<DownloadJob>,
 ) -> Result<PathBuf> {
     let clean_out = strip_verbatim_prefix(output_mp4);
-    let final_path = match convert_ts_to_mp4(joined_path, &clean_out, auto_compress_ts).await {
+    let want_raw_ts = clean_out
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|e| e.eq_ignore_ascii_case("ts"))
+        .unwrap_or(false);
+    let final_path = if want_raw_ts {
+        let _ = std::fs::remove_file(&clean_out);
+        if std::fs::rename(joined_path, &clean_out).is_ok() {
+            clean_out
+        } else {
+            std::fs::copy(joined_path, &clean_out)?;
+            let _ = std::fs::remove_file(joined_path);
+            clean_out
+        }
+    } else {
+        match convert_ts_to_mp4(joined_path, &clean_out, auto_compress_ts).await {
         Ok(mp4_path) => {
             let _ = std::fs::remove_file(joined_path);
             mp4_path
@@ -755,6 +770,7 @@ async fn finalize_hls_to_mp4(
             let _ = std::fs::rename(joined_path, &fallback);
             fallback
         }
+    }
     };
 
     if let Ok(meta) = std::fs::metadata(&final_path) {

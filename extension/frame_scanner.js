@@ -1,6 +1,6 @@
 (() => {
   const reported = new Set();
-  const MEDIA_URL_RE = /\.(mp4|m3u8|mpd|webm|mkv|mov|ts|m4s|mp3|m4a|flac|ogg|opus|glb|gltf|obj|fbx|stl|usdz)(\?|$)/i;
+  const MEDIA_URL_RE = /\.(mp4|m3u8|mpd|webm|mkv|mov|mp3|m4a|flac|ogg|opus|glb|gltf|obj|fbx|stl|usdz)(\?|$)/i;
   const PHP_STREAM_RE = /(remote_control\.php|get_file|stream\.php|video\.php|download\.php|play\.php|media\.php)/i;
   let dead = false;
   let pollTimer = null;
@@ -82,6 +82,22 @@
       }
     } catch (_) {}
   }
+
+
+  window.addEventListener("message", (ev) => {
+    if (!isAlive() || ev.source !== window || !ev.data || ev.data.source !== "HP_STREAM_BRIDGE") return;
+    try {
+      chrome.runtime.sendMessage({
+        type: "HLS_PLAYLIST_CAPTURED",
+        kind: ev.data.kind,
+        url: ev.data.url,
+        frameUrl: ev.data.frameUrl || location.href,
+        variants: ev.data.variants || [],
+        durationSecs: ev.data.durationSecs || 0,
+        segCount: ev.data.segCount || 0
+      }, () => { void chrome.runtime.lastError; });
+    } catch (_) {}
+  });
 
   scanFrame();
   obs = new MutationObserver(() => scanFrame());

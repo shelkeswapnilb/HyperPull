@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperPull v12.0.2 — Universal Turbo Download Studio</title>
+  <title>HyperPull v12.1.0 — Universal Turbo Download Studio</title>
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -97,7 +97,7 @@
       --warn: var(--state-warn-text);
       --err: var(--state-err-text);
       --cyan: var(--wada-vandar-blue);
-      --drawer-w: 236px;
+      --drawer-w: 256px;
       --inspector-w: 368px;
       --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
@@ -160,6 +160,40 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
     html, body { height: 100%; overflow: hidden; background: var(--bg-canvas); color: var(--ink-primary); line-height: 1.45; -webkit-font-smoothing: antialiased; }
     .mono, .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
+
+    * { scrollbar-width: thin; scrollbar-color: var(--border-hairline) var(--bg-canvas); }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    *::-webkit-scrollbar-thumb { background: var(--border-hairline); border-radius: 3px; }
+    *::-webkit-scrollbar-thumb:hover { background: var(--wada-cerulean); }
+
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      padding: 0;
+      border-radius: 3px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-input);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background 110ms ease, border-color 110ms ease;
+    }
+    input[type="checkbox"]:hover { border-color: var(--wada-cerulean); }
+    input[type="checkbox"]:checked { background: var(--wada-cerulean); border-color: var(--wada-cerulean); }
+    input[type="checkbox"]:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--wada-sulphur);
+      border-bottom: 2px solid var(--wada-sulphur);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
 
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--focus-ring);
@@ -257,7 +291,7 @@
     }
     .hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .hdr-sep { width: 1px; height: 22px; background: var(--border-hairline); flex-shrink: 0; }
-    .hdr-batch { display: flex; align-items: center; gap: 4px; }
+    .hdr-batch { display: flex; align-items: center; gap: 8px; }
     .hdr-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .spark-module {
@@ -378,14 +412,14 @@
     .toggle-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 34px; line-height: 1.45; white-space: nowrap; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-input); font-size: 12px; cursor: pointer; user-select: none; color: var(--ink-primary); }
 
     /* ================= COLLAPSIBLE BREADCRUMB BAR ================= */
-    .crumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 16px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); font-size: 11.5px; min-height: 32px; flex-shrink: 0; }
+    .crumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 20px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); font-size: 11.5px; line-height: 1.45; min-height: 36px; flex-shrink: 0; }
     .crumb-trail { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; }
     .crumb-link { background: none; border: none; color: var(--ink-secondary); font: inherit; font-weight: 600; cursor: pointer; padding: 2px 5px; border-radius: 4px; }
     .crumb-link:hover { background: var(--bg-hover); color: var(--ink-primary); }
     .crumb-link.current { color: var(--ink-primary); cursor: default; pointer-events: none; }
     .crumb-sep { color: var(--ink-secondary); opacity: 0.55; user-select: none; }
-    .crumb-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .crumb-pill { background: var(--bg-surface); border: 1px solid var(--border-hairline); color: var(--ink-secondary); font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .crumb-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .crumb-pill { background: var(--bg-surface); border: 1px solid var(--border-hairline); color: var(--ink-secondary); font-size: 11px; font-weight: 600; line-height: 1.45; white-space: nowrap; padding: 4px 9px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .crumb-pill:hover { border-color: var(--ink-secondary); color: var(--ink-primary); background: var(--bg-hover); }
     .crumb-bar.collapsed { padding: 2px 16px; min-height: 20px; justify-content: center; }
     .crumb-bar.collapsed .crumb-trail, .crumb-bar.collapsed .crumb-hide-group { display: none; }
@@ -401,7 +435,7 @@
     #pageDownloads { overflow: hidden; }
 
     .sub-toolbar {
-      padding: 7px 16px;
+      padding: 10px 20px;
       border-bottom: 1px solid var(--border-hairline);
       background: var(--bg-canvas);
       display: flex;
@@ -442,8 +476,8 @@
       grid-template-columns: 54px minmax(0, 1fr) 152px;
       align-items: center;
       gap: 12px;
-      padding: 10px 16px;
-      min-height: 68px;
+      padding: 12px 20px;
+      min-height: 76px;
       border-bottom: 1px solid var(--border-hairline);
       border-left: 3px solid transparent;
       background: var(--bg-canvas);
@@ -1301,7 +1335,7 @@
       min-width: 240px;
       max-width: 480px;
       background: var(--bg-surface);
-      padding: 14px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1334,7 +1368,7 @@
       flex: 1;
       min-width: 0;
       overflow-y: auto;
-      padding: 14px 16px;
+      padding: 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1597,7 +1631,7 @@
         <div class="brand">
           <img class="brand-icon" src="/icon-192.png" alt="HyperPull" />
           <span class="brand-text">HyperPull</span>
-          <span class="brand-ver">v12.0.2</span>
+          <span class="brand-ver">v12.1.0</span>
         </div>
         <button class="icon-btn desktop-collapse-btn" title="Collapse / Expand Rail (Ctrl+B)" onclick="toggleCollapse()">
           <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
@@ -1897,7 +1931,7 @@
         <div id="onboardingSheet" class="onboard-sheet" role="region" aria-label="First-Run Quick Setup">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:12.5px;">Quick Setup (v12.0)</strong>
+              <strong style="font-size:12.5px;">Quick Setup (v12.1.0)</strong>
               <div class="onboard-steps">
                 <button type="button" id="obStepBtn1" class="onboard-step-pill active" onclick="setOnboardingStep(1)">1. Folder &amp; Sort</button>
                 <button type="button" id="obStepBtn2" class="onboard-step-pill" onclick="setOnboardingStep(2)">2. Theme &amp; Density</button>
@@ -2428,6 +2462,57 @@
                 </select>
               </div>
 
+              <div class="row2">
+                <div class="field">Target Format (All Video &amp; Audio)
+                  <select id="convTargetFormat" onchange="updateConvCompressionEstimate()">
+                    <optgroup label="Video Formats">
+                      <option value="mp4" selected>MP4 (.mp4)</option>
+                      <option value="mkv">Matroska (.mkv)</option>
+                      <option value="webm">WebM (.webm)</option>
+                      <option value="mov">QuickTime (.mov)</option>
+                      <option value="avi">AVI (.avi)</option>
+                      <option value="ts">MPEG-TS (.ts)</option>
+                      <option value="flv">Flash Video (.flv)</option>
+                      <option value="wmv">Windows Media (.wmv)</option>
+                      <option value="m4v">Apple M4V (.m4v)</option>
+                      <option value="ogv">Ogg Video (.ogv)</option>
+                      <option value="3gp">Mobile 3GP (.3gp)</option>
+                      <option value="gif">Animated GIF (.gif)</option>
+                    </optgroup>
+                    <optgroup label="Audio Formats">
+                      <option value="mp3">MP3 (320k VBR)</option>
+                      <option value="flac">FLAC (Lossless)</option>
+                      <option value="wav">WAV (PCM Lossless)</option>
+                      <option value="m4a">M4A / AAC (256k)</option>
+                      <option value="opus">Opus (192k)</option>
+                      <option value="ogg">OGG Vorbis</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="field">Video Codec
+                  <select id="convVideoCodec" onchange="updateConvCompressionEstimate()">
+                    <option value="auto" selected>Auto (Best for Format)</option>
+                    <option value="copy">Lossless Stream Copy (0% re-encode)</option>
+                    <option value="hevc">H.265 / HEVC (NVENC GPU)</option>
+                    <option value="h264">H.264 / AVC (NVENC GPU)</option>
+                    <option value="av1">AV1 (NVENC / SVT-AV1)</option>
+                    <option value="vp9">VP9 (WebM)</option>
+                    <option value="mpeg4">MPEG-4 (AVI / Legacy)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">Resolution Scale
+                <select id="convScale" onchange="updateConvCompressionEstimate()">
+                  <option value="original" selected>Keep Original Resolution</option>
+                  <option value="2160p">4K UHD (2160p)</option>
+                  <option value="1440p">QHD (1440p)</option>
+                  <option value="1080p">Full HD (1080p)</option>
+                  <option value="720p">HD (720p)</option>
+                  <option value="480p">SD (480p)</option>
+                </select>
+              </div>
+
               <div class="field">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span>Quality (CRF / CQ)</span>
@@ -2449,6 +2534,9 @@
 
               <label style="display:flex;gap:7px;align-items:center;font-size:12px;color:var(--ink-primary);">
                 <input id="convDeleteSrc" type="checkbox" /> Delete original after verified encode
+              </label>
+              <label style="display:flex;gap:7px;align-items:center;font-size:12px;color:var(--ink-primary);" title="Automatically discards bloated H.265/H.264 re-encodes when the output is larger than the original file">
+                <input id="convKeepSmaller" type="checkbox" checked /> Keep smaller original if encode is larger
               </label>
             </div>
 
@@ -3268,7 +3356,7 @@
       <h3>🔐 HyperPull LAN Remote</h3>
       <div style="font-size:12.5px;color:var(--muted);">Enter the 6-digit PIN shown in HyperPull Desktop → Settings → Remote, CLI & Torrent.</div>
       <input id="lanPinInput" type="password" inputmode="numeric" placeholder="6-digit PIN" style="text-align:center;font-size:20px;letter-spacing:0.25em;padding:10px;" onkeydown="if(event.key==='Enter')submitLanPin()" />
-      <div id="lanPinErr" style="font-size:12px;color:#f87171;min-height:16px;"></div>
+      <div id="lanPinErr" style="font-size:12px;color:var(--state-err-text);min-height:16px;"></div>
       <button class="btn" style="width:100%;" onclick="submitLanPin()">Connect to HyperPull</button>
     </div>
   </div>
@@ -6746,7 +6834,7 @@
       await scanLocalMedia();
       await refreshConvertJobs();
       if (convPollTimer) clearInterval(convPollTimer);
-      convPollTimer = setInterval(refreshConvertJobs, 1000);
+      convPollTimer = setInterval(refreshConvertJobs, 500);
     }
 
     async function scanLocalMedia() {
@@ -6797,7 +6885,7 @@
           list.appendChild(row);
         }
       } catch (e) {
-        list.innerHTML = `<div style="font-size:12px;color:#f87171;padding:8px;">Scan error: ${escHtml(e.message)}</div>`;
+        list.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:8px;">Scan error: ${escHtml(e.message)}</div>`;
       }
     }
 
@@ -6815,11 +6903,16 @@
         return;
       }
       const preset = document.getElementById("convPreset").value;
+      const target_format = document.getElementById("convTargetFormat")?.value || "mp4";
+      const video_codec = document.getElementById("convVideoCodec")?.value || "auto";
+      const crf = parseInt(document.getElementById("convCrfSlider")?.value || "24", 10);
+      const scale = document.getElementById("convScale")?.value || "original";
       const delete_source = document.getElementById("convDeleteSrc").checked;
+      const keep_smaller_original = Boolean(document.getElementById("convKeepSmaller")?.checked);
       const res = await fetch("/api/v1/convert/start", {
         method: "POST",
         headers: authHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ paths, preset, delete_source })
+        body: JSON.stringify({ paths, preset, target_format, video_codec, crf, scale, delete_source, keep_smaller_original })
       });
       if (res.ok) {
         document.getElementById("convManualPaths").value = "";
@@ -6843,28 +6936,76 @@
           box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">No local conversions queued yet.</div>';
           return;
         }
+        const fmtConvEta = (secs) => {
+          if (!secs || secs <= 0) return "";
+          const h = Math.floor(secs / 3600);
+          const m = Math.floor((secs % 3600) / 60);
+          const s = Math.floor(secs % 60);
+          return h > 0
+            ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+            : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        };
+
         for (const j of rows) {
-          const div = document.createElement("div");
-          div.className = "vault-row";
-          const left = document.createElement("div");
-          left.style.cssText = "display:flex;flex-direction:column;gap:2px;min-width:0;";
+          const isDone = j.status === "Completed" || j.status === "Kept Original";
+          const isErr = j.status === "Error";
+          const isActive = j.status === "Converting";
+          const pct = isDone ? 100 : Math.max(0, Math.min(100, Number(j.progress_pct || 0)));
+
+          const card = document.createElement("div");
+          card.style.cssText = "display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:6px;background:var(--bg-canvas);border:1px solid var(--border-hairline);";
+
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;";
+
+          const titleWrap = document.createElement("div");
+          titleWrap.style.cssText = "display:flex;align-items:center;gap:8px;min-width:0;flex:1;";
           const t = document.createElement("div");
-          t.style.fontWeight = "600";
-          t.textContent = `${j.input_name}  [${j.preset}]`;
+          t.style.cssText = "font-weight:600;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+          t.textContent = j.input_name;
+          const fmtPill = document.createElement("span");
+          fmtPill.className = "ft-badge";
+          fmtPill.textContent = j.target_format || (j.preset || "MP4").toUpperCase();
+          titleWrap.append(t, fmtPill);
+
+          const rightMeta = document.createElement("div");
+          rightMeta.style.cssText = "display:flex;align-items:center;gap:8px;flex-shrink:0;";
+          const pctEl = document.createElement("span");
+          pctEl.className = "mono";
+          pctEl.style.cssText = `font-size:11.5px;font-weight:700;color:${isErr ? "var(--state-err-text)" : isDone ? "var(--wada-benzol-green)" : "var(--wada-cerulean)"};`;
+          pctEl.textContent = isErr ? "ERR" : `${pct.toFixed(1)}%`;
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + (isDone ? "ok" : isErr ? "err" : "warn");
+          badge.textContent = j.status;
+          rightMeta.append(pctEl, badge);
+          top.append(titleWrap, rightMeta);
+
+          const track = document.createElement("div");
+          track.style.cssText = "width:100%;height:6px;border-radius:3px;background:var(--bg-input);border:1px solid var(--border-hairline);overflow:hidden;";
+          const fill = document.createElement("div");
+          const fillColor = isErr ? "var(--state-err-fill)" : isDone ? "var(--wada-cossack-green)" : "var(--wada-cerulean)";
+          fill.style.cssText = `height:100%;width:${pct.toFixed(1)}%;background:${fillColor};transition:width 180ms linear,background 180ms ease;`;
+          track.appendChild(fill);
+
           const sub = document.createElement("div");
-          sub.style.cssText = "font-size:11px;color:var(--muted);";
+          sub.className = "mono";
+          sub.style.cssText = "font-size:11px;color:var(--ink-secondary);line-height:1.45;";
           if (j.status === "Completed") {
             const pctStr = j.saved_pct >= 0 ? `-${j.saved_pct.toFixed(1)}% smaller` : `+${Math.abs(j.saved_pct).toFixed(1)}%`;
-            sub.textContent = `${j.encoder} • ${fmtBytes(j.input_bytes)} -> ${fmtBytes(j.output_bytes)} (${pctStr}) • ${j.elapsed_secs.toFixed(1)}s`;
+            sub.textContent = `${j.encoder} · ${fmtBytes(j.input_bytes)} -> ${fmtBytes(j.output_bytes)} (${pctStr}) · ${j.elapsed_secs.toFixed(1)}s`;
+          } else if (isActive) {
+            const bits = [j.encoder || "FFmpeg"];
+            if (j.speed_x) bits.push(j.speed_x);
+            if (j.eta_secs > 0) bits.push(`ETA ${fmtConvEta(j.eta_secs)}`);
+            if (j.duration_secs > 0) bits.push(`Duration ${fmtConvEta(j.duration_secs)}`);
+            sub.textContent = bits.join(" · ");
           } else {
             sub.textContent = j.detail;
           }
-          left.append(t, sub);
-          const badge = document.createElement("span");
-          badge.className = "badge " + (j.status === "Completed" ? "ok" : j.status === "Error" ? "err" : "warn");
-          badge.textContent = j.status;
-          div.append(left, badge);
-          box.appendChild(div);
+
+          card.append(top, track, sub);
+          box.appendChild(card);
         }
       } catch (_) {}
     }
@@ -6914,7 +7055,7 @@
           })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">Crawl failed: ${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">Crawl failed: ${escHtml(await res.text())}</div>`;
           return;
         }
         const data = await res.json();
@@ -6952,7 +7093,7 @@
         });
         updateGrabSelectedCount();
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Crawl Site";
@@ -7078,7 +7219,7 @@
           body: JSON.stringify({ url })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">${escHtml(await res.text())}</div>`;
           return;
         }
         currentRzip = await res.json();
@@ -7086,7 +7227,7 @@
           `${currentRzip.archive_name} • Archive: ${fmtBytes(currentRzip.archive_size)} • ${currentRzip.entry_count} files (${fmtBytes(currentRzip.total_uncompressed)} unpacked)`;
         renderRemoteZipEntries();
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Inspect ZIP";
@@ -7251,7 +7392,7 @@
           })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">${escHtml(await res.text())}</div>`;
           return;
         }
         const data = await res.json();
@@ -7297,7 +7438,7 @@
         }
         updateLgQueueBtn();
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Pre-Flight Check Online & Sizes";
@@ -7431,7 +7572,7 @@
           body: JSON.stringify({ url: url || null, xml: xml || null })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">${escHtml(await res.text())}</div>`;
           return;
         }
         currentMetalink = await res.json();
@@ -7480,7 +7621,7 @@
           box.appendChild(row);
         }
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Parse Metalink";
@@ -7543,7 +7684,7 @@
           body: JSON.stringify({ url })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">${escHtml(await res.text())}</div>`;
           return;
         }
         currentPlaylist = await res.json();
@@ -7551,7 +7692,7 @@
         for (const e of currentPlaylist.entries) selectedPlIndices.add(e.index);
         renderPlaylistEntries();
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:12px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:12px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Scan Playlist";
@@ -8045,8 +8186,8 @@
         const lbl = String(r[labelKey] || "Other").slice(0, 28).replace(/[<>&]/g, "");
         const valStr = `${fmtBytes(r.total_bytes || 0)} (${r.count})`;
         svg += `<text x="2" y="${y + 12}" fill="currentColor" font-size="11.5" font-weight="600">${lbl}</text>`;
-        svg += `<text x="458" y="${y + 12}" text-anchor="end" fill="#94a3b8" font-size="11">${valStr}</text>`;
-        svg += `<rect x="2" y="${y + 19}" width="456" height="8" rx="4" fill="rgba(148,163,184,0.16)" />`;
+        svg += `<text x="458" y="${y + 12}" text-anchor="end" fill="var(--ink-secondary)" font-family="var(--font-mono)" style="font-variant-numeric:tabular-nums" font-size="11">${valStr}</text>`;
+        svg += `<rect x="2" y="${y + 19}" width="456" height="8" rx="4" fill="var(--border-hairline)" />`;
         svg += `<rect x="2" y="${y + 19}" width="${barW}" height="8" rx="4" fill="${col}" />`;
       });
       svg += "</svg>";
@@ -8446,7 +8587,7 @@
           })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">${escHtml(await res.text())}</div>`;
           return;
         }
         const d = await res.json();
@@ -8481,7 +8622,7 @@
           box.appendChild(row);
         }
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "🔍 Preview Matching Items";
@@ -9314,7 +9455,7 @@
           body: JSON.stringify({ manifest })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">${escHtml(await res.text())}</div>`;
           return;
         }
         const d = await res.json();
@@ -9333,7 +9474,7 @@
         }
         refresh();
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "✓ Verify Manifest";
@@ -9366,7 +9507,7 @@
           })
         });
         if (!res.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">${escHtml(await res.text())}</div>`;
+          box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">${escHtml(await res.text())}</div>`;
           return;
         }
         const d = await res.json();
@@ -9405,7 +9546,7 @@
           box.appendChild(row);
         }
       } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:#f87171;padding:10px;">Error: ${escHtml(e.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--state-err-text);padding:10px;">Error: ${escHtml(e.message)}</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "☁ Browse WebDAV Folder";
@@ -9468,9 +9609,9 @@
         const res = await fetch("/api/v1/system/check-update", { headers: authHeaders() });
         if (!res.ok) { showToast("Update check failed", "err"); return; }
         const d = await res.json();
-        showToast(d.message || "HyperPull v12.0.2 Gold Master is up to date ✓", "ok");
+        showToast(d.message || "HyperPull v12.1.0 Gold Master is up to date ✓", "ok");
       } catch (e) {
-        showToast("Offline — running HyperPull v12.0.2 Gold Master", "ok");
+        showToast("Offline — running HyperPull v12.1.0 Gold Master", "ok");
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = "🔍 Check Updates"; }
       }
@@ -9852,6 +9993,15 @@
       if (btn) btn.classList.add("active");
       const sel = document.getElementById("convPreset");
       if (sel) sel.value = preset;
+      const fmtSel = document.getElementById("convTargetFormat");
+      const codSel = document.getElementById("convVideoCodec");
+      if (fmtSel && codSel) {
+        if (preset === "hevc_compact" || preset === "hevc_ultra") { fmtSel.value = "mp4"; codSel.value = "hevc"; }
+        else if (preset === "h264_compat") { fmtSel.value = "mp4"; codSel.value = "h264"; }
+        else if (preset === "remux_mp4") { fmtSel.value = "mp4"; codSel.value = "copy"; }
+        else if (preset === "audio_mp3") { fmtSel.value = "mp3"; codSel.value = "auto"; }
+        else if (preset === "audio_flac") { fmtSel.value = "flac"; codSel.value = "auto"; }
+      }
       updateConvCompressionEstimate();
     }
 
@@ -9873,6 +10023,8 @@
 
     function updateConvCompressionEstimate() {
       const preset = document.getElementById("convPreset")?.value || "hevc_compact";
+      const tgtFmt = document.getElementById("convTargetFormat")?.value || "mp4";
+      const vidCod = document.getElementById("convVideoCodec")?.value || "auto";
       const cq = parseInt(document.getElementById("convCrfSlider")?.value || "24", 10);
       let inputBytes = 0;
       let count = 0;
@@ -9892,9 +10044,9 @@
       }
 
       let ratio = 0.28;
-      if (preset === "remux_mp4") ratio = 0.99;
-      else if (preset === "audio_mp3") ratio = 0.06;
-      else if (preset === "audio_flac") ratio = 0.22;
+      if (vidCod === "copy" || preset === "remux_mp4") ratio = 0.99;
+      else if (["mp3", "m4a", "opus", "ogg"].includes(tgtFmt) || preset === "audio_mp3") ratio = 0.06;
+      else if (["flac", "wav"].includes(tgtFmt) || preset === "audio_flac") ratio = 0.22;
       else if (preset === "h264_compat") ratio = Math.min(0.82, Math.max(0.28, 0.54 - (cq - 23) * 0.025));
       else if (preset === "hevc_ultra") ratio = Math.min(0.45, Math.max(0.14, 0.24 - (cq - 28) * 0.015));
       else ratio = Math.min(0.62, Math.max(0.18, 0.30 - (cq - 24) * 0.02));

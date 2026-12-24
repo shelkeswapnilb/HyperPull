@@ -526,7 +526,7 @@
         if (rect.width === 0 || rect.height === 0) continue;
 
         const txt = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
-        if (txt.length < 3 || txt.length > 180) continue;
+        if (txt.length < 3 || txt.length > 180 || /^\d+$/.test(txt)) continue;
         const flat = normAlnum(txt);
         if (!flat) continue;
 
@@ -1028,14 +1028,14 @@
     const grip = document.createElement("span");
     grip.textContent = "⋮⋮";
     grip.title = "Drag anywhere to move (saved for this site & synced across tabs). Double-click to reset.";
-    grip.style.cssText = "color:#94a3b8;font-size:13px;letter-spacing:-2px;padding:0 3px;cursor:grab;line-height:1;";
+    grip.style.cssText = "color:rgba(188,228,229,0.75);font-size:13px;letter-spacing:-2px;padding:0 4px;cursor:grab;line-height:1.45;";
     grip.ondblclick = (e) => {
       e.stopPropagation();
       resetCurrentSitePosition();
     };
 
     const dlLabel = document.createElement("span");
-    dlLabel.textContent = "⚡ HyperPull v12.0.2 ▾";
+    dlLabel.textContent = "⚡ HyperPull v12.1.0 ▾";
     dlLabel.style.cssText = "font-weight:700;font-size:12px;cursor:pointer;";
     dlLabel.onclick = (e) => {
       if (dragMoved) {
@@ -1056,7 +1056,7 @@
     closeBtn.textContent = "×";
     closeBtn.setAttribute("data-hp-close", "1");
     closeBtn.title = "Hide on this page";
-    closeBtn.style.cssText = "background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;padding:0 2px;line-height:1;";
+    closeBtn.style.cssText = "background:none;border:none;color:rgba(188,228,229,0.75);cursor:pointer;font-size:15px;padding:2px 4px;line-height:1.45;";
     closeBtn.onclick = (e) => {
       e.stopPropagation();
       dismissedForUrl = location.href;
@@ -1082,9 +1082,11 @@
         width: "360px",
         maxHeight: "400px",
         overflowY: "auto",
+        scrollbarWidth: "thin",
+        scrollbarColor: "#2D3F4B #051230",
         display: "flex",
         flexDirection: "column",
-        gap: "5px"
+        gap: "8px"
       });
 
 
@@ -1120,10 +1122,10 @@
               const ms = Math.max(1, Math.round(performance.now() - t0));
               if (r && r.ok) {
                 smBtn.textContent = `⚡ Smart Pull Started (${ms} ms) ✓`;
-                smBtn.style.background = "#065f46";
+                smBtn.style.background = "#437742";
               } else {
                 smBtn.textContent = "Error: " + (r?.error || "Bridge");
-                smBtn.style.background = "#7f1d1d";
+                smBtn.style.background = "#D96629";
               }
             }
           );
@@ -1135,33 +1137,33 @@
       if (sniffedStreams.length > 0) {
         const sep = document.createElement("div");
         sep.textContent = "⚡ Instant Ready (0ms • Native 16-Lane)";
-        sep.style.cssText = "font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#10b981;font-weight:700;padding:2px 4px;";
+        sep.style.cssText = "font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#00978D;font-weight:700;padding:2px 4px;";
         menu.appendChild(sep);
         const pageTitleClean = getExactPageTitle().slice(0, 62);
-        for (const st of sniffedStreams.slice(0, 6)) {
+        for (const st of sniffedStreams.slice(0, 10)) {
           const sBtn = document.createElement("button");
-          sBtn.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.12);color:#f8fafc;cursor:pointer;font-size:12px;font-weight:600;text-align:left;";
+          sBtn.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:5px;border:1px solid #437742;background:#0A1C3D;color:#F8F2C8;line-height:1.45;cursor:pointer;font-size:12px;font-weight:600;text-align:left;";
           const lSpan = document.createElement("span");
           lSpan.textContent = `⬇ ${pageTitleClean}`;
           lSpan.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
           const rSpan = document.createElement("span");
           rSpan.textContent = `${st.mime}${fmtBytes(st.size)}`;
-          rSpan.style.cssText = "font-size:10px;padding:2px 6px;border-radius:99px;background:#065f46;color:#a7f3d0;flex-shrink:0;";
+          rSpan.style.cssText = "font-family:Consolas,monospace;font-variant-numeric:tabular-nums;font-size:10px;padding:2px 7px;border-radius:4px;background:#437742;color:#F8F2C8;white-space:nowrap;flex-shrink:0;";
           sBtn.append(lSpan, rSpan);
           sBtn.onclick = () => {
             const t0 = performance.now();
             lSpan.textContent = "Dispatching...";
             safeSendMessage(
-              { type: "TRIGGER_MEDIA_DOWNLOAD", url: st.url, audio_url: st.audio_url || null, page_title: getExactPageTitle(), filename: null, category: st.category },
+              { type: "TRIGGER_MEDIA_DOWNLOAD", url: st.url, audio_url: st.audio_url || null, output_format: st.output_format || st.ext || null, page_title: getExactPageTitle(), filename: null, category: st.category },
               7000,
               (r) => {
                 const ms = Math.max(1, Math.round(performance.now() - t0));
                 if (r && r.ok) {
                   lSpan.textContent = `Started in ${ms} ms ✓`;
-                  sBtn.style.background = "#065f46";
+                  sBtn.style.background = "#437742";
                 } else {
                   lSpan.textContent = "Error: " + (r?.error || "Check Extension ID");
-                  sBtn.style.background = "#7f1d1d";
+                  sBtn.style.background = "#D96629";
                 }
               }
             );
@@ -1172,7 +1174,7 @@
         if (!probeData && !probing) {
           const deepBtn = document.createElement("button");
           deepBtn.textContent = "🔍 Load All Other Resolutions / Subtitles / Audio";
-          deepBtn.style.cssText = "margin-top:4px;width:100%;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:11px;font-weight:600;";
+          deepBtn.style.cssText = "margin-top:4px;width:100%;padding:6px 8px;border-radius:8px;border:1px solid #2D3F4B;background:#12354E;color:#F8F2C8;line-height:1.45;white-space:nowrap;cursor:pointer;font-size:11px;font-weight:600;";
           deepBtn.onclick = () => triggerLiveProbe(false);
           menu.appendChild(deepBtn);
         }
@@ -1181,12 +1183,12 @@
       if (probing) {
         const ld = document.createElement("div");
         ld.textContent = "⏳ Loading all resolutions, codecs, audio & subtitles...";
-        ld.style.cssText = "padding:10px 8px;color:#cbd5e1;font-size:11.5px;text-align:center;";
+        ld.style.cssText = "padding:10px 8px;color:rgba(188,228,229,0.75);line-height:1.45;font-size:11.5px;text-align:center;";
         menu.appendChild(ld);
       } else if (probeError && sniffedStreams.length === 0) {
         const err = document.createElement("div");
         err.textContent = probeError;
-        err.style.cssText = "padding:8px;color:#fca5a5;font-size:11.5px;background:#2d1218;border-radius:8px;";
+        err.style.cssText = "padding:8px 12px;color:#F8F2C8;font-size:11.5px;line-height:1.45;background:#0A1C3D;border:1px solid #D96629;border-left:3px solid #D96629;border-radius:4px;";
         const retry = document.createElement("button");
         retry.textContent = "↻ Retry Format Scan";
         retry.style.cssText = "margin-top:6px;width:100%;padding:6px;border-radius:8px;border:none;background:#0093A5;color:#F8F2C8;white-space:nowrap;line-height:1.45;cursor:pointer;font-weight:600;";
@@ -1194,7 +1196,7 @@
         menu.append(err, retry);
       } else if (probeData && probeData.formats && probeData.formats.length > 0) {
         const tabs = document.createElement("div");
-        tabs.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #1e293b;";
+        tabs.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #2D3F4B;";
         for (const k of ["all", "video", "audio", "image", "3d", "subtitle"]) {
           const cnt = k === "all" ? probeData.formats.length : probeData.formats.filter((x) => x.kind === k).length;
           if (k !== "all" && cnt === 0) continue;
@@ -1238,10 +1240,10 @@
                 const ms = Math.max(1, Math.round(performance.now() - t0));
                 if (r && r.ok) {
                   left.textContent = `Started in ${ms} ms ✓`;
-                  itemBtn.style.background = "#065f46";
+                  itemBtn.style.background = "#437742";
                 } else {
                   left.textContent = "Error: " + (r?.error || "Bridge");
-                  itemBtn.style.background = "#7f1d1d";
+                  itemBtn.style.background = "#D96629";
                 }
               }
             );

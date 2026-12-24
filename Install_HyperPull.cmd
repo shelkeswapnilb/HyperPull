@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ====================================================================
-echo   HyperPull v12.0.2 - One-Click Single-EXE Installer (Zero UAC)
+echo   HyperPull v12.1.0 - One-Click Single-EXE Installer (Zero UAC)
 echo ====================================================================
 
 if not exist "dist\HyperPull.exe" (
@@ -37,7 +37,7 @@ echo [3/4] Creating Desktop ^& Start Menu shortcuts + Add/Remove Programs entry.
 "%INSTALL_DIR%\HyperPull.exe" --install-shortcuts
 
 reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "DisplayName" /t REG_SZ /d "HyperPull Turbo Download Studio" /f >nul
-reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "DisplayVersion" /t REG_SZ /d "12.0.2" /f >nul
+reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "DisplayVersion" /t REG_SZ /d "12.1.0" /f >nul
 reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "Publisher" /t REG_SZ /d "HyperPull Project" /f >nul
 reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "InstallLocation" /t REG_SZ /d "%INSTALL_DIR%" /f >nul
 reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HyperPull" /v "DisplayIcon" /t REG_SZ /d "%INSTALL_DIR%\HyperPull.exe,0" /f >nul
@@ -50,11 +50,11 @@ if /I not "%~1"=="--no-startup" (
     echo   [OK] Registered Windows Startup auto-launch.
 )
 
-echo [4/4] Launching HyperPull v12.0.2...
+echo [4/4] Launching HyperPull v12.1.0...
 start "" /D "%INSTALL_DIR%" "%INSTALL_DIR%\HyperPull.exe"
 echo.
 echo ====================================================================
-echo   HyperPull v12.0.2 Single-EXE Installed Successfully!
+echo   HyperPull v12.1.0 Single-EXE Installed Successfully!
 echo   - Installed EXE:         %INSTALL_DIR%\HyperPull.exe
 echo   - Desktop Shortcut:      %USERPROFILE%\Desktop\HyperPull.lnk
 echo   - Chrome/Edge Extension: %INSTALL_DIR%\extension

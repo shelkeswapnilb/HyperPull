@@ -1,5 +1,26 @@
 # Changelog
 
+## [12.1.0] — 2026-12-24
+### Added & Fixed
+* **IDM-Grade Universal HLS / DASH Stream Capture (`extension/stream_bridge.js`, `frame_scanner.js`, `background.js`, `content.js`, `engine.rs`, `stream_hls.rs`):**
+  * Added `stream_bridge.js` (`world: "MAIN"`, `all_frames: true`, `document_start`) to capture `#EXTM3U` and `<MPD` manifests across cross-origin embedded players even when URLs are disguised as `.txt`/`.png`/extensionless with `text/plain` or `application/octet-stream`.
+  * Parses `#EXT-X-STREAM-INF` resolutions/bitrates (`1080p HD · 2590 kbps`, `720p HD`, `480p`) and `#EXTINF:` total duration (`2h 10m`), exposes both **MP4 (remuxed)** and **TS (native)** download options, and suppresses/purges individual `MP2T` / `.ts` / `.m4s` segment chunk spam.
+  * Added magic-byte `#EXTM3U` / `<MPD` detection in `engine.rs` and native `.ts` output support in `stream_hls.rs`.
+* **Universal All-Video & Audio Format Converter (`media_convert.rs`, `main.rs`, `ui/index.html`):**
+  * Convert between **12 video containers** (`MP4`, `MKV`, `WebM`, `MOV`, `AVI`, `TS`, `FLV`, `WMV`, `M4V`, `OGV`, `3GP`, `GIF`) and **6 audio formats** (`MP3`, `FLAC`, `WAV`, `M4A`, `Opus`, `OGG`) with selectable codec (`Auto`, `Lossless Stream Copy`, `H.265 NVENC`, `H.264 NVENC`, `AV1`, `VP9`, `MPEG-4`), live CRF/CQ slider (`14–36`), resolution scaling (`4K` down to `480p`), and **live FFmpeg percentage progress bars** with real-time speed (`4.2x`) and ETA telemetry streamed via `-progress pipe:1`.
+
+## [12.0.4] — 2026-12-24
+### Added & Fixed
+* **Auto-Clean `hp_*.f*` yt-dlp Temp Fragments (`crates/hyperpull-core/src/extractor.rs`, `storage.rs`):** Automatically removes temporary `hp_<id>.f*` fragments on cancel, pause, yt-dlp error, and after final merge/rename; added `hp_*.f*` and `*.hpconv.*` detection to **Storage & Cleanup** orphan reclamation.
+* **Hide Internal Temp Files from Media Converter (`crates/hyperpull-core/src/media_convert.rs`):** Filtered `hp_*.f*`, `*.hpconv.*`, `*.v_part.*`, and `*.a_part.*` out of local media scans so interrupted fragments never clutter the converter list.
+* **Smart Bloat Guard (`media_convert.rs`, `main.rs`, `ui/index.html`):** Added **`Keep smaller original if encode is larger`** (enabled by default for `hevc_compact`, `hevc_ultra`, and `h264_compat`) to automatically discard bloated re-encodes and preserve the smaller original file without deleting the source.
+
+## [12.0.3] — 2026-12-24
+### Fixed
+* **YouTube / Video Title Slash-Truncation Fix (`crates/hyperpull-core/src/security.rs`, `engine.rs`, `extractor.rs`):** Fixed titles containing `/` or `\` (e.g., `"Highlights 2026/27"`) being truncated to `"27.mkv"` by `Path::file_name()` inside `safe_destination_path()`. `sanitize_filename_stem()` now maps `/` and `\` to `-` and is applied across `download_cached_stream_pair`, `download_via_extractor`, and HTML/page-title filename derivation (backed by new unit test `test_video_title_with_slash_preserves_full_filename`).
+* **Missing Primary CTA in Portable Installer (`installer/HyperPullInstaller.cs`):** Fixed `LayoutAllControls()` checking `_btnPrimary.Visible` (which WinForms returns as `false` before `Form.Show()`) by gating footer layout on `!_uninstallDone` and asserting minimum CTA dimensions inside `RunGeometricAudit()`.
+* **Surgical Sanzo Wada Polish (`ui/index.html`, `extension/`, `extension-firefox/`):** Widened navigation rail (`256px`) so `Settings & Extensions [Ctrl+,]` renders unclipped, added custom Sanzo Wada dark scrollbars & checkboxes across the dashboard and extension popovers, enforced `>= 8px` gaps / `20px` outer padding, and eliminated all remaining Tailwind hexes (`#f87171`, `#94a3b8`, `#065f46`, `#7f1d1d`, `#10b981`, `#1e293b`).
+
 ## [12.0.2] — 2026-12-24
 ### Changed & Fixed
 * **Sanzo Wada Contract Compliance Pass (`ui/index.html`, `ui/design-system.html`, `extension/`, `extension-firefox/`):**

@@ -74,6 +74,29 @@ fn dir_size_bytes(dir: &Path, depth: usize) -> u64 {
     sum
 }
 
+/// Matches orphaned yt-dlp stream fragments (`hp_<hex>.f399.mp4`) and interrupted FFmpeg temp files (`*.hpconv.*`).
+pub fn is_ytdlp_or_conv_temp_name(name: &str) -> bool {
+    let low = name.to_ascii_lowercase();
+    if low.contains(".hpconv.") {
+        return true;
+    }
+    if let Some(rest) = low.strip_prefix("hp_") {
+        if let Some((id_part, tail)) = rest.split_once('.') {
+            let valid_id = !id_part.is_empty()
+                && id_part.len() <= 16
+                && id_part.chars().all(|c| c.is_ascii_alphanumeric());
+            if valid_id {
+                if let Some(after_f) = tail.strip_prefix('f') {
+                    if after_f.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    false
+}
+
 fn is_temp_artifact_name(name: &str, is_dir: bool) -> bool {
     let low = name.to_ascii_lowercase();
     if is_dir {
@@ -85,6 +108,7 @@ fn is_temp_artifact_name(name: &str, is_dir: bool) -> bool {
             || low.ends_with(".part")
             || low.ends_with(".ytdl")
             || low.ends_with(".tmp")
+            || is_ytdlp_or_conv_temp_name(&low)
     }
 }
 
@@ -564,6 +588,20 @@ mod tests {
         assert!(active_tmp.exists());
         assert!(!stale_tmp.exists());
         assert!(!stale_hls.exists());
+
+        // Verify orphaned yt-dlp fragment (`hp_*.f*.mp4`) & interrupted FFmpeg temp (`*.hpconv.*`) are reclaimed
+        let ytdlp_frag = vid_dir.join("hp_30522447a7.f399.mp4");
+        let conv_tmp = vid_dir.join("clip.hpconv.mp4");
+        std::fs::write(&ytdlp_frag, vec![5u8; 4096]).unwrap();
+        std::fs::write(&conv_tmp, vec![6u8; 2048]).unwrap();
+        let rep2 = scan_storage_overview(&base, &active_list);
+        assert_eq!(rep2.orphans.len(), 2);
+        assert_eq!(rep2.orphan_total_bytes, 6144);
+        let cleaned2 = clean_orphan_artifacts(&base, &active_list).unwrap();
+        assert_eq!(cleaned2.removed_count, 2);
+        assert!(!ytdlp_frag.exists());
+        assert!(!conv_tmp.exists());
+        assert!(active_vid.exists());
 
         let _ = std::fs::remove_dir_all(&base);
     }

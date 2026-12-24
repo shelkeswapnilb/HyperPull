@@ -68,6 +68,10 @@ jobs:
             "installer\HyperPullInstaller.cs"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+          Write-Host "Running 12-case DPI & geometry smoke audit on $setupExe..."
+          & $setupExe --qa-audit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Generate SHA256SUMS.txt
         shell: pwsh
         run: |

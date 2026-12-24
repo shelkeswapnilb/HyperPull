@@ -1,4 +1,4 @@
-// HyperPull v12.0.2 — DPI-Safe Sanzo Wada Swiss-Grid Portable Installer & Uninstaller
+// HyperPull v12.1.0 — DPI-Safe Sanzo Wada Swiss-Grid Portable Installer & Uninstaller
 // Strict C# 5.0 (compiles natively with Windows .NET Framework 4.x csc.exe — Zero external dependencies)
 // Features: Per-Monitor DPI v2, Unified Pixel-Space Scaling, Dynamic Auto-Sizing (min 760x560),
 //           Live 4-Row CLI Dependency Provisioner, Inline Safe Uninstall Sheet, and Ctrl+Shift+D QA Harness.
@@ -28,7 +28,7 @@ namespace HyperPullSetup
         public static readonly Color AndoverGreen   = Color.FromArgb(45, 63, 75);    // #2D3F4B 1px Hairline Border
         public static readonly Color SulphurYellow  = Color.FromArgb(248, 242, 200); // #F8F2C8 Primary Ink
         public static readonly Color NileBlue       = Color.FromArgb(188, 228, 229); // #BCE4E5 Path / Code Ink
-        public static readonly Color AshBlue        = Color.FromArgb(169, 189, 200); // #A9BDC8 Secondary Ink
+        public static readonly Color AshBlue        = Color.FromArgb(142, 175, 184); // #BCE4E5 @ 75% on #051230
         public static readonly Color CalamineBlue   = Color.FromArgb(120, 205, 208); // #78CDD0 Focus / Active Info
         public static readonly Color CeruleanBlue   = Color.FromArgb(0, 147, 165);   // #0093A5 Primary Accent / CTA
         public static readonly Color CeruleanHover  = Color.FromArgb(0, 166, 186);   // #00A6BA CTA Hover
@@ -104,6 +104,7 @@ namespace HyperPullSetup
         private bool _checked;
         private bool _hover;
         private float _scale = 1f;
+        private Font _ownedFont;
         private string _helperBadge = "";
         private Color _helperBadgeBg = Color.Transparent;
         private Color _helperBadgeFg = WadaPalette.AshBlue;
@@ -158,9 +159,22 @@ namespace HyperPullSetup
         public void ApplyScale(float scale)
         {
             _scale = Math.Max(0.75f, scale);
-            if (this.Font != null) this.Font.Dispose();
-            this.Font = GfxUtil.MakePixelFont("Segoe UI", 13.5f, _scale, FontStyle.Regular);
+            Font next = GfxUtil.MakePixelFont("Segoe UI", 13.5f, _scale, FontStyle.Regular);
+            Font prev = _ownedFont;
+            _ownedFont = next;
+            this.Font = next;
+            if (prev != null) prev.Dispose();
             this.Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && _ownedFont != null)
+            {
+                _ownedFont.Dispose();
+                _ownedFont = null;
+            }
+            base.Dispose(disposing);
         }
 
         public int MeasureRequiredWidth()
@@ -279,7 +293,7 @@ namespace HyperPullSetup
 
             int availTextW = Math.Max(40, this.Width - textX - (badgeW > 0 ? badgeW + (int)Math.Round(10 * _scale) : 4));
             Rectangle textRect = new Rectangle(textX, 0, availTextW, firstLineH);
-            Color ink = !this.Enabled ? WadaPalette.AshBlue : (_hover ? WadaPalette.SulphurYellow : Color.FromArgb(236, 234, 210));
+            Color ink = !this.Enabled ? WadaPalette.AshBlue : WadaPalette.SulphurYellow;
             TextRenderer.DrawText(g, this.Text, this.Font, textRect, ink,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
 
@@ -317,11 +331,12 @@ namespace HyperPullSetup
 
     internal sealed class WadaButton : Control
     {
-        private readonly WadaButtonKind _kind;
-        private readonly bool _showInstallIcon;
+        private WadaButtonKind _kind;
+        private bool _showInstallIcon;
         private bool _hover;
         private bool _down;
         private float _scale = 1f;
+        private Font _ownedFont;
 
         public WadaButton(string text, WadaButtonKind kind, bool showInstallIcon)
         {
@@ -335,13 +350,33 @@ namespace HyperPullSetup
             ApplyScale(1f);
         }
 
+        public void SetStyleKind(WadaButtonKind kind, bool showInstallIcon)
+        {
+            _kind = kind;
+            _showInstallIcon = showInstallIcon;
+            ApplyScale(_scale);
+        }
+
         public void ApplyScale(float scale)
         {
             _scale = Math.Max(0.75f, scale);
-            if (this.Font != null) this.Font.Dispose();
             bool bold = (_kind == WadaButtonKind.Primary || _kind == WadaButtonKind.DestructiveSolid);
-            this.Font = GfxUtil.MakePixelFont("Segoe UI", bold ? 13.5f : 13f, _scale, bold ? FontStyle.Bold : FontStyle.Regular);
+            Font next = GfxUtil.MakePixelFont("Segoe UI", bold ? 13.5f : 13f, _scale, bold ? FontStyle.Bold : FontStyle.Regular);
+            Font prev = _ownedFont;
+            _ownedFont = next;
+            this.Font = next;
+            if (prev != null) prev.Dispose();
             this.Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && _ownedFont != null)
+            {
+                _ownedFont.Dispose();
+                _ownedFont = null;
+            }
+            base.Dispose(disposing);
         }
 
         public Size MeasureIdealSize()
@@ -759,9 +794,21 @@ namespace HyperPullSetup
         public void ApplyScale(float scale)
         {
             _scale = Math.Max(0.75f, scale);
-            if (_monoFont != null) _monoFont.Dispose();
-            _monoFont = GfxUtil.MakePixelFont("Consolas", 11.5f, _scale, FontStyle.Regular);
+            Font next = GfxUtil.MakePixelFont("Consolas", 11.5f, _scale, FontStyle.Regular);
+            Font prev = _monoFont;
+            _monoFont = next;
+            if (prev != null) prev.Dispose();
             this.Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && _monoFont != null)
+            {
+                _monoFont.Dispose();
+                _monoFont = null;
+            }
+            base.Dispose(disposing);
         }
 
         public int LineCount { get { return _lines.Count; } }
@@ -887,7 +934,7 @@ namespace HyperPullSetup
 
     internal sealed class SetupForm : Form
     {
-        private const string AppVersion = "12.0.2";
+        private const string AppVersion = "12.1.0";
         private const int LogicalMinWidth = 760;
         private const int LogicalMinHeight = 560;
 
@@ -942,6 +989,7 @@ namespace HyperPullSetup
         private bool _drawerOpen;
         private bool _drawerHover;
         private bool _busy;
+        private bool _uninstallDone;
 
         // Computed layout Y coordinates for crisp OwnerDraw labels (no overlapping ever!)
         private int _lblPathY;
@@ -1159,7 +1207,7 @@ namespace HyperPullSetup
             else if (_stressMode == 2)
             {
                 _simScale = 1.0f;
-                _installDir = @"C:\Users\Administrator\AppData\Local\Programs\HyperPull_Portable_v12.0.2_x64\bin\App";
+                _installDir = @"C:\Users\Administrator\AppData\Local\Programs\HyperPull_Portable_v12.1.0_x64\bin\App";
                 SwitchViewMode(InstallerViewMode.Setup);
                 _statusText = "[QA Stress 2/4] Ultra-Long Windows Path (Middle-Ellipsis)";
             }
@@ -1192,26 +1240,32 @@ namespace HyperPullSetup
         private void SwitchViewMode(InstallerViewMode mode)
         {
             _viewMode = mode;
+            _uninstallDone = false;
+            _btnPrimary.Visible = true;
             if (mode == InstallerViewMode.Setup)
             {
                 _btnSecondary.Text = "Cancel";
                 _btnPrimary.Text = "Install HyperPull";
+                _btnPrimary.SetStyleKind(WadaButtonKind.Primary, true);
             }
             else if (mode == InstallerViewMode.Provisioning)
             {
                 _btnSecondary.Text = "Cancel";
                 _btnPrimary.Text = "Installing...";
+                _btnPrimary.SetStyleKind(WadaButtonKind.Primary, false);
             }
             else if (mode == InstallerViewMode.Complete)
             {
                 _btnSecondary.Text = "Close";
                 _btnPrimary.Text = "Launch HyperPull Studio";
+                _btnPrimary.SetStyleKind(WadaButtonKind.Primary, false);
             }
             else if (mode == InstallerViewMode.Uninstall)
             {
                 _unChkData.SetBadgeStyle(ComputeUserDataSizeLabel(), WadaPalette.WarnSoft, WadaPalette.YellowOrange);
                 _btnSecondary.Text = "Back to Setup";
                 _btnPrimary.Text = "Confirm & Uninstall";
+                _btnPrimary.SetStyleKind(WadaButtonKind.DestructiveSolid, false);
                 _statusText = "Review items to remove · Your Downloads folder is never deleted";
                 _pctValue = 0; _progress.IsComplete = false; _progress.IsError = false; _progress.Value = 0;
             }
@@ -1257,7 +1311,7 @@ namespace HyperPullSetup
             if (footerMinW > reqContentW) reqContentW = footerMinW;
 
             int winW = Math.Max(S(LogicalMinWidth), reqContentW + _padX * 2);
-            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            Rectangle wa = (Screen.PrimaryScreen != null) ? Screen.PrimaryScreen.WorkingArea : new Rectangle(0, 0, 1920, 1080);
             if (winW > wa.Width - 32) winW = wa.Width - 32;
             _contentW = winW - (_padX * 2);
 
@@ -1400,8 +1454,17 @@ namespace HyperPullSetup
             _btnUninstallLink.Visible = showSetup;
             _btnUninstallLink.Bounds = new Rectangle(_padX - 1, btnY, szUninstall.Width, btnH);
 
-            _btnPrimary.Bounds = new Rectangle(_footerPanel.Width - _padX - szPri.Width + 1, btnY, szPri.Width, btnH);
-            _btnSecondary.Bounds = new Rectangle(_btnPrimary.Left - S(12) - szSec.Width, btnY, szSec.Width, btnH);
+            bool showPrimary = !_uninstallDone;
+            _btnPrimary.Visible = showPrimary;
+            if (showPrimary)
+            {
+                _btnPrimary.Bounds = new Rectangle(_footerPanel.Width - _padX - szPri.Width + 1, btnY, szPri.Width, btnH);
+                _btnSecondary.Bounds = new Rectangle(_btnPrimary.Left - S(12) - szSec.Width, btnY, szSec.Width, btnH);
+            }
+            else
+            {
+                _btnSecondary.Bounds = new Rectangle(_footerPanel.Width - _padX - szSec.Width + 1, btnY, szSec.Width, btnH);
+            }
 
             // Re-center safely inside working area if window expanded off bottom edge
             if (this.Top + this.Height > wa.Bottom) this.Top = Math.Max(wa.Top + 12, wa.Bottom - this.Height - 12);
@@ -1418,35 +1481,77 @@ namespace HyperPullSetup
         public string RunGeometricAudit()
         {
             List<string> fails = new List<string>();
-            Control[] buttons = new Control[] { _btnChangeDir, _btnUninstallLink, _btnSecondary, _btnPrimary };
-            foreach (Control c in buttons)
+            bool isSetup = (_viewMode == InstallerViewMode.Setup);
+            bool isUninstall = (_viewMode == InstallerViewMode.Uninstall);
+
+            List<Control> activeButtons = new List<Control>();
+            if (isSetup) { activeButtons.Add(_btnChangeDir); activeButtons.Add(_btnUninstallLink); }
+            activeButtons.Add(_btnSecondary);
+            if (!_uninstallDone) activeButtons.Add(_btnPrimary);
+
+            foreach (Control c in activeButtons)
             {
-                if (!c.Visible) continue;
+                if (c.Width < 60 || c.Height < 26) fails.Add("Collapsed/missing button: " + c.Text);
                 Size req = GfxUtil.MeasureSingleLine(c.Text, c.Font);
                 if (req.Width > c.Width - 8) fails.Add("Width overflow on button: " + c.Text);
                 if (c.Height < Math.Ceiling(c.Font.Height * 1.40f)) fails.Add("Height slice on button: " + c.Text);
             }
-            if (_btnUninstallLink.Visible && _btnUninstallLink.Right >= _btnSecondary.Left)
+            if (isSetup && _btnUninstallLink.Right >= _btnSecondary.Left)
                 fails.Add("Footer collision: Uninstall overlaps Cancel");
-            if (_btnSecondary.Right >= _btnPrimary.Left)
+            if (!_uninstallDone && _btnSecondary.Right >= _btnPrimary.Left)
                 fails.Add("Footer collision: Cancel overlaps Primary CTA");
-            if (_pathBox.Visible && _pathBox.Right >= _btnChangeDir.Left)
+            if (isSetup && _pathBox.Right >= _btnChangeDir.Left)
                 fails.Add("Path collision: Input overlaps Change button");
 
-            WadaCheckBox[] chks = new WadaCheckBox[] { _chkDesktop, _chkStartup, _chkDeps, _chkLaunch, _unChkBins, _unChkNative, _unChkData, _unChkCli };
+            WadaCheckBox[] chks = isSetup
+                ? new WadaCheckBox[] { _chkDesktop, _chkStartup, _chkDeps, _chkLaunch }
+                : (isUninstall ? new WadaCheckBox[] { _unChkBins, _unChkNative, _unChkData, _unChkCli } : new WadaCheckBox[0]);
             foreach (WadaCheckBox cb in chks)
             {
-                if (!cb.Visible) continue;
                 if (cb.MeasureRequiredWidth() > cb.Width + 2) fails.Add("Checkbox overflow: " + cb.Text);
                 if (cb.Height < cb.MeasureRequiredHeight()) fails.Add("Checkbox height slice: " + cb.Text);
             }
 
             if (fails.Count == 0)
             {
-                return string.Format("[QA PASS] 0 text overflows, 0 collisions, DPI={0:0}% ({1}x{2}px)",
-                    ScaleFactor * 100f, this.ClientSize.Width, this.ClientSize.Height);
+                return string.Format("[QA PASS] view={0}, 0 overflows, 0 collisions, scale={1:0}% ({2}x{3}px)",
+                    _viewMode, ScaleFactor * 100f, this.ClientSize.Width, this.ClientSize.Height);
             }
-            return "[QA FAIL] " + string.Join(" | ", fails.ToArray());
+            return "[QA FAIL] (" + _viewMode + ") " + string.Join(" | ", fails.ToArray());
+        }
+
+        public string RunFullHeadlessQaMatrix()
+        {
+            List<string> lines = new List<string>();
+            bool allPass = true;
+            float[] scales = new float[] { 1.0f, 1.25f, 1.5f };
+            InstallerViewMode[] modes = new InstallerViewMode[]
+            {
+                InstallerViewMode.Setup,
+                InstallerViewMode.Provisioning,
+                InstallerViewMode.Complete,
+                InstallerViewMode.Uninstall
+            };
+            foreach (float s in scales)
+            {
+                _simScale = s;
+                foreach (InstallerViewMode m in modes)
+                {
+                    _drawerOpen = (m == InstallerViewMode.Provisioning);
+                    SwitchViewMode(m);
+                    string r = RunGeometricAudit();
+                    lines.Add(r);
+                    if (!r.StartsWith("[QA PASS]")) allPass = false;
+                }
+            }
+            return (allPass ? "[QA PASS] All 12 view x DPI matrix checks passed." : "[QA FAIL] Matrix check failed.")
+                + Environment.NewLine + string.Join(Environment.NewLine, lines.ToArray());
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            try { _spinTimer.Stop(); _spinTimer.Dispose(); } catch { }
+            base.OnFormClosed(e);
         }
 
         private void OnHeaderMouseDown(object sender, MouseEventArgs e)
@@ -1697,7 +1802,7 @@ namespace HyperPullSetup
         private void OnSecondaryButtonClick(object sender, EventArgs e)
         {
             if (_busy) return;
-            if (_viewMode == InstallerViewMode.Uninstall) SwitchViewMode(InstallerViewMode.Setup);
+            if (_viewMode == InstallerViewMode.Uninstall && !_uninstallDone) SwitchViewMode(InstallerViewMode.Setup);
             else this.Close();
         }
 
@@ -1736,25 +1841,29 @@ namespace HyperPullSetup
             catch { }
         }
 
+        private void SafeUiInvoke(MethodInvoker act)
+        {
+            if (this.IsDisposed || !this.IsHandleCreated) return;
+            try { this.BeginInvoke(act); } catch { }
+        }
+
         private void Log(string msg)
         {
-            if (this.IsDisposed) return;
-            this.BeginInvoke(new MethodInvoker(delegate
+            SafeUiInvoke(delegate
             {
                 _consoleView.AppendLine(msg);
                 _drawerHeader.Invalidate();
-            }));
+            });
         }
 
         private void SetDepState(int idx, DepStatus st, string detail)
         {
-            if (this.IsDisposed) return;
-            this.BeginInvoke(new MethodInvoker(delegate
+            SafeUiInvoke(delegate
             {
                 _depRows[idx].Status = st;
                 _depRows[idx].Detail = detail;
                 _provisionerPanel.Invalidate();
-            }));
+            });
         }
 
         private void SetProgress(int pct, string status, bool isComplete, bool isError)
@@ -1879,17 +1988,21 @@ namespace HyperPullSetup
                 psi.Arguments = "install --id " + pkgId + " -e --silent --accept-source-agreements --accept-package-agreements";
                 psi.UseShellExecute = false;
                 psi.CreateNoWindow = true;
-                psi.RedirectStandardOutput = true;
-                psi.RedirectStandardError = true;
                 using (Process p = Process.Start(psi))
                 {
                     if (p != null)
                     {
-                        p.WaitForExit(120000);
-                        if (p.ExitCode == 0 || IsToolAvailable(exeName))
+                        bool exited = p.WaitForExit(120000);
+                        if (exited && (p.ExitCode == 0 || IsToolAvailable(exeName)))
                         {
                             SetDepState(rowIdx, DepStatus.Verified, "Installed via winget");
                             Log("[OK] Installed " + label + ".");
+                        }
+                        else if (!exited)
+                        {
+                            try { p.Kill(); } catch { }
+                            SetDepState(rowIdx, DepStatus.Fallback, "Timed out (optional)");
+                            Log("[INFO] " + label + " winget timed out after 120s — bundled fallback active.");
                         }
                         else
                         {
@@ -1963,13 +2076,15 @@ namespace HyperPullSetup
 
                     string ffJsonPath = Path.Combine(targetDir, "io.hyperpull.bridge.firefox.json");
                     File.WriteAllText(ffJsonPath,
-                        "{\r\n  \"name\": \"io.hyperpull.bridge\",\r\n  \"description\": \"HyperPull Secure Native Messaging Host (Firefox)\",\r\n  \"path\": \"" + hostEsc + "\",\r\n  \"type\": \"stdio\",\r\n  \"allowed_extensions\": [\"hyperpull@hyperpull.local\"]\r\n}\r\n");
+                        "{\r\n  \"name\": \"io.hyperpull.bridge\",\r\n  \"description\": \"HyperPull Secure Native Messaging Host (Firefox)\",\r\n  \"path\": \"" + hostEsc + "\",\r\n  \"type\": \"stdio\",\r\n  \"allowed_extensions\": [\"hyperpull@hyperpull.local\"]\r\n}\r\n",
+                        new System.Text.UTF8Encoding(false));
 
                     string crJsonPath = Path.Combine(targetDir, "io.hyperpull.bridge.json");
                     if (!File.Exists(crJsonPath))
                     {
                         File.WriteAllText(crJsonPath,
-                            "{\r\n  \"name\": \"io.hyperpull.bridge\",\r\n  \"description\": \"HyperPull Secure Native Messaging Host\",\r\n  \"path\": \"" + hostEsc + "\",\r\n  \"type\": \"stdio\",\r\n  \"allowed_origins\": [\"chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/\"]\r\n}\r\n");
+                            "{\r\n  \"name\": \"io.hyperpull.bridge\",\r\n  \"description\": \"HyperPull Secure Native Messaging Host\",\r\n  \"path\": \"" + hostEsc + "\",\r\n  \"type\": \"stdio\",\r\n  \"allowed_origins\": [\"chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/\"]\r\n}\r\n",
+                            new System.Text.UTF8Encoding(false));
                     }
 
                     using (RegistryKey rk = Registry.CurrentUser.CreateSubKey(@"Software\Mozilla\NativeMessagingHosts\io.hyperpull.bridge")) { if (rk != null) rk.SetValue("", ffJsonPath); }
@@ -2147,7 +2262,13 @@ namespace HyperPullSetup
 
                     SetProgress(100, "HyperPull uninstalled cleanly · Downloads preserved", true, false);
                     Log("[DONE] Uninstall complete. Your Downloads folder was NOT touched.");
-                    this.BeginInvoke(new MethodInvoker(delegate { _btnSecondary.Text = "Close"; }));
+                    SafeUiInvoke(delegate
+                    {
+                        _uninstallDone = true;
+                        _btnPrimary.Visible = false;
+                        _btnSecondary.Text = "Close";
+                        LayoutAllControls();
+                    });
                 }
                 catch (Exception ex)
                 {
@@ -2170,6 +2291,8 @@ namespace HyperPullSetup
         private static extern int SetProcessDpiAwareness(int awareness);
         [DllImport("user32.dll")]
         private static extern bool SetProcessDPIAware();
+        [DllImport("kernel32.dll")]
+        private static extern bool AttachConsole(int dwProcessId);
 
         private static void EnablePerMonitorDpiV2()
         {
@@ -2197,9 +2320,10 @@ namespace HyperPullSetup
             Application.SetCompatibleTextRenderingDefault(false);
             if (qaAuditOnly)
             {
+                try { AttachConsole(-1); } catch { }
                 using (SetupForm f = new SetupForm(false))
                 {
-                    string report = f.RunGeometricAudit();
+                    string report = f.RunFullHeadlessQaMatrix();
                     Console.WriteLine(report);
                     return report.StartsWith("[QA PASS]") ? 0 : 1;
                 }
