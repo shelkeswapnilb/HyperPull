@@ -26,9 +26,9 @@ Build_Portable_Installer.cmd
 ```
 
 Produces two self-contained executables in `dist\`:
-1. **`dist\HyperPull_Portable_Setup_v12.1.0.exe`** — Shareable GUI installer + uninstaller embedding `HyperPull.exe`, Chrome/Edge & Firefox extensions, uninstaller script, and automatic `winget` dependency checks.
+1. **`dist\HyperPull_Portable_Setup_v12.1.1.exe`** — Shareable GUI installer + uninstaller embedding `HyperPull.exe`, Chrome/Edge & Firefox extensions, uninstaller script, and automatic `winget` dependency checks.
 2. **`dist\HyperPull.exe`** — Standalone portable app executable (runs directly from any folder).
 
 ## 4. Automated GitHub Releases
 
-Pushing a SemVer tag (`git tag v12.0.0 && git push origin v12.0.0`) triggers `.github/workflows/release.yml` on `windows-latest` with `RUSTFLAGS="-D warnings"`, runs all tests, compiles both `HyperPull_Portable_Setup_v12.1.0.exe` and `HyperPull.exe`, packages Chrome/Edge and Firefox extension ZIPs, and publishes them directly to GitHub Releases.
+Pushing a SemVer tag (`git tag v12.0.0 && git push origin v12.0.0`) triggers `.github/workflows/release.yml` on `windows-latest` with `RUSTFLAGS="-D warnings"`, runs all tests, compiles both `HyperPull_Portable_Setup_v12.1.1.exe` and `HyperPull.exe`, packages Chrome/Edge and Firefox extension ZIPs, and publishes them directly to GitHub Releases.

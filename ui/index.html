@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperPull v12.1.0 — Universal Turbo Download Studio</title>
+  <title>HyperPull v12.1.1 — Universal Turbo Download Studio</title>
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -1631,7 +1631,7 @@
         <div class="brand">
           <img class="brand-icon" src="/icon-192.png" alt="HyperPull" />
           <span class="brand-text">HyperPull</span>
-          <span class="brand-ver">v12.1.0</span>
+          <span class="brand-ver">v12.1.1</span>
         </div>
         <button class="icon-btn desktop-collapse-btn" title="Collapse / Expand Rail (Ctrl+B)" onclick="toggleCollapse()">
           <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
@@ -1931,7 +1931,7 @@
         <div id="onboardingSheet" class="onboard-sheet" role="region" aria-label="First-Run Quick Setup">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:12.5px;">Quick Setup (v12.1.0)</strong>
+              <strong style="font-size:12.5px;">Quick Setup (v12.1.1)</strong>
               <div class="onboard-steps">
                 <button type="button" id="obStepBtn1" class="onboard-step-pill active" onclick="setOnboardingStep(1)">1. Folder &amp; Sort</button>
                 <button type="button" id="obStepBtn2" class="onboard-step-pill" onclick="setOnboardingStep(2)">2. Theme &amp; Density</button>
@@ -9609,9 +9609,9 @@
         const res = await fetch("/api/v1/system/check-update", { headers: authHeaders() });
         if (!res.ok) { showToast("Update check failed", "err"); return; }
         const d = await res.json();
-        showToast(d.message || "HyperPull v12.1.0 Gold Master is up to date ✓", "ok");
+        showToast(d.message || "HyperPull v12.1.1 Gold Master is up to date ✓", "ok");
       } catch (e) {
-        showToast("Offline — running HyperPull v12.1.0 Gold Master", "ok");
+        showToast("Offline — running HyperPull v12.1.1 Gold Master", "ok");
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = "🔍 Check Updates"; }
       }

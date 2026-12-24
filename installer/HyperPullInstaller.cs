@@ -1,4 +1,4 @@
-// HyperPull v12.1.0 — DPI-Safe Sanzo Wada Swiss-Grid Portable Installer & Uninstaller
+// HyperPull v12.1.1 — DPI-Safe Sanzo Wada Swiss-Grid Portable Installer & Uninstaller
 // Strict C# 5.0 (compiles natively with Windows .NET Framework 4.x csc.exe — Zero external dependencies)
 // Features: Per-Monitor DPI v2, Unified Pixel-Space Scaling, Dynamic Auto-Sizing (min 760x560),
 //           Live 4-Row CLI Dependency Provisioner, Inline Safe Uninstall Sheet, and Ctrl+Shift+D QA Harness.
@@ -934,7 +934,7 @@ namespace HyperPullSetup
 
     internal sealed class SetupForm : Form
     {
-        private const string AppVersion = "12.1.0";
+        private const string AppVersion = "12.1.1";
         private const int LogicalMinWidth = 760;
         private const int LogicalMinHeight = 560;
 
@@ -1207,7 +1207,7 @@ namespace HyperPullSetup
             else if (_stressMode == 2)
             {
                 _simScale = 1.0f;
-                _installDir = @"C:\Users\Administrator\AppData\Local\Programs\HyperPull_Portable_v12.1.0_x64\bin\App";
+                _installDir = @"C:\Users\Administrator\AppData\Local\Programs\HyperPull_Portable_v12.1.1_x64\bin\App";
                 SwitchViewMode(InstallerViewMode.Setup);
                 _statusText = "[QA Stress 2/4] Ultra-Long Windows Path (Middle-Ellipsis)";
             }
@@ -1940,19 +1940,39 @@ namespace HyperPullSetup
             {
                 if (src == null) return;
                 Directory.CreateDirectory(destDir);
+                string canonRoot = Path.GetFullPath(destDir);
+                if (!canonRoot.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal))
+                {
+                    canonRoot += Path.DirectorySeparatorChar;
+                }
                 using (ZipArchive za = new ZipArchive(src, ZipArchiveMode.Read))
                 {
                     foreach (ZipArchiveEntry entry in za.Entries)
                     {
                         if (string.IsNullOrEmpty(entry.Name)) continue;
                         string cleanRel = entry.FullName.Replace('/', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
-                        if (cleanRel.Contains("..")) continue;
-                        string outPath = Path.Combine(destDir, cleanRel);
+                        if (cleanRel.Contains("..") || Path.IsPathRooted(cleanRel)) continue;
+                        string outPath = Path.GetFullPath(Path.Combine(destDir, cleanRel));
+                        if (!outPath.StartsWith(canonRoot, StringComparison.OrdinalIgnoreCase)) continue;
                         Directory.CreateDirectory(Path.GetDirectoryName(outPath));
                         entry.ExtractToFile(outPath, true);
                     }
                 }
             }
+        }
+
+        private static string ResolveWingetExe()
+        {
+            try
+            {
+                string winApps = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    @"Microsoft\WindowsApps\winget.exe"
+                );
+                if (File.Exists(winApps)) return winApps;
+            }
+            catch { }
+            return "winget.exe";
         }
 
         private static bool IsToolAvailable(string exeName)
@@ -1984,7 +2004,7 @@ namespace HyperPullSetup
             try
             {
                 ProcessStartInfo psi = new ProcessStartInfo();
-                psi.FileName = "winget.exe";
+                psi.FileName = ResolveWingetExe();
                 psi.Arguments = "install --id " + pkgId + " -e --silent --accept-source-agreements --accept-package-agreements";
                 psi.UseShellExecute = false;
                 psi.CreateNoWindow = true;
@@ -2251,7 +2271,7 @@ namespace HyperPullSetup
                         {
                             try
                             {
-                                ProcessStartInfo up = new ProcessStartInfo("winget.exe", "uninstall --id " + pkg + " -e --silent");
+                                ProcessStartInfo up = new ProcessStartInfo(ResolveWingetExe(), "uninstall --id " + pkg + " -e --silent");
                                 up.UseShellExecute = false; up.CreateNoWindow = true;
                                 using (Process p = Process.Start(up)) { if (p != null) p.WaitForExit(60000); }
                             }

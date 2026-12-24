@@ -1,14 +1,14 @@
-# How to Use HyperPull v12.1.0
+# How to Use HyperPull v12.1.1
 
 ## 1. Installing HyperPull
 
 ### Using the Shareable Portable Installer
-1. Run **`HyperPull_Portable_Setup_v12.1.0.exe`**.
+1. Run **`HyperPull_Portable_Setup_v12.1.1.exe`**.
 2. Leave the recommended checkboxes enabled:
    * **Create Desktop & Start Menu shortcuts**
    * **Start HyperPull automatically in System Tray with Windows**
    * **Auto-install missing CLI dependencies via winget** (`FFmpeg`, `yt-dlp`, `aria2c`)
-3. Click **Install HyperPull v12.1.0**. HyperPull installs into `%LOCALAPPDATA%\HyperPull\App` without requiring Administrator privileges.
+3. Click **Install HyperPull v12.1.1**. HyperPull installs into `%LOCALAPPDATA%\HyperPull\App` without requiring Administrator privileges.
 
 ### Launching & System Tray Controls
 * Double-click the **HyperPull** Desktop shortcut to launch (or bring up the dashboard instantaneously if already running in the tray).
@@ -27,7 +27,7 @@
 2. Click **Load unpacked** and select `%LOCALAPPDATA%\HyperPull\App\extension`.
 3. Copy the generated 32-character Extension ID.
 4. In HyperPull, press **`Ctrl+,`** → **6. Browser Extensions**, paste the ID into **Chromium Extension ID(s)**, and click **Save All**.
-5. Reload the extension — the popover header will display **`Connected · v12.1.0`** with a Cossack Green status dot.
+5. Reload the extension — the popover header will display **`Connected · v12.1.1`** with a Cossack Green status dot.
 
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** (or sign via AMO for permanent install).
@@ -69,4 +69,4 @@
 
 ## 5. Uninstalling Cleanly
 
-Uninstall anytime via **Windows Settings → Apps → HyperPull Turbo Download Studio**, by running `HyperPull_Portable_Setup_v12.1.0.exe --uninstall`, or by executing `%LOCALAPPDATA%\HyperPull\App\Uninstall_HyperPull.cmd`. **Your downloaded files in `Downloads\HyperPull` are never deleted.**
+Uninstall anytime via **Windows Settings → Apps → HyperPull Turbo Download Studio**, by running `HyperPull_Portable_Setup_v12.1.1.exe --uninstall`, or by executing `%LOCALAPPDATA%\HyperPull\App\Uninstall_HyperPull.cmd`. **Your downloaded files in `Downloads\HyperPull` are never deleted.**

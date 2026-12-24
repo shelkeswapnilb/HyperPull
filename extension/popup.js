@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (chrome.runtime.lastError) return;
       const online = Boolean(resp && resp.connected);
       if (connDot) connDot.classList.toggle("off", !online);
-      if (connText) connText.textContent = online ? `Connected · v${resp.version || "12.1.0"}` : "Desktop Offline";
+      if (connText) connText.textContent = online ? `Connected · v${resp.version || "12.1.1"}` : "Desktop Offline";
       if (launchBtn) launchBtn.style.display = online ? "none" : "inline-block";
 
       const jobs = (resp && Array.isArray(resp.jobs)) ? resp.jobs : [];

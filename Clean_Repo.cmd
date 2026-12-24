@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ====================================================================
-echo   HyperPull v12.1.0 - Repository Hygiene ^& Unwanted File Cleaner
+echo   HyperPull v12.1.1 - Repository Hygiene ^& Unwanted File Cleaner
 echo ====================================================================
 echo Cleaning obsolete launchers, unused duplicate icons, and stray zips...
 

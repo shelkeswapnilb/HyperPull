@@ -552,7 +552,7 @@ dependencies = [
 
 [[package]]
 name = "hyperpull-cli"
-version = "12.1.0"
+version = "12.1.1"
 dependencies = [
  "directories",
  "serde_json",
@@ -560,7 +560,7 @@ dependencies = [
 
 [[package]]
 name = "hyperpull-core"
-version = "12.1.0"
+version = "12.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -588,7 +588,7 @@ dependencies = [
 
 [[package]]
 name = "hyperpull-host"
-version = "12.1.0"
+version = "12.1.1"
 dependencies = [
  "directories",
  "serde_json",

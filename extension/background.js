@@ -701,7 +701,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     sendResponse({ ok: true });
   } else if (msg.type === "HLS_PLAYLIST_CAPTURED") {
     const tabId = sender.tab?.id;
-    if (tabId == null || tabId < 0 || !msg.url) return;
+    const isSafeRemoteHttpUrl = (raw) => {
+      if (typeof raw !== "string" || raw.length > 4096) return false;
+      try {
+        const u = new URL(raw);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+        const h = u.hostname.toLowerCase();
+        if (h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || h.endsWith(".local")) return false;
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+    if (tabId == null || tabId < 0 || !isSafeRemoteHttpUrl(msg.url)) return;
     if (!tabMediaMap.has(tabId)) tabMediaMap.set(tabId, new Map());
     const tabSet = tabMediaMap.get(tabId);
 
@@ -721,10 +733,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return `${s}s`;
     };
 
-    const refHdrs = { referer: msg.frameUrl || sender.tab?.url || "" };
+    const safeFrameRef = isSafeRemoteHttpUrl(msg.frameUrl) ? msg.frameUrl : (sender.tab?.url || "");
+    const refHdrs = { referer: safeFrameRef };
     if (msg.kind === "hls_master" && Array.isArray(msg.variants) && msg.variants.length > 0) {
       tabSet.delete(buildDedupeKey(msg.url));
-      const sorted = [...msg.variants].sort((a, b) => (b.height - a.height) || (b.bandwidth - a.bandwidth));
+      const sorted = msg.variants.filter((v) => v && isSafeRemoteHttpUrl(v.url)).slice(0, 12).sort((a, b) => ((b.height || 0) - (a.height || 0)) || ((b.bandwidth || 0) - (a.bandwidth || 0)));
       for (const v of sorted.slice(0, 6)) {
         const resTag = v.height > 0 ? `${v.height}p${v.height >= 720 ? " HD" : ""}` : "Stream";
         const kbps = v.bandwidth > 0 ? `${Math.round(v.bandwidth / 1000)} kbps` : "";
@@ -910,7 +923,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const r = await fetch(`${ENGINE_BASE}/api/v1/downloads`, { headers: { Authorization: "Bearer " + tok } });
         if (!r.ok) { sendResponse({ connected: false, jobs: [] }); return; }
         const jobs = await r.json();
-        sendResponse({ connected: true, version: "12.1.0", jobs });
+        sendResponse({ connected: true, version: "12.1.1", jobs });
       } catch (_) {
         sendResponse({ connected: false, jobs: [] });
       }

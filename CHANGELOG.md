@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.1.1] — 2026-12-24
+### Security & Hardening
+* **Least-Privilege CI/CD & CodeQL Scanning (`.github/workflows/release.yml`, `.github/workflows/codeql.yml`):** Locked default workflow permissions to `contents: read`, disabled persisted git credentials (`persist-credentials: false`), isolated `contents: write` strictly to the tag-only `publish-release` job, added `concurrency` cancellation, and enabled automated GitHub CodeQL analysis (`javascript-typescript` & `actions`).
+* **SSE DNS-Rebinding Guard (`crates/hyperpull-core/src/main.rs`):** Enforced strict `Host: 127.0.0.1:49217` validation on `/api/v1/events` matching all other local API routes.
+* **Extension `postMessage` & URL Validation (`extension/`, `extension-firefox/`):** Restricted `stream_bridge.js` `postMessage` target origin to `location.origin` and validated `HLS_PLAYLIST_CAPTURED` URLs/variants in `background.js` (HTTP/HTTPS only, non-loopback, capped at 12 variants).
+* **Installer Canonical Zip-Slip & Binary-Planting Guard (`installer/HyperPullInstaller.cs`):** Added canonical `Path.GetFullPath` containment checks in `ExtractEmbeddedZip()` and explicit `%LOCALAPPDATA%\Microsoft\WindowsApps\winget.exe` resolution via `ResolveWingetExe()`.
+
 ## [12.1.0] — 2026-12-24
 ### Added & Fixed
 * **IDM-Grade Universal HLS / DASH Stream Capture (`extension/stream_bridge.js`, `frame_scanner.js`, `background.js`, `content.js`, `engine.rs`, `stream_hls.rs`):**

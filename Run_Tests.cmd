@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 echo ====================================================================
-echo   HyperPull v12.1.0 - Running Automated Rust Unit Test Suite
+echo   HyperPull v12.1.1 - Running Automated Rust Unit Test Suite
 echo ====================================================================
 cargo test --workspace
 if errorlevel 1 (

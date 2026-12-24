@@ -267,7 +267,7 @@ fn parse_cli_args(args: &[String]) -> Result<CliCmd, String> {
 }
 
 fn print_help() {
-    println!("HyperPull v12.1.0 CLI Companion");
+    println!("HyperPull v12.1.1 CLI Companion");
     println!("Usage:");
     println!("  hyperpull-cli add <url|magnet> [--lanes 1-64] [--dir PATH] [--checksum HASH] [--tag TAG] [--mirror URL] [--priority high|normal|low] [--preview]");
     println!("  hyperpull-cli priority <id> <high|normal|low>");

@@ -3,6 +3,7 @@
   window.__hpStreamBridgeInstalled = true;
 
   const seenUrls = new Set();
+  const postTarget = (location.origin && location.origin !== "null") ? location.origin : "*";
 
   function resolveUrl(rel, base) {
     try { return new URL(rel, base).href; } catch (_) { return rel; }
@@ -75,7 +76,7 @@
           url,
           frameUrl: location.href,
           variants
-        }, "*");
+        }, postTarget);
       } else if (text.includes("#EXTINF:")) {
         const info = parseHlsMediaDuration(text);
         if (info.segCount > 0) {
@@ -86,7 +87,7 @@
             frameUrl: location.href,
             durationSecs: info.durationSecs,
             segCount: info.segCount
-          }, "*");
+          }, postTarget);
         }
       }
     } else if (head.includes("<MPD") && head.includes("urn:mpeg:dash:schema:mpd")) {
@@ -98,7 +99,7 @@
         kind: "dash_manifest",
         url,
         frameUrl: location.href
-      }, "*");
+      }, postTarget);
     }
   }
 

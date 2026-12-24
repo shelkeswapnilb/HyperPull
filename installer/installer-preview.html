@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperPull v12.1.0 — DPI-Safe Portable Installer &amp; QA Harness</title>
+  <title>HyperPull v12.1.1 — DPI-Safe Portable Installer &amp; QA Harness</title>
   <style>
     :root {
       font-size: 16px;
@@ -175,7 +175,7 @@
   </style>
 </head>
 <body>
-  <section id="installerWin" class="installer-win" role="dialog" aria-label="HyperPull v12.1.0 Portable Installer">
+  <section id="installerWin" class="installer-win" role="dialog" aria-label="HyperPull v12.1.1 Portable Installer">
     <header class="win-header">
       <div class="hdr-brand">
         <span class="hp-badge" aria-hidden="true">
@@ -184,7 +184,7 @@
           </svg>
         </span>
         <div style="min-width:0;">
-          <h1 class="hdr-title">HyperPull v12.1.0 — Turbo Download Studio</h1>
+          <h1 class="hdr-title">HyperPull v12.1.1 — Turbo Download Studio</h1>
           <div class="hdr-sub">Zero-UAC Portable Installer · App, Browser Extensions, Shortcuts &amp; CLI Tools</div>
         </div>
       </div>
@@ -220,7 +220,7 @@
       <!-- VIEW 3: POST-INSTALL SUCCESS CARD -->
       <div id="viewComplete" style="display:none;">
         <div class="complete-card">
-          <div><span class="dep-pill verified">INSTALLED · v12.1.0</span></div>
+          <div><span class="dep-pill verified">INSTALLED · v12.1.1</span></div>
           <div style="font-size:1.05rem;font-weight:700;">HyperPull Studio is ready to launch</div>
           <div class="mono" style="font-size:0.8rem;color:var(--ink-code);">App Binary: C:\Users\User\AppData\Local\HyperPull\App\HyperPull.exe</div>
           <div class="mono" style="font-size:0.8rem;color:var(--ink-muted);">Extensions: C:\Users\User\AppData\Local\HyperPull\App\extension</div>
@@ -281,7 +281,7 @@
   <script>
     let curView = "setup", drawerOpen = false, stressIdx = 0, lineCnt = 0;
     const depState = [
-      { name: "HyperPull Core Engine", ver: "v12.1.0", detail: "9.4 MB single-EXE", st: "verified", label: "Verified" },
+      { name: "HyperPull Core Engine", ver: "v12.1.1", detail: "9.4 MB single-EXE", st: "verified", label: "Verified" },
       { name: "FFmpeg (Media Encoding)", ver: "v7.1", detail: "Already on PATH", st: "verified", label: "Verified" },
       { name: "yt-dlp (Stream Extraction)", ver: "2026.12", detail: "winget 14.8 MB", st: "fetching", label: "Fetching…" },
       { name: "aria2c (Multi-Thread Engine)", ver: "v1.37", detail: "Offline fallback", st: "fallback", label: "Bundled Fallback" }
@@ -341,7 +341,7 @@
 
     function cycleDemoPath() {
       const el = document.getElementById("pathDisplay");
-      const longP = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.1.0_x64\\bin\\App";
+      const longP = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.1.1_x64\\bin\\App";
       const next = el.title === longP ? "C:\\Users\\User\\AppData\\Local\\HyperPull\\App" : longP;
       el.title = next; el.textContent = middleEllipsisPath(next, 56);
     }
@@ -357,12 +357,12 @@
         addLog("#78CDD0", "[DEPS] winget verified FFmpeg v7.1 · Fetching yt-dlp 2026.12…");
         setTimeout(() => {
           setView("complete");
-          document.getElementById("statusText").textContent = "HyperPull v12.1.0 installed successfully";
+          document.getElementById("statusText").textContent = "HyperPull v12.1.1 installed successfully";
           document.getElementById("pctText").textContent = "100%";
           document.getElementById("progFill").style.width = "100%";
           document.getElementById("progFill").classList.add("done");
           document.getElementById("progMeta").classList.add("done");
-          addLog("#00978D", "[DONE] HyperPull v12.1.0 ready.");
+          addLog("#00978D", "[DONE] HyperPull v12.1.1 ready.");
           runDomQaAudit();
         }, 1200);
       } else if (curView === "uninstall") {
@@ -377,7 +377,7 @@
       document.documentElement.style.fontSize = stressIdx === 1 ? "21px" : "16px";
       if (stressIdx === 0) { setView("setup"); toggleDrawer(false); }
       else if (stressIdx === 1) { setView("setup"); toggleDrawer(false); }
-      else if (stressIdx === 2) { setView("setup"); const el = document.getElementById("pathDisplay"); const lp = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.1.0_x64\\bin\\App"; el.title = lp; el.textContent = middleEllipsisPath(lp, 52); }
+      else if (stressIdx === 2) { setView("setup"); const el = document.getElementById("pathDisplay"); const lp = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.1.1_x64\\bin\\App"; el.title = lp; el.textContent = middleEllipsisPath(lp, 52); }
       else if (stressIdx === 3) { setView("provisioner"); toggleDrawer(true); }
       else { setView("uninstall"); toggleDrawer(false); }
       requestAnimationFrame(runDomQaAudit);

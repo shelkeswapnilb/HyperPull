@@ -509,7 +509,7 @@ async fn main() -> anyhow::Result<()> {
     sync_main_queue_from_settings(&state);
     sync_native_messaging_on_startup(&state);
     prune_completed_history(&state);
-    activity_log().record("OK", "SYSTEM", "HyperPull v12.1.0 engine started on 127.0.0.1:49217");
+    activity_log().record("OK", "SYSTEM", "HyperPull v12.1.1 engine started on 127.0.0.1:49217");
 
     let sched_state = state.clone();
     tokio::spawn(async move {
@@ -732,7 +732,7 @@ async fn main() -> anyhow::Result<()> {
         .merge(api_routes)
         .with_state(state.clone());
 
-    println!("HyperPull v12.1.0 Engine Active -> http://{addr}/?token={token}");
+    println!("HyperPull v12.1.1 Engine Active -> http://{addr}/?token={token}");
 
     let shutdown_state = state.clone();
     axum::serve(listener, app)
@@ -1283,7 +1283,7 @@ async fn get_system_status(State(state): State<Arc<AppState>>) -> Json<SystemSta
     let sched_active = !s.schedule_enabled || state.scheduler_force_running.load(Ordering::Relaxed) || is_within_schedule_days_and_window(&s.schedule_days, &s.schedule_start, &s.schedule_stop);
     let (_, alt_active, active_mbps) = compute_active_speed_cap(&s);
     Json(SystemStatus {
-        version: "12.1.0",
+        version: "12.1.1",
         ffmpeg_available: media_convert::find_ffmpeg().is_some(),
         ytdlp_available: media_convert::find_ytdlp().is_some(),
         js_runtime_available: media_convert::find_js_runtime().is_some(),
@@ -1324,8 +1324,18 @@ async fn probe_formats(
 
 async fn sse_events(
     State(state): State<Arc<AppState>>,
+    headers: axum::http::HeaderMap,
     Query(q): Query<TokenQuery>,
 ) -> Result<Sse<impl futures_util::Stream<Item = Result<Event, Infallible>>>, StatusCode> {
+    let expected_host = format!("127.0.0.1:{BIND_PORT}");
+    let host_ok = headers
+        .get(header::HOST)
+        .and_then(|v| v.to_str().ok())
+        .map(|h| h == expected_host)
+        .unwrap_or(false);
+    if !host_ok {
+        return Err(StatusCode::FORBIDDEN);
+    }
     let provided = q.token.as_deref().unwrap_or("");
     if !verify_token(provided, &state.token) {
         return Err(StatusCode::UNAUTHORIZED);
@@ -5071,14 +5081,14 @@ async fn webdav_list_dir(
 }
 
 async fn check_app_update(State(state): State<Arc<AppState>>) -> Json<Value> {
-    const CURRENT: &str = "12.1.0";
+    const CURRENT: &str = "12.1.1";
     let client = state.client_h1.read().clone();
     let res = tokio::time::timeout(
         std::time::Duration::from_secs(6),
         client
             .get("https://api.github.com/repos/hyperpull-app/hyperpull/releases/latest")
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "HyperPull/12.1.0")
+            .header("User-Agent", "HyperPull/12.1.1")
             .send(),
     )
     .await;
