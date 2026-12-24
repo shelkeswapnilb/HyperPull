@@ -1035,7 +1035,7 @@
     };
 
     const dlLabel = document.createElement("span");
-    dlLabel.textContent = "⚡ HyperPull v12.0.1 ▾";
+    dlLabel.textContent = "⚡ HyperPull v12.0.2 ▾";
     dlLabel.style.cssText = "font-weight:700;font-size:12px;cursor:pointer;";
     dlLabel.onclick = (e) => {
       if (dragMoved) {
@@ -1093,7 +1093,7 @@
         const smBtn = document.createElement("button");
         const nicePreset = (smartModeCfg.preset || "1080p_mp4").replace("_", " ").toUpperCase();
         smBtn.textContent = `⚡ Smart Pull (${nicePreset})`;
-        smBtn.style.cssText = "width:100%;padding:8px 10px;border-radius:8px;border:1px solid #0093A5;background:#0093A5;color:#051230;cursor:pointer;font-size:12px;font-weight:700;text-align:center;";
+        smBtn.style.cssText = "width:100%;padding:8px 10px;border-radius:8px;border:1px solid #0093A5;background:#0093A5;color:#F8F2C8;white-space:nowrap;line-height:1.45;cursor:pointer;font-size:12px;font-weight:700;text-align:center;";
         smBtn.onclick = () => {
           const t0 = performance.now();
           smBtn.textContent = "Dispatching Smart Pull...";
@@ -1189,7 +1189,7 @@
         err.style.cssText = "padding:8px;color:#fca5a5;font-size:11.5px;background:#2d1218;border-radius:8px;";
         const retry = document.createElement("button");
         retry.textContent = "↻ Retry Format Scan";
-        retry.style.cssText = "margin-top:6px;width:100%;padding:6px;border-radius:8px;border:none;background:#0093A5;color:#051230;cursor:pointer;font-weight:600;";
+        retry.style.cssText = "margin-top:6px;width:100%;padding:6px;border-radius:8px;border:none;background:#0093A5;color:#F8F2C8;white-space:nowrap;line-height:1.45;cursor:pointer;font-weight:600;";
         retry.onclick = () => triggerLiveProbe(false);
         menu.append(err, retry);
       } else if (probeData && probeData.formats && probeData.formats.length > 0) {
@@ -1200,7 +1200,7 @@
           if (k !== "all" && cnt === 0) continue;
           const tb = document.createElement("button");
           tb.textContent = `${k.toUpperCase()} (${cnt})`;
-          tb.style.cssText = `padding:3px 7px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:700;background:${activeTab === k ? "#0093A5" : "#12354E"};color:${activeTab === k ? "#051230" : "#A9BDC8"};`;
+          tb.style.cssText = `padding:3px 7px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:700;background:${activeTab === k ? "#0093A5" : "#12354E"};color:${activeTab === k ? "#F8F2C8" : "rgba(188,228,229,0.75)"};white-space:nowrap;line-height:1.45;`;
           tb.onclick = () => { activeTab = k; renderWidget(); };
           tabs.appendChild(tb);
         }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperPull v12.0.1 — Universal Turbo Download Studio</title>
+  <title>HyperPull v12.0.2 — Universal Turbo Download Studio</title>
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -48,6 +48,7 @@
       --bg-canvas: var(--wada-paper);
       --bg-surface: var(--wada-ecru);
       --bg-elevated: #FAF8F3;
+      --bg-input: #FAF8F3;
       --bg-hover: var(--wada-ecru-hover);
       --bg-active-pill: var(--wada-glaucous);
       --ink-primary: var(--wada-slate-green);
@@ -58,8 +59,8 @@
       /* Semantic Functional Accents (Light) */
       --cta-bg: var(--wada-cerulean);
       --cta-bg-hover: var(--wada-vandar-blue);
-      --cta-ink: var(--wada-indigo);
-      --cta-ink-hover: var(--wada-paper);
+      --cta-ink: var(--wada-sulphur);
+      --cta-ink-hover: var(--wada-sulphur);
       --state-active-bar: var(--wada-cerulean);
       --state-active-text: var(--wada-vandar-blue);
       --state-done-bar: var(--wada-cossack-green);
@@ -68,7 +69,7 @@
       --state-warn-ink: var(--wada-slate-green);
       --state-warn-text: var(--wada-dark-ocher);
       --state-err-fill: var(--wada-english-red);
-      --state-err-ink: var(--wada-indigo);
+      --state-err-ink: var(--wada-sulphur);
       --state-err-text: var(--wada-deep-etruscan);
       --state-err-bg: rgba(217, 102, 41, 0.11);
       --graph-dl: var(--wada-benzol-green);
@@ -106,19 +107,20 @@
       /* Dark Mode Surface & Ink Tokens (Deep Indigo Ink) */
       --bg-canvas: var(--wada-indigo);
       --bg-surface: var(--wada-tyrian);
-      --bg-elevated: #0B213E;
+      --bg-elevated: #0A1C3D;
+      --bg-input: #0A1C3D;
       --bg-hover: var(--wada-tyrian-hover);
       --bg-active-pill: var(--wada-tyrian-pill);
       --ink-primary: var(--wada-sulphur);
-      --ink-secondary: var(--wada-ash-blue);
+      --ink-secondary: rgba(188, 228, 229, 0.75);
       --border-hairline: var(--wada-andover);
       --focus-ring: var(--wada-calamine-blue);
 
       /* Semantic Functional Accents (Dark) */
       --cta-bg: var(--wada-cerulean);
-      --cta-bg-hover: var(--wada-calamine-blue);
-      --cta-ink: var(--wada-indigo);
-      --cta-ink-hover: var(--wada-indigo);
+      --cta-bg-hover: #007A8A;
+      --cta-ink: var(--wada-sulphur);
+      --cta-ink-hover: var(--wada-sulphur);
       --state-active-bar: var(--wada-cerulean);
       --state-active-text: var(--wada-calamine-blue);
       --state-done-bar: var(--wada-benzol-green);
@@ -127,7 +129,7 @@
       --state-warn-ink: var(--wada-indigo);
       --state-warn-text: var(--wada-yellow-ocher);
       --state-err-fill: var(--wada-english-red);
-      --state-err-ink: var(--wada-indigo);
+      --state-err-ink: var(--wada-sulphur);
       --state-err-text: var(--wada-english-red);
       --state-err-bg: rgba(217, 102, 41, 0.16);
       --graph-dl: var(--wada-benzol-green);
@@ -156,7 +158,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
-    html, body { height: 100%; overflow: hidden; background: var(--bg-canvas); color: var(--ink-primary); -webkit-font-smoothing: antialiased; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg-canvas); color: var(--ink-primary); line-height: 1.45; -webkit-font-smoothing: antialiased; }
     .mono, .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
 
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -178,7 +180,7 @@
       transition: width 180ms cubic-bezier(0.2, 0, 0, 1), min-width 180ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
       z-index: 60;
     }
-    .drawer-header { padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-hairline); height: 52px; min-height: 52px; }
+    .drawer-header { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-hairline); min-height: 54px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: -0.02em; color: var(--ink-primary); white-space: nowrap; overflow: hidden; }
     .brand-icon { width: 24px; height: 24px; border-radius: 5px; flex-shrink: 0; }
     .brand-ver { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); color: var(--ink-secondary); }
@@ -224,7 +226,7 @@
     .app-shell.drawer-collapsed .nav-btn { justify-content: center; padding: 8px 0; }
 
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(5, 18, 48, 0.45); z-index: 50; }
-    .icon-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); color: var(--ink-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 120ms ease, border-color 120ms ease; }
+    .icon-btn { min-width: 32px; min-height: 32px; padding: 4px; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); color: var(--ink-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 120ms ease, border-color 120ms ease; }
     .icon-btn:hover { background: var(--bg-hover); border-color: var(--ink-secondary); }
     .mobile-menu-btn { display: none; }
 
@@ -242,9 +244,8 @@
     main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-canvas); }
 
     header.telemetry-bar {
-      height: 52px;
-      min-height: 52px;
-      padding: 0 16px;
+      min-height: 56px;
+      padding: 10px 20px;
       border-bottom: 1px solid var(--border-hairline);
       background: var(--bg-surface);
       display: flex;
@@ -263,11 +264,11 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 10px;
+      padding: 6px 12px;
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      background: var(--bg-canvas);
-      height: 36px;
+      background: var(--bg-input);
+      min-height: 38px;
     }
     .spark-metrics { display: flex; flex-direction: column; line-height: 1.15; min-width: 98px; text-align: right; }
     .spark-dl { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--state-done-text); }
@@ -277,8 +278,10 @@
     /* Throttle Popover */
     .throttle-wrap { position: relative; }
     .throttle-btn {
-      height: 32px;
-      padding: 0 10px;
+      min-height: 34px;
+      padding: 6px 12px;
+      line-height: 1.45;
+      white-space: nowrap;
       border-radius: 6px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-canvas);
@@ -333,12 +336,13 @@
 
     /* ================= CONTROLS, BUTTONS & INPUTS ================= */
     input, select, textarea {
-      background: var(--bg-canvas);
+      background: var(--bg-input);
       border: 1px solid var(--border-hairline);
       color: var(--ink-primary);
-      padding: 7px 10px;
+      padding: 8px 12px;
       border-radius: 6px;
       font-size: 12.5px;
+      line-height: 1.45;
       outline: none;
       transition: border-color 120ms ease;
     }
@@ -348,10 +352,11 @@
       background: var(--cta-bg);
       color: var(--cta-ink);
       border: 1px solid var(--cta-bg);
-      padding: 7px 12px;
+      padding: 8px 16px;
       border-radius: 6px;
-      font-weight: 600;
-      font-size: 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.45;
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
       white-space: nowrap;
@@ -363,14 +368,14 @@
     .btn:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink-hover); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-cyan { background: var(--wada-vandar-blue); border-color: var(--wada-vandar-blue); color: var(--wada-paper); }
-    .btn-cyan:hover { background: var(--wada-cerulean); border-color: var(--wada-cerulean); color: var(--wada-indigo); }
+    .btn-cyan:hover { background: var(--wada-cerulean); border-color: var(--wada-cerulean); color: var(--wada-sulphur); }
     .btn-ghost { background: var(--bg-canvas); color: var(--ink-primary); border: 1px solid var(--border-hairline); }
     .btn-ghost:hover { background: var(--bg-hover); border-color: var(--ink-secondary); color: var(--ink-primary); }
     .btn-danger { background: transparent; color: var(--state-err-text); border: 1px solid var(--state-err-fill); }
     .btn-danger:hover { background: var(--state-err-fill); color: var(--state-err-ink); }
     .btn-del-confirm { background: var(--state-err-fill) !important; color: var(--state-err-ink) !important; border-color: var(--state-err-fill) !important; }
-    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 5px; }
-    .toggle-pill { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; height: 32px; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); font-size: 12px; cursor: pointer; user-select: none; color: var(--ink-primary); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; line-height: 1.45; border-radius: 5px; white-space: nowrap; }
+    .toggle-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 34px; line-height: 1.45; white-space: nowrap; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-input); font-size: 12px; cursor: pointer; user-select: none; color: var(--ink-primary); }
 
     /* ================= COLLAPSIBLE BREADCRUMB BAR ================= */
     .crumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 16px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); font-size: 11.5px; min-height: 32px; flex-shrink: 0; }
@@ -457,8 +462,9 @@
     .job-chk { width: 14px; height: 14px; accent-color: var(--wada-cerulean); cursor: pointer; flex-shrink: 0; opacity: 0.45; transition: opacity 100ms ease; }
     .tx-row:hover .job-chk, .tx-row.selected .job-chk, .job-chk:checked { opacity: 1; }
     .file-glyph {
-      width: 28px;
-      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 2px 4px;
       border-radius: 5px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
@@ -550,8 +556,10 @@
     .tx-row.state-error .tx-actions { opacity: 1; }
     @media (hover: none) { .tx-actions { opacity: 1; } }
     .act-icon {
-      width: 28px;
-      height: 28px;
+      min-width: 30px;
+      min-height: 30px;
+      padding: 4px 6px;
+      white-space: nowrap;
       border-radius: 5px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-canvas);
@@ -739,7 +747,7 @@
     .modal { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 8px; width: 640px; max-width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 13px; }
     .lan-login-bg { position: fixed; inset: 0; background: rgba(5, 18, 48, 0.88); z-index: 500; display: none; align-items: center; justify-content: center; }
     .lan-login-bg.open { display: flex; }
-    .qr-box { background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid var(--border-hairline); display: inline-flex; align-items: center; justify-content: center; }
+    .qr-box { background: #F7F5EE; padding: 10px; border-radius: 6px; border: 1px solid var(--border-hairline); display: inline-flex; align-items: center; justify-content: center; }
 
     .drop-overlay {
       position: fixed;
@@ -852,7 +860,7 @@
     .ftree-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .ftree-toggle { background: none; border: none; color: var(--ink-secondary); cursor: pointer; font-size: 11px; width: 16px; text-align: center; flex-shrink: 0; }
     .ftree-prio { padding: 2px 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; border-radius: 4px; border: 1px solid var(--border-hairline); cursor: pointer; }
-    .ftree-prio.p-high { background: var(--wada-cerulean); color: var(--wada-indigo); border-color: var(--wada-cerulean); }
+    .ftree-prio.p-high { background: var(--wada-cerulean); color: var(--wada-sulphur); border-color: var(--wada-cerulean); }
     .ftree-prio.p-normal { background: var(--bg-surface); color: var(--ink-secondary); }
     .ftree-prio.p-skip { background: var(--state-warn-fill); color: var(--state-warn-ink); border-color: var(--state-warn-text); }
     .disk-meter-bar { height: 6px; border-radius: 3px; background: var(--border-hairline); overflow: hidden; width: 100%; }
@@ -942,8 +950,9 @@
     /* Compact Cmd+K Search Trigger in Rail */
     .rail-cmd-trigger {
       margin: 8px 8px 2px;
-      height: 30px;
-      padding: 0 8px 0 9px;
+      min-height: 34px;
+      padding: 6px 10px;
+      line-height: 1.45;
       border-radius: 6px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-canvas);
@@ -1004,9 +1013,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 18px;
+      min-height: 20px;
       min-width: auto;
-      padding: 0 6px;
+      padding: 2px 6px;
       white-space: nowrap;
       border-radius: 4px;
       border: 1px solid var(--keycap-border);
@@ -1016,7 +1025,7 @@
       font-variant-numeric: tabular-nums;
       font-size: 10px;
       font-weight: 600;
-      line-height: 1;
+      line-height: 1.35;
       letter-spacing: 0.02em;
       flex-shrink: 0;
       opacity: 1;
@@ -1025,16 +1034,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 18px;
-      padding: 0 5px;
+      min-height: 20px;
+      padding: 2px 6px;
+      white-space: nowrap;
       border-radius: 4px;
-      border: 1px solid rgba(5, 18, 48, 0.28);
-      background: rgba(5, 18, 48, 0.10);
+      border: 1px solid rgba(248, 242, 200, 0.35);
+      background: rgba(5, 18, 48, 0.22);
       color: inherit;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 10px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.35;
     }
 
     /* Collapsible File Types Disclosure inside Rail */
@@ -1201,8 +1212,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 18px;
-      padding: 0 5px;
+      min-height: 20px;
+      padding: 2px 6px;
+      white-space: nowrap;
+      line-height: 1.35;
       border-radius: 4px;
       border: 1px solid #2D3F4B;
       color: rgba(188, 228, 229, 0.72);
@@ -1236,9 +1249,8 @@
     }
 
     .studio-header {
-      height: 48px;
-      min-height: 48px;
-      padding: 0 16px;
+      min-height: 54px;
+      padding: 10px 20px;
       border-bottom: 1px solid var(--border-hairline);
       background: var(--bg-surface);
       display: flex;
@@ -1351,9 +1363,8 @@
     }
 
     .studio-footer {
-      height: 42px;
-      min-height: 42px;
-      padding: 0 16px;
+      min-height: 48px;
+      padding: 10px 20px;
       border-top: 1px solid var(--border-hairline);
       background: var(--bg-surface);
       display: flex;
@@ -1442,8 +1453,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 20px;
-      padding: 0 7px;
+      min-height: 24px;
+      padding: 2px 8px;
+      line-height: 1.4;
       border-radius: 4px;
       border: 1px solid var(--wada-cerulean);
       background: rgba(0, 147, 165, 0.11);
@@ -1487,7 +1499,7 @@
 
     .ft-badge {
       display: inline-flex; align-items: center; justify-content: center;
-      height: 19px; min-width: 34px; padding: 0 5px; border-radius: 3px;
+      min-height: 22px; min-width: 34px; padding: 2px 6px; line-height: 1.35; white-space: nowrap; border-radius: 3px;
       font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
       letter-spacing: 0.03em; border: 1px solid var(--border-hairline); flex-shrink: 0;
     }
@@ -1538,9 +1550,9 @@
     .onboard-step-pill.done { border-color: var(--wada-cossack-green); color: var(--state-done-text); }
 
     .settings-hub { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--bg-canvas); }
-    .settings-top { height: 50px; min-height: 50px; padding: 0 16px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .settings-top { min-height: 56px; padding: 10px 20px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
     [data-theme="dark"] .settings-top { border-bottom-color: #2D3F4B; }
-    .settings-search { width: 290px; max-width: 100%; height: 32px; padding: 0 10px; font-size: 12px; }
+    .settings-search { width: 290px; max-width: 100%; min-height: 36px; padding: 6px 12px; font-size: 12.5px; line-height: 1.45; }
     .settings-body-split { flex: 1; min-height: 0; display: flex; overflow: hidden; }
     .settings-nav { width: 224px; min-width: 224px; border-right: 1px solid var(--border-hairline); background: var(--bg-surface); padding: 10px 8px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; flex-shrink: 0; }
     [data-theme="dark"] .settings-nav { border-right-color: #2D3F4B; }
@@ -1585,7 +1597,7 @@
         <div class="brand">
           <img class="brand-icon" src="/icon-192.png" alt="HyperPull" />
           <span class="brand-text">HyperPull</span>
-          <span class="brand-ver">v12.0.1</span>
+          <span class="brand-ver">v12.0.2</span>
         </div>
         <button class="icon-btn desktop-collapse-btn" title="Collapse / Expand Rail (Ctrl+B)" onclick="toggleCollapse()">
           <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
@@ -1768,7 +1780,7 @@
 
         <div class="rail-status-bar">
           <div id="sysStatus" class="sys-status">Connecting…</div>
-          <button class="icon-btn" style="width:26px;height:26px;" title="Toggle Light / Dark Sanzo Wada Theme" onclick="toggleTheme()">
+          <button class="icon-btn" style="min-width:28px;min-height:28px;padding:4px;" title="Toggle Light / Dark Sanzo Wada Theme" onclick="toggleTheme()">
             <svg class="nav-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1.8" x2="8" y2="3.2"/><line x1="8" y1="12.8" x2="8" y2="14.2"/><line x1="1.8" y1="8" x2="3.2" y2="8"/><line x1="12.8" y1="8" x2="14.2" y2="8"/><line x1="3.6" y1="3.6" x2="4.6" y2="4.6"/><line x1="11.4" y1="11.4" x2="12.4" y2="12.4"/><line x1="12.4" y1="3.6" x2="11.4" y2="4.6"/><line x1="4.6" y1="11.4" x2="3.6" y2="12.4"/></svg>
           </button>
         </div>
@@ -3091,7 +3103,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <span id="mwAggSpeed" class="mono" style="font-size:11.5px;font-weight:700;color:var(--state-done-text);">0.00 MB/s</span>
-        <button class="icon-btn" style="width:22px;height:22px;font-size:11px;" title="Close Mini-Widget" onclick="toggleMiniWidgetPreview(false)">✕</button>
+        <button class="icon-btn" style="min-width:26px;min-height:26px;padding:2px;font-size:11px;" title="Close Mini-Widget" onclick="toggleMiniWidgetPreview(false)">✕</button>
       </div>
     </div>
     <div id="mwTopList" class="mw-body"></div>
@@ -6020,7 +6032,7 @@
       for (let i = 0; i < filtered.length; i++) {
         rowOffsets[i] = y;
         const isErr = (filtered[i].status || "").startsWith("Error");
-        y += isErr ? 104 : 72;
+        y += isErr ? 112 : 76;
       }
       totalVirtualHeight = y;
     }
@@ -6050,7 +6062,7 @@
         + (focusedJobId === j.id ? " kb-focused" : "")
         + (selectedJobs.has(j.id) ? " selected" : "");
       row.style.top = rowOffsets[idx] + "px";
-      row.style.height = (isErr ? 104 : 72) + "px";
+      row.style.minHeight = (isErr ? 112 : 76) + "px";
       row.setAttribute("data-job-id", j.id);
       row.setAttribute("data-row-idx", String(idx));
       row.setAttribute("role", "row");
@@ -9456,9 +9468,9 @@
         const res = await fetch("/api/v1/system/check-update", { headers: authHeaders() });
         if (!res.ok) { showToast("Update check failed", "err"); return; }
         const d = await res.json();
-        showToast(d.message || "HyperPull v12.0.1 Gold Master is up to date ✓", "ok");
+        showToast(d.message || "HyperPull v12.0.2 Gold Master is up to date ✓", "ok");
       } catch (e) {
-        showToast("Offline — running HyperPull v12.0.1 Gold Master", "ok");
+        showToast("Offline — running HyperPull v12.0.2 Gold Master", "ok");
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = "🔍 Check Updates"; }
       }

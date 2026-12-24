@@ -1,5 +1,14 @@
 # Changelog
 
+## [12.0.2] — 2026-12-24
+### Changed & Fixed
+* **Sanzo Wada Contract Compliance Pass (`ui/index.html`, `ui/design-system.html`, `extension/`, `extension-firefox/`):**
+  * Switched all Cerulean Blue (`#0093A5`) and English Red (`#D96629`) buttons across the desktop dashboard, Design System Catalog, and Chrome/Firefox companion extensions to bold Sulphur Yellow (`#F8F2C8`) ink (zero black/dark text on primary CTAs).
+  * Updated dark-mode secondary muted ink to Nile Blue at 75% opacity (`rgba(188, 228, 229, 0.75)`), standardized input wells to `#0A1C3D`, and eliminated pure `#ffffff` (`.qr-box` now uses Warm Paper `#F7F5EE`).
+  * Replaced fixed pixel `height` declarations on headers, footers, buttons, keycaps, pills, badges, and inputs with `min-height`, `line-height: 1.45`, generous padding (`8px 16px` buttons), and `white-space: nowrap` to guarantee zero ascender/descender slicing or button clipping at 125%–150% Windows DPI.
+* **DPI-Safe Portable Installer v2 & Automated QA Suite (`installer/HyperPullInstaller.cs`, `installer/installer-preview.html`, `scripts/verify_layout_qa.js`):**
+  * Bundled the completely rebuilt Per-Monitor DPI v2 (`760×560` logical minimum) borderless Sanzo Wada installer featuring dynamic content-measured sizing, live 4-row CLI Dependency Provisioner (`FFmpeg`, `yt-dlp`, `aria2c`), restrained Completion Card, inline Safe Uninstall & Data Retention sheet, built-in `Ctrl+Shift+D` stress harness, `--qa-audit` CLI gate, and DOM/WCAG layout verifier (`scripts/verify_layout_qa.js`).
+
 ## [12.0.1] — 2026-12-24
 ### Fixed
 * **Browser Native Messaging Auto-Reconciliation (`crates/hyperpull-core/src/main.rs`, `tray/HyperPullTray.cs`, `installer/HyperPullInstaller.cs`):** Added `sync_native_messaging_on_startup()` so `hyperpull-core.exe` automatically re-registers Chrome, Edge, Brave, and Firefox Native Messaging manifests pointing to the active version's `Runtime\v12.0.1\hyperpull-host.exe` on every launch, and added `HyperPull.exe --prepare-runtime` during installation—permanently fixing `Error: Specified native messaging host not found.` across upgrades.

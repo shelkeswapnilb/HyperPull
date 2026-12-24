@@ -766,7 +766,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const r = await fetch(`${ENGINE_BASE}/api/v1/downloads`, { headers: { Authorization: "Bearer " + tok } });
         if (!r.ok) { sendResponse({ connected: false, jobs: [] }); return; }
         const jobs = await r.json();
-        sendResponse({ connected: true, version: "12.0.1", jobs });
+        sendResponse({ connected: true, version: "12.0.2", jobs });
       } catch (_) {
         sendResponse({ connected: false, jobs: [] });
       }

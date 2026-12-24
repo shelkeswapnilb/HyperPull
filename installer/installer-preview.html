@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperPull v12.0.2 — DPI-Safe Portable Installer &amp; QA Harness</title>
+  <style>
+    :root {
+      font-size: 16px;
+      --bg-canvas: #051230;
+      --bg-inset: #0A1C3D;
+      --bg-header: #12354E;
+      --bg-hover: #19425F;
+      --bg-footer: #081838;
+      --border: #2D3F4B;
+      --ink-primary: #F8F2C8;
+      --ink-code: #BCE4E5;
+      --ink-muted: #A9BDC8;
+      --cerulean: #0093A5;
+      --cerulean-h: #00A6BA;
+      --calamine: #78CDD0;
+      --cossack: #437742;
+      --benzol: #00978D;
+      --yellow-orange: #F99D1B;
+      --english-red: #D96629;
+      --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+    body {
+      min-height: 100vh; background: #030A1C; color: var(--ink-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; padding: 1.5rem;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
+
+    /* Fluid DPI-Safe Shell: 760px x 560px Minimum, Expands Gracefully on 150% Font Scale */
+    .installer-win {
+      min-width: 760px; width: min(100%, 47.5rem); min-height: 560px;
+      background: var(--bg-canvas); border: 1px solid var(--border); border-radius: 6px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    /* 1. Header Zone (padding: 20px 24px, dedicated 32px top-right controls) */
+    .win-header {
+      padding: 1.25rem 1.5rem; background: var(--bg-header); border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; user-select: none;
+    }
+    .hdr-brand { display: flex; align-items: flex-start; gap: 0.875rem; min-width: 0; flex: 1; }
+    .hp-badge {
+      width: 1.75rem; height: 1.75rem; border-radius: 5px; background: var(--bg-canvas);
+      border: 1.4px solid var(--cerulean); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .hdr-title { font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--ink-primary); letter-spacing: -0.01em; }
+    .hdr-sub { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-muted); margin-top: 0.15rem; }
+    .win-controls { display: flex; gap: 0.25rem; flex-shrink: 0; }
+    .win-ctl {
+      width: 2rem; height: 2rem; border: 1px solid transparent; border-radius: 4px;
+      background: transparent; color: var(--ink-muted); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .win-ctl:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .win-ctl.close:hover { background: var(--english-red); color: var(--ink-primary); }
+
+    /* 2. Generous Content Body */
+    .win-body { padding: 1.25rem 1.5rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .sec-cap { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); line-height: 1.45; margin-bottom: 0.5rem; }
+
+    /* Install Location Flex Row */
+    .path-row { display: flex; gap: 0.625rem; align-items: stretch; margin-bottom: 1.25rem; }
+    .path-box {
+      flex: 1; min-width: 0; min-height: 2.5rem; padding: 0.5rem 0.75rem; border-radius: 4px;
+      background: var(--bg-inset); border: 1px solid var(--border); color: var(--ink-code);
+      font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.45;
+      display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+    }
+
+    /* Spacious Option Checkboxes (gap: 14px) */
+    .opt-list { display: flex; flex-direction: column; gap: 0.875rem; }
+    .wada-chk { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; font-size: 0.875rem; line-height: 1.45; color: #ECEAD2; user-select: none; }
+    .wada-chk input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .wada-chk-box {
+      width: 1rem; height: 1rem; margin-top: 0.18rem; border-radius: 3px; border: 1px solid var(--border);
+      background: var(--bg-inset); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .wada-chk:hover .wada-chk-box { border-color: var(--calamine); }
+    .wada-chk input:checked + .wada-chk-box { background: var(--cerulean); border-color: var(--cerulean); }
+    .wada-chk input:focus-visible + .wada-chk-box { outline: 2px solid var(--calamine); outline-offset: 2px; }
+    .wada-chk-box svg { opacity: 0; }
+    .wada-chk input:checked + .wada-chk-box svg { opacity: 1; }
+    .chk-sub { display: block; font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.15rem; }
+    .warn-size-pill {
+      display: inline-flex; align-items: center; margin-left: 0.5rem; padding: 0.125rem 0.5rem;
+      border-radius: 3px; border: 1px solid var(--yellow-orange); background: rgba(249, 157, 27, 0.14);
+      color: var(--yellow-orange); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+
+    /* Live 4-Row CLI Dependency Provisioner */
+    .dep-grid { display: flex; flex-direction: column; gap: 0.55rem; }
+    .dep-card {
+      min-height: 3rem; padding: 0.55rem 0.875rem; border-radius: 4px;
+      background: var(--bg-inset); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .dep-card.fetching { border-color: var(--cerulean); }
+    .dep-left { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .dep-ver { padding: 0.1rem 0.45rem; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-canvas); color: var(--ink-code); font-family: var(--font-mono); font-size: 0.72rem; white-space: nowrap; }
+    .dep-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .dep-pill { padding: 0.2rem 0.6rem; border-radius: 3px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .dep-pill.verified { background: var(--cossack); color: var(--ink-primary); }
+    .dep-pill.fetching { background: var(--cerulean); color: var(--ink-primary); }
+    .dep-pill.fallback { background: var(--yellow-orange); color: var(--bg-canvas); }
+    .dep-pill.pending { background: var(--bg-header); color: var(--ink-muted); border: 1px solid var(--border); }
+    .spinner { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--cerulean); animation: hpSpin 0.8s linear infinite; flex-shrink: 0; }
+    @keyframes hpSpin { to { transform: rotate(360deg); } }
+
+    /* Completion Card */
+    .complete-card {
+      padding: 1.25rem; border-radius: 6px; background: var(--bg-inset); border: 1px solid var(--cossack);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    /* Status & 8px Progress Zone */
+    .prog-zone { margin: 1.375rem 0 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .prog-meta { min-height: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.45; color: var(--calamine); }
+    .prog-meta.done { color: var(--benzol); }
+    .prog-track { width: 100%; height: 8px; border-radius: 4px; background: var(--bg-inset); border: 1px solid var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--cerulean); transition: width 160ms linear, background 160ms ease; }
+    .prog-fill.done { background: var(--cossack); }
+
+    /* Collapsible Dark-Scrollbar Console Drawer */
+    .console-acc { border: 1px solid var(--border); border-radius: 4px; background: var(--bg-inset); overflow: hidden; }
+    .console-acc-btn {
+      width: 100%; min-height: 2.375rem; padding: 0.5rem 0.875rem; border: none; background: transparent;
+      color: var(--ink-primary); font-size: 0.8125rem; font-weight: 600; line-height: 1.45; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .console-acc-btn:hover { background: var(--bg-header); }
+    .console-term {
+      display: none; height: 9.75rem; overflow-y: auto; padding: 0.65rem 0.875rem;
+      border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5;
+      scrollbar-width: thin; scrollbar-color: #2D3F4B #051230;
+    }
+    .console-term.open { display: block; }
+    .console-term::-webkit-scrollbar { width: 6px; }
+    .console-term::-webkit-scrollbar-track { background: #051230; }
+    .console-term::-webkit-scrollbar-thumb { background: #2D3F4B; border-radius: 3px; }
+
+    /* Full-Width Footer Bar (padding: 16px 24px, white-space: nowrap everywhere!) */
+    .win-footer {
+      padding: 1rem 1.5rem; background: var(--bg-footer); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .footer-right { display: flex; align-items: center; gap: 0.75rem; }
+    .btn {
+      padding: 0.5625rem 1.125rem; border-radius: 4px; font-size: 0.875rem; font-weight: 600; line-height: 1.4;
+      white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
+      border: 1px solid var(--border); background: var(--bg-header); color: var(--ink-primary);
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--calamine); }
+    .btn-primary { padding: 0.5625rem 1.375rem; background: var(--cerulean); border-color: var(--cerulean); color: var(--ink-primary); font-weight: 700; }
+    .btn-primary:hover { background: var(--cerulean-h); border-color: var(--cerulean-h); }
+    .btn-danger { padding: 0.5625rem 1.375rem; background: var(--english-red); border-color: var(--english-red); color: var(--ink-primary); font-weight: 700; }
+    .btn-uninstall-link { padding: 0.5rem 0.75rem; background: transparent; border-color: rgba(217, 102, 41, 0.35); color: var(--english-red); font-weight: 500; }
+    .btn-uninstall-link:hover { background: rgba(217, 102, 41, 0.14); border-color: var(--english-red); }
+
+    /* QA Stress Bar below preview */
+    .qa-bar {
+      width: min(100%, 47.5rem); padding: 0.65rem 1rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-header);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; font-size: 0.78rem;
+    }
+    .qa-result { font-family: var(--font-mono); font-size: 0.75rem; color: var(--benzol); }
+    .qa-result.fail { color: var(--english-red); }
+  </style>
+</head>
+<body>
+  <section id="installerWin" class="installer-win" role="dialog" aria-label="HyperPull v12.0.2 Portable Installer">
+    <header class="win-header">
+      <div class="hdr-brand">
+        <span class="hp-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#F8F2C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="2.5" x2="8" y2="11"/><polyline points="4.5 8 8 11.5 11.5 8"/><line x1="3.5" y1="13.8" x2="12.5" y2="13.8"/>
+          </svg>
+        </span>
+        <div style="min-width:0;">
+          <h1 class="hdr-title">HyperPull v12.0.2 — Turbo Download Studio</h1>
+          <div class="hdr-sub">Zero-UAC Portable Installer · App, Browser Extensions, Shortcuts &amp; CLI Tools</div>
+        </div>
+      </div>
+      <div class="win-controls">
+        <button class="win-ctl" title="Minimize" aria-label="Minimize">─</button>
+        <button class="win-ctl close" title="Close" aria-label="Close">✕</button>
+      </div>
+    </header>
+
+    <div class="win-body">
+      <!-- VIEW 1: SETUP CONFIGURATION -->
+      <div id="viewSetup">
+        <div class="sec-cap">Install Location</div>
+        <div class="path-row">
+          <div id="pathDisplay" class="path-box" title="C:\Users\User\AppData\Local\HyperPull\App">C:\Users\User\AppData\Local\HyperPull\App</div>
+          <button class="btn" onclick="cycleDemoPath()">Change…</button>
+        </div>
+
+        <div class="opt-list">
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Create Desktop &amp; Start Menu shortcuts</span></label>
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Launch automatically in System Tray at Windows startup</span></label>
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Install missing CLI tools via winget (FFmpeg, yt-dlp, aria2c)</span></label>
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Open HyperPull Studio immediately after setup</span></label>
+        </div>
+      </div>
+
+      <!-- VIEW 2: LIVE 4-ROW CLI DEPENDENCY PROVISIONER -->
+      <div id="viewProvisioner" style="display:none;">
+        <div class="sec-cap" style="color:var(--calamine);">Live Component &amp; CLI Dependency Provisioning</div>
+        <div id="depGrid" class="dep-grid"></div>
+      </div>
+
+      <!-- VIEW 3: POST-INSTALL SUCCESS CARD -->
+      <div id="viewComplete" style="display:none;">
+        <div class="complete-card">
+          <div><span class="dep-pill verified">INSTALLED · v12.0.2</span></div>
+          <div style="font-size:1.05rem;font-weight:700;">HyperPull Studio is ready to launch</div>
+          <div class="mono" style="font-size:0.8rem;color:var(--ink-code);">App Binary: C:\Users\User\AppData\Local\HyperPull\App\HyperPull.exe</div>
+          <div class="mono" style="font-size:0.8rem;color:var(--ink-muted);">Extensions: C:\Users\User\AppData\Local\HyperPull\App\extension</div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: INLINE SAFE UNINSTALL & GRANULAR CLEANUP SHEET -->
+      <div id="viewUninstall" style="display:none;">
+        <div class="sec-cap" style="color:var(--english-red);">Safe Uninstall &amp; Data Retention</div>
+        <div class="opt-list">
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Remove HyperPull application binaries &amp; shortcuts</span></label>
+          <label class="wada-chk"><input type="checkbox" checked /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Unregister Chrome, Firefox &amp; Edge native messaging hosts</span></label>
+          <label class="wada-chk"><input type="checkbox" /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Also delete saved download history, settings &amp; custom rules<span class="warn-size-pill">14.2 MB</span></span></label>
+          <label class="wada-chk"><input type="checkbox" /><span class="wada-chk-box"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#F8F2C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg></span><span>Remove shared CLI tools (FFmpeg, yt-dlp, aria2c)<span class="chk-sub">Other apps may depend on these — unchecked by default for safety.</span></span></label>
+        </div>
+      </div>
+
+      <!-- STATUS & 8PX FLAT PROGRESS TRACK -->
+      <div class="prog-zone">
+        <div id="progMeta" class="prog-meta">
+          <span id="statusText">Ready to install · No UAC admin rights required</span>
+          <span id="pctText" class="mono">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <!-- COLLAPSIBLE CLI OUTPUT DRAWER -->
+      <div class="console-acc">
+        <button class="console-acc-btn" onclick="toggleDrawer()">
+          <span id="drawerLbl">▸ Show Installation Details &amp; CLI Output</span>
+          <span id="lineCount" class="mono" style="color:var(--ink-muted);font-size:0.75rem;">0 lines</span>
+        </button>
+        <div id="consoleTerm" class="console-term"></div>
+      </div>
+    </div>
+
+    <footer class="win-footer">
+      <button id="uninstallBtn" class="btn btn-uninstall-link" onclick="setView('uninstall')">Uninstall…</button>
+      <div class="footer-right">
+        <button id="secondaryBtn" class="btn" onclick="onSecondary()">Cancel</button>
+        <button id="primaryBtn" class="btn btn-primary" onclick="onPrimary()">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="2" x2="8" y2="10.5"/><polyline points="4.5 7.5 8 11 11.5 7.5"/><path d="M2.5 11.5v2h11v-2"/></svg>
+          <span id="primaryLbl">Install HyperPull</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <div class="qa-bar">
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button class="btn" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="cycleStress()">Ctrl+Shift+D Stress Harness</button>
+      <button class="btn" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="runDomQaAudit()">Run Geometric &amp; WCAG Audit</button>
+    </div>
+    <span id="qaOutput" class="qa-result">QA Ready — Press Ctrl+Shift+D to test 150% DPI, Long Path, Provisioner &amp; Uninstall</span>
+  </div>
+
+  <script src="../scripts/verify_layout_qa.js"></script>
+  <script>
+    let curView = "setup", drawerOpen = false, stressIdx = 0, lineCnt = 0;
+    const depState = [
+      { name: "HyperPull Core Engine", ver: "v12.0.2", detail: "9.4 MB single-EXE", st: "verified", label: "Verified" },
+      { name: "FFmpeg (Media Encoding)", ver: "v7.1", detail: "Already on PATH", st: "verified", label: "Verified" },
+      { name: "yt-dlp (Stream Extraction)", ver: "2026.12", detail: "winget 14.8 MB", st: "fetching", label: "Fetching…" },
+      { name: "aria2c (Multi-Thread Engine)", ver: "v1.37", detail: "Offline fallback", st: "fallback", label: "Bundled Fallback" }
+    ];
+
+    function middleEllipsisPath(p, maxChars) {
+      if (p.length <= maxChars) return p;
+      const parts = p.split("\\");
+      if (parts.length >= 4) return parts[0] + "\\" + parts[1] + "\\…\\" + parts[parts.length - 2] + "\\" + parts[parts.length - 1];
+      return p.slice(0, 18) + "…" + p.slice(-18);
+    }
+
+    function renderDeps() {
+      const box = document.getElementById("depGrid");
+      box.textContent = "";
+      for (const d of depState) {
+        const c = document.createElement("div");
+        c.className = "dep-card " + (d.st === "fetching" ? "fetching" : "");
+        const ico = d.st === "fetching" ? '<span class="spinner"></span>'
+          : d.st === "verified" ? '<span style="color:#00978D;font-weight:700;">●</span>'
+          : '<span style="color:#F99D1B;font-weight:700;">▲</span>';
+        c.innerHTML = `<div class="dep-left">${ico}<strong style="font-size:0.85rem;">${d.name}</strong><span class="dep-ver">${d.ver}</span></div>` +
+          `<div class="dep-right"><span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">${d.detail}</span><span class="dep-pill ${d.st}">${d.label}</span></div>`;
+        box.appendChild(c);
+      }
+    }
+
+    function setView(v) {
+      curView = v;
+      document.getElementById("viewSetup").style.display = v === "setup" ? "block" : "none";
+      document.getElementById("viewProvisioner").style.display = v === "provisioner" ? "block" : "none";
+      document.getElementById("viewComplete").style.display = v === "complete" ? "block" : "none";
+      document.getElementById("viewUninstall").style.display = v === "uninstall" ? "block" : "none";
+      document.getElementById("uninstallBtn").style.visibility = v === "setup" ? "visible" : "hidden";
+
+      const sec = document.getElementById("secondaryBtn");
+      const pri = document.getElementById("primaryBtn");
+      const plbl = document.getElementById("primaryLbl");
+      pri.className = v === "uninstall" ? "btn btn-danger" : "btn btn-primary";
+      if (v === "setup") { sec.textContent = "Cancel"; plbl.textContent = "Install HyperPull"; }
+      else if (v === "provisioner") { sec.textContent = "Cancel"; plbl.textContent = "Installing…"; renderDeps(); }
+      else if (v === "complete") { sec.textContent = "Close"; plbl.textContent = "Launch HyperPull Studio"; }
+      else if (v === "uninstall") { sec.textContent = "Back to Setup"; plbl.textContent = "Confirm & Uninstall"; }
+    }
+
+    function toggleDrawer(force) {
+      drawerOpen = typeof force === "boolean" ? force : !drawerOpen;
+      document.getElementById("consoleTerm").classList.toggle("open", drawerOpen);
+      document.getElementById("drawerLbl").textContent = drawerOpen ? "▾ Hide Installation Details & CLI Output" : "▸ Show Installation Details & CLI Output";
+    }
+
+    function addLog(color, txt) {
+      const d = document.createElement("div"); d.style.color = color; d.textContent = txt;
+      const t = document.getElementById("consoleTerm"); t.appendChild(d); t.scrollTop = t.scrollHeight;
+      lineCnt++; document.getElementById("lineCount").textContent = `${lineCnt} line${lineCnt === 1 ? "" : "s"}`;
+    }
+
+    function cycleDemoPath() {
+      const el = document.getElementById("pathDisplay");
+      const longP = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.0.2_x64\\bin\\App";
+      const next = el.title === longP ? "C:\\Users\\User\\AppData\\Local\\HyperPull\\App" : longP;
+      el.title = next; el.textContent = middleEllipsisPath(next, 56);
+    }
+
+    function onSecondary() { if (curView === "uninstall") setView("setup"); }
+    function onPrimary() {
+      if (curView === "setup") {
+        setView("provisioner");
+        document.getElementById("statusText").textContent = "Provisioning dependencies via winget…";
+        document.getElementById("pctText").textContent = "68%";
+        document.getElementById("progFill").style.width = "68%";
+        addLog("#00978D", "[OK] Extracted HyperPull.exe & companion extensions.");
+        addLog("#78CDD0", "[DEPS] winget verified FFmpeg v7.1 · Fetching yt-dlp 2026.12…");
+        setTimeout(() => {
+          setView("complete");
+          document.getElementById("statusText").textContent = "HyperPull v12.0.2 installed successfully";
+          document.getElementById("pctText").textContent = "100%";
+          document.getElementById("progFill").style.width = "100%";
+          document.getElementById("progFill").classList.add("done");
+          document.getElementById("progMeta").classList.add("done");
+          addLog("#00978D", "[DONE] HyperPull v12.0.2 ready.");
+          runDomQaAudit();
+        }, 1200);
+      } else if (curView === "uninstall") {
+        toggleDrawer(true);
+        addLog("#D96629", "[1/4] Stopping processes & removing selected items…");
+        addLog("#00978D", "[DONE] Uninstalled cleanly. Downloads preserved.");
+      }
+    }
+
+    function cycleStress() {
+      stressIdx = (stressIdx + 1) % 5;
+      document.documentElement.style.fontSize = stressIdx === 1 ? "21px" : "16px";
+      if (stressIdx === 0) { setView("setup"); toggleDrawer(false); }
+      else if (stressIdx === 1) { setView("setup"); toggleDrawer(false); }
+      else if (stressIdx === 2) { setView("setup"); const el = document.getElementById("pathDisplay"); const lp = "C:\\Users\\Administrator\\AppData\\Local\\Programs\\HyperPull_Portable_v12.0.2_x64\\bin\\App"; el.title = lp; el.textContent = middleEllipsisPath(lp, 52); }
+      else if (stressIdx === 3) { setView("provisioner"); toggleDrawer(true); }
+      else { setView("uninstall"); toggleDrawer(false); }
+      requestAnimationFrame(runDomQaAudit);
+    }
+
+    function runDomQaAudit() {
+      const out = document.getElementById("qaOutput");
+      if (typeof window.runHyperPullLayoutAudit !== "function") return;
+      const res = window.runHyperPullLayoutAudit(document.getElementById("installerWin"));
+      out.className = "qa-result" + (res.pass ? "" : " fail");
+      out.textContent = res.summary;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") { e.preventDefault(); cycleStress(); }
+    });
+    window.addEventListener("load", runDomQaAudit);
+  </script>
+</body>
+</html>

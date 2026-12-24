@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ====================================================================
-echo   HyperPull v12.0.1 - Single-EXE Build, Desktop Shortcut ^& Launch
+echo   HyperPull v12.0.2 - Single-EXE Build, Desktop Shortcut ^& Launch
 echo ====================================================================
 
 taskkill /F /IM HyperPull.exe >nul 2>&1
@@ -66,6 +66,6 @@ if exist "%LOCALAPPDATA%\HyperPull\App\extension-firefox" (
     xcopy /E /I /Y /Q "extension-firefox" "%LOCALAPPDATA%\HyperPull\App\extension-firefox" >nul
 )
 
-echo [4/4] Launching single-EXE HyperPull v12.0.1 into Windows System Tray...
+echo [4/4] Launching single-EXE HyperPull v12.0.2 into Windows System Tray...
 start "" /D "%~dp0dist" "%~dp0dist\HyperPull.exe"
 echo DONE! Desktop shortcut created and single dist\HyperPull.exe is running in your System Tray.

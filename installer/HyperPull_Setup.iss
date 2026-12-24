@@ -1,7 +1,7 @@
 [Setup]
 AppId={{8F93B4E2-5C3A-4F8B-9D1A-62A1B9E70700}
 AppName=HyperPull Turbo Download Studio
-AppVersion=12.0.1
+AppVersion=12.0.2
 AppPublisher=HyperPull Project
 DefaultDirName={localappdata}\HyperPull\App
 DefaultGroupName=HyperPull
@@ -12,7 +12,7 @@ SolidCompression=yes
 PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist
-OutputBaseFilename=HyperPull_Setup_v12.0.1
+OutputBaseFilename=HyperPull_Setup_v12.0.2
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &Desktop shortcut"; GroupDescription: "Additional icons:"
