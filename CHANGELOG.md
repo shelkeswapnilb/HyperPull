@@ -1,5 +1,16 @@
 # Changelog
 
+## [12.2.3] — 2026-12-25
+### Added & Improved
+* **Media Converter Pause / Resume / Cancel Controls (`crates/hyperpull-core/src/media_convert.rs`, `main.rs`, `ui/index.html`):**
+  * Added per-job **Pause / Resume** (suspends/resumes live `ffmpeg.exe` via `ntdll.dll` `NtSuspendProcess`/`NtResumeProcess` resolved safely at runtime through `kernel32`, freeing GPU/CPU load without losing progress, and holds paused queued jobs without consuming a GPU slot) and instant **Cancel** (kills active FFmpeg and deletes partial `.hpconv.*` temp files).
+  * Added queue-wide **Pause All**, **Resume All**, and **Cancel All** controls in the Encoding Queue header, plus automatic FFmpeg cleanup on app shutdown.
+* **RTX Zero-Copy CUDA Acceleration & 3-Slot Parallel NVENC (`crates/hyperpull-core/src/media_convert.rs`, `main.rs`):**
+  * Upgraded `hevc_nvenc` and `h264_nvenc` to a zero-copy VRAM pipeline (`-hwaccel cuda -hwaccel_output_format cuda` + `scale_cuda=-2:<h>:format=nv12` + `-spatial-aq 1 -temporal-aq 1`) with automatic hybrid NVENC & CPU fallbacks for exotic pixel formats.
+  * Added CUDA NVDEC hardware decode + `scale_cuda` assist for CPU encoders (`libsvtav1`, `libvpx-vp9` with `-cpu-used 2`, `mpeg4`, and `gif`) and increased converter concurrency to **3 parallel GPU/FFmpeg slots**.
+* **Multi-Mirror Speed Benchmark Fallback (`crates/hyperpull-core/src/benchmark.rs`):** Automatically falls back across **Cloudflare → Hetzner Ashburn → OVH Proof** when repeated runs trigger `HTTP 429 Too Many Requests` or `503`.
+* **HLS Build Hygiene (`crates/hyperpull-core/src/stream_hls.rs`):** Baked in the `Arc::clone(&done_bytes)` closure ownership fix.
+
 ## [12.2.2] — 2026-12-25
 ### Fixed
 * **Instant Lossless HLS → MP4 Remux & Real Telemetry (`crates/hyperpull-core/src/stream_hls.rs`):** Switched HLS stream finalization from slow full re-encoding to an instant lossless `-c copy` MP4 remux, replaced segment-count `total_bytes` reporting with real byte projection (`estimate_hls_total_bytes`) so transfers never display `1.53 KB / 784.00 B`, and added RAII `active_sockets` tracking so live thread counts display accurately during parallel segment capture.
