@@ -1,6 +1,6 @@
-# HyperPull System Architecture
+# HyperPull System Architecture (v12.7.0)
 
-## 1. High-Level Topology
+## 1. High-Level Process & IPC Topology
 
 ```text
 +---------------------------+     Native Messaging (stdio)     +--------------------------+
@@ -8,55 +8,39 @@
 | MV3 Companion Extension   |                                  | (<0.5ms raw TCP bridge)  |
 +---------------------------+                                  +------------+-------------+
                                                                             |
-                                                                 Bearer Token (127.0.0.1:49217)
-                                                                            v
-+---------------------------+     Spawns + Job Object Guard    +--------------------------+
-| HyperPull.exe (C# 5.0)    | -------------------------------> | hyperpull-core.exe       |
-| - Embedded single-EXE     |                                  | - Axum REST + SSE + RPC  |
-| - System Tray + Shortcuts |     Opens Chromium --app UI      | - Tokio Multi-Lane TCP   |
-| - 320px Wada Mini-Widget  | -------------------------------> | - SQLite WAL + DPAPI     |
-+---------------------------+     http://127.0.0.1:49217/      +--------------------------+
-                                                                            |
-                                                     Optional external CLIs (auto-discovered)
-                                                                            v
-                                                       [ ffmpeg | yt-dlp | aria2c | 7-Zip ]
++---------------------------+     Opt-In Localhost JSON-RPC                 | Bearer Token
+| VS Code / Claude / Ollama | -----------------------------+                | (127.0.0.1:49217)
+| Local MCP 2024-11-05      |                              |                v
++---------------------------+                              +--> +--------------------------+
+                                                                | hyperpull-core.exe       |
++---------------------------+     Spawns + Job Object Guard     | - Axum REST/SSE/RPC/MCP  |
+| HyperPull.exe (C# 5.0)    | --------------------------------> | - 64-Lane Multi-NIC TCP  |
+| - Embedded single-EXE     |                                   | - CUDA NVENC + Pro Audio |
+| - System Tray + Shortcuts |     Opens Chromium --app UI       | - SQLite WAL + DPAPI     |
+| - 320px Wada Mini-Widget  | --------------------------------> +------------+-------------+
++---------------------------+     http://127.0.0.1:49217/                    |
+                                                                             | Auto-discovered CLIs
+                                                                             v
+                                                 [ ffmpeg · ffprobe · yt-dlp · aria2c · gallery-dl ]
+                                                 [ rclone · fpcalc · demucs · deep-filter          ]
 ```
 
-## 2. Workspace Crates
+## 2. Rust Workspace Modules (`crates/hyperpull-core` — 36 Source Files)
 
-### `crates/hyperpull-core`
-| Module | Responsibility |
-|---|---|
-| `main.rs` | Axum HTTP/SSE/JSON-RPC server (`127.0.0.1:49217`), optional LAN PIN server, auth/origin/CSP middleware, embedded `ui/index.html` and `ui/design-system.html` |
-| `engine.rs` | Dynamic 1–64 lane HTTP/1.1 & HTTP/2 range scheduler, work-stealing, 512 KB coalescing `DiskWriter`, speed caps, automatic H2 fallback, live segment telemetry |
-| `db.rs` | Bundled SQLite (WAL mode) persistence for downloads, settings, named queues, host rules, routing rules, RSS feeds, analytics, and DPAPI-encrypted vaults |
-| `security.rs` | CSPRNG session token generation, constant-time `subtle` verification, SSRF private-IP/DNS guards, safe path sanitization, Windows DPAPI (`CryptProtectData`), Defender CLI scan, disk space checks |
-| `extractor.rs` | Universal format probing & `yt-dlp` integration for 1,000+ video/audio sites |
-| `stream_hls.rs` / `stream_dash.rs` | Native HLS (`.m3u8` + live DVR) and MPEG-DASH (`.mpd`) segment engines |
-| `media_convert.rs` | Local H.265/NVENC, H.264, remux, and MP3/FLAC transcoder + helper binary discovery (`HYPERPULL_LAUNCHER_DIR`, `PATH`, WinGet, Scoop) |
-| `ftp_client.rs` / `webdav.rs` | Native FTP (`EPSV`/`PASV` + CRLF protection) and WebDAV directory browser |
-| `remote_zip.rs` / `archive_extract.rs` | HTTP Range remote ZIP central-directory picker and Zip-Slip/symlink-safe archive extractor |
-| `torrent.rs` / `metalink.rs` | Pure-Rust Bencode `.torrent` parser, magnet inspection, `aria2c` runner, and Metalink v4 multi-mirror pooling |
-| `linkgrabber.rs` / `grabber.rs` | Wildcard sequence expander, concurrent pre-flight checker, IDM `.ef2` parser, and site crawler |
-| `storage.rs` / `benchmark.rs` | Category disk footprint, orphan `.part`/`.tmp` cleaner, SHA-256 duplicate finder, `.001` split-file joiner, and zero-disk-write RAM benchmark |
-| `rss_feeds.rs` / `watch_folder.rs` / `hooks.rs` | RSS/Atom poller, hot-folder ingestion, webhooks, and shell-sanitized post-download hooks |
-| `remote.rs` / `rpc.rs` / `activity_log.rs` | LAN PIN rate-limited auth (24h token TTL) + pure-Rust ISO 18004 QR SVG generator, aria2-compatible JSON-RPC 2.0, and audit log |
+| Group | Modules | Responsibilities |
+|---|---|---|
+| **Server, API & Storage** | `main.rs`, `db.rs`, `rpc.rs`, `remote.rs`, `activity_log.rs`, `storage.rs` | Axum HTTP/SSE/JSON-RPC/MCP server (`127.0.0.1:49217`), SQLite WAL persistence, DPAPI-backed vaults, LAN PIN/QR server, ephemeral Wi-Fi audio share server, orphan/duplicate/split-file storage tools |
+| **Core Transfer & Network** | `engine.rs`, `net_bond.rs`, `benchmark.rs`, `power_guard.rs`, `hooks.rs`, `watch_folder.rs`, `rss_feeds.rs`, `linkgrabber.rs`, `grabber.rs` | 1–64 lane work-stealing HTTP/1.1 & HTTP/2 engine, 512 KB coalesced `DiskWriter`, Win32 `iphlpapi` Multi-NIC socket bonding, Cloudflare→Hetzner→OVH benchmark, Win32 Battery & Hotspot Guards, webhooks & `rclone`/NAS Auto-Push |
+| **Protocols & Extractors** | `stream_hls.rs`, `stream_dash.rs`, `stream_mux.rs`, `extractor.rs`, `social_studio.rs`, `torrent.rs`, `ftp_client.rs`, `webdav.rs`, `metalink.rs`, `remote_zip.rs`, `archive_extract.rs`, `debrid_mcp.rs` | AES-128 HLS + disguised BMP/PNG auto-strip + Live DVR, DASH, Multi-Track Audio/Sub MKV/MP4 muxer, `yt-dlp`, Instagram/Social Gallery Studio, BitTorrent + Public Search, FTP/WebDAV/Metalink/Remote-ZIP, Real-Debrid/AllDebrid/TorBox + MCP 2024-11-05 |
+| **GPU Media & Pro Audio AI** | `media_convert.rs`, `chapter_split.rs`, `audio_studio.rs`, `audio_ai_pro.rs`, `audio_master.rs`, `toolchain.rs`, `security.rs` | Zero-copy CUDA `scale_cuda` + 3× parallel NVENC (Size-First & Quality-First), Win32 `NtSuspendProcess` Pause/Resume, Smart Chapter Splitter, 240-bar waveform/Auto-Chorus/LRCLIB, Demucs/UVR5/FFmpeg Vocal Remover, AcoustID Fingerprint, Batch ReplayGain, Crossfade Merger, DeepFilterNet/RNNoise Denoise, Reference Mastering, 9-Tool Health Center & HTTP/3 Transport Probe |
 
-### `crates/hyperpull-host`
-Minimal Rust stdio Native Messaging host bridging Chrome/Edge/Brave/Firefox extensions to `127.0.0.1:49217` over raw loopback TCP using the per-session token stored in `%LOCALAPPDATA%\HyperPull\HyperPull\data\session.token`.
+## 3. Companion Crates & Desktop Packaging
+* **`crates/hyperpull-cli`:** Full terminal CLI (`add`, `list`, `pause`, `resume`, `benchmark`, `export-ef2`, `queue`, `move`, `rename`, `storage`, `webdav`, `check-update`).
+* **`crates/hyperpull-host`:** Ultra-thin Chrome/Firefox Native Messaging stdio-to-TCP bridge (`<0.5 ms` overhead).
+* **`tray/HyperPullTray.cs` & `installer/HyperPullInstaller.cs`:** C# 5.0 (`.NET Framework 4.x`) single-EXE host (with Win32 Job Object child-process cleanup) and Per-Monitor DPI v2 borderless portable installer validated by a 12-case `--qa-audit` gate.
 
-### `crates/hyperpull-cli`
-Zero-overhead command-line client for scripting (`add`, `list`, `pause`, `resume`, `remove`, `probe`, `status`).
-
-## 3. Single-EXE Packaging & Instant Launch (`tray/HyperPullTray.cs`)
-
-1. `HyperPull.exe` embeds `hyperpull-core.exe`, `hyperpull-host.exe`, `hyperpull-cli.exe`, and `hyperpull.ico` as managed .NET resources.
-2. On first launch for a given version, `RuntimeExtractor` unpacks the runtime once into `%LOCALAPPDATA%\HyperPull\Runtime\v12.0.0\` and writes `version.stamp`. Subsequent launches verify the stamp in `< 2 ms`.
-3. A Windows Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`) ensures background engine processes terminate cleanly when HyperPull exits.
-4. A named single-instance mutex (`Local\HyperPull_SingleInstance_Mutex`) makes Desktop shortcut double-clicks reopen the `--app` window in `< 50 ms` whenever HyperPull is already running in the tray.
-
-## 4. UI & Design System Architecture (`ui/index.html`, `ui/design-system.html`)
-
-* **Zero external frontend runtime dependencies:** Self-contained HTML/CSS/JS embedded at compile time via `include_str!`.
-* **Sanzo Wada Color System:** Light (`#F7F5EE` / `#EFECE2` / `#0F261F`) and Dark (`#051230` / `#12354E` / `#F8F2C8`) tokens with WCAG AA/AAA verified contrast, `1px` hairlines, zero drop shadows, and strict `tabular-nums`.
-* **60fps Windowed Virtualization:** Prefix-sum `rowOffsets[]` viewport windowing + `requestAnimationFrame` coalescing + GPU-composited `transform: scaleX(var(--p))` in-place patching handles `2,500+` transfers smoothly.
+## 4. Security Boundaries
+* **Strict Loopback Binding:** Core API binds exclusively to `127.0.0.1:49217` with a 256-bit CSPRNG `Bearer` token checked via `subtle::ConstantTimeEq`.
+* **DNS-Rebinding & CSRF Defense:** Validates `Host` and `Origin` headers on every authenticated route and sets `Content-Security-Policy: frame-ancestors 'none'`.
+* **Windows DPAPI Encryption:** Site credentials, cookies, archive passwords, and Debrid API keys are protected with `CryptProtectData` (`CurrentUser` scope) before SQLite storage.
+* **Input & Filesystem Hardening:** SSRF IP range blocking (with explicit LAN opt-in), canonical Zip-Slip path validation, shell metacharacter sanitization on post-download hooks, and flag-injection guards on external CLI invocations.

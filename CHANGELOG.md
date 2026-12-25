@@ -1,5 +1,14 @@
 # Changelog
 
+## [12.7.0] — 2026-12-26
+### Added — Neural Denoise, Reference Mastering, Metered Guard & Unified Toolchain Center
+* **Neural Voice Denoise & Reference-Track Auto-Mastering (`crates/hyperpull-core/src/audio_master.rs`, `POST /api/v1/audio/{denoise,master-match}`):**
+  * Added **Master & Denoise** as the 4th tab inside Music & Ringtone Studio.
+  * **Denoise Engine:** Auto-detects local Rust **DeepFilterNet** (`deep-filter.exe`) or FFmpeg **RNNoise** (`arnndn` with optional `.rnnn` model), backed by a zero-dependency 6-stage **FFmpeg Studio Voice Restoration DSP** (`highpass + afftdn + adeclick + agate + vocal presence EQ + -16 LUFS loudnorm`).
+  * **Reference-Track Mastering:** Analyzes both Target and Reference tracks via FFmpeg `ebur128` + 3-band sub/mid/air `volumedetect`, computes bounded EQ tilt (`±5.5 dB`) and target LUFS (`-16..-9.5`), and renders a tone-matched master with live before/after acoustic telemetry.
+* **Metered / Mobile Hotspot Guard (`crates/hyperpull-core/src/power_guard.rs`, `db.rs`):** Detects active Android/iPhone USB tether and mobile hotspot subnets (`192.168.42.x`, `192.168.43.x`, `172.20.10.x`, `192.168.137.x`), automatically throttling live speed to your configured cap (default `2.0 MB/s`) or auto-pausing when set to `0 MB/s` with live status badges in Settings and `/api/v1/system/status`.
+* **Unified 9-Tool Health Center & HTTP/3 Transport Probe (`crates/hyperpull-core/src/toolchain.rs`, `GET /api/v1/system/toolchain`, `POST /api/v1/system/transport-probe`):** Scans all 9 ecosystem engines (`ffmpeg`, `ffprobe`, `yt-dlp`, `aria2c`, `gallery-dl`, `rclone`, `fpcalc`, `demucs`, `deep-filter`) with detected version strings and 1-click copyable install commands, plus probes any URL for **HTTP/3 QUIC (`Alt-Svc`)**, **HTTP/2 ALPN**, **64-Lane Range**, and **Zstd / Brotli / Gzip** negotiation.
+
 ## [12.6.0] — 2026-12-25
 ### Added — Multi-Track Stream Muxer, Smart Chapter Splitter & Public Torrent Search
 * **Multi-Track HLS & DASH Audio/Subtitle Muxer (`crates/hyperpull-core/src/stream_mux.rs`, `Ctrl+H`):** Parses `#EXT-X-MEDIA` (HLS) and `<AdaptationSet>` (DASH MPD) manifests (`POST /api/v1/streams/inspect`) to expose selectable video renditions, multiple audio languages (`en`, `hi`, `ja`, etc.), and soft subtitle tracks, then muxes all chosen tracks losslessly (`-c copy` + per-track ISO-639 language metadata) into a single `.mkv` or `.mp4` (`POST /api/v1/streams/mux`).
