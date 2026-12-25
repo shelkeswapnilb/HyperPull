@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/hero-banner.png" alt="HyperPull v12.2.4 — Universal Turbo Download Studio" width="100%" />
+<img src="docs/screenshots/hero-banner.png" alt="HyperPull v12.4.0 — Universal Turbo Download Studio" width="100%" />
 
 <br />
 
@@ -8,7 +8,7 @@
 [![Windows CI & Release](https://img.shields.io/badge/Windows%20CI-Verified%20%C2%B7%2012--Case%20DPI%20QA-437742?style=flat-square)](https://github.com/shelkeswapnilb/HyperPull/releases/latest)
 [![CodeQL & Cargo Audit](https://img.shields.io/badge/Security-CodeQL%20v4%20%2B%20Cargo%20Audit-00978D?style=flat-square)](SECURITY.md)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-12354E?style=flat-square)](#installation--quick-start)
-[![Tests](https://img.shields.io/badge/Automated%20Tests-124%20Passing%20%C2%B7%200%20Warnings-437742?style=flat-square)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/Automated%20Tests-139%20Passing%20%C2%B7%200%20Warnings-437742?style=flat-square)](CHANGELOG.md)
 
 <p>
   <a href="#why-hyperpull-exists">Why HyperPull</a> &nbsp;·&nbsp;
@@ -75,7 +75,7 @@ HyperPull unifies **multi-lane file acceleration**, **embedded HLS/DASH stream c
 ### Music & Ringtone Studio (`Ctrl+M`)
 * **Waveform Cutter & Ringtone Maker:** Cut any downloaded song or video with interactive 120-bar waveform auditioning, Fade-In/Fade-Out, and 1-click **30s Android (`.mp3`/`.ogg`)** & **40s iPhone (`.m4r`)** ringtone presets.
 * **Studio DSP Quality Enhancer:** Open-source FFmpeg mastering presets (**Studio Master EBU R128**, **Loud Ringtone `-11 LUFS`**, **Vocal Clarity**, **Deep Bass Punch**, **Denoise & Restore**) plus Bass/Treble sliders, FFT Denoise, and Stereo Widening.
-* **Open-Source Poster & Song Credits Engine:** Scrapes **MusicBrainz (CC0)**, **Cover Art Archive**, and **iTunes Catalog** to auto-fill and embed album posters, singers, composers, musicians/instruments, lyricists, album, year, genre, and lyrics directly into ID3v2.3 / MP4 / FLAC tags.
+* **Open-Source Poster, Song Credits & LRCLIB Synced Lyrics:** Scrapes **MusicBrainz (CC0)**, **Cover Art Archive**, **iTunes Catalog**, and **LRCLIB** (`.lrc` timestamped synced lyrics + sidecar export) to auto-fill and embed album posters, singers, composers, musicians, lyricists, and lyrics directly into ID3v2.3 / MP4 / FLAC tags.
 
 ### Productivity Studios & Archival Sanzo Wada UI
 * **Unified `Ctrl+K` Command Palette & 60 FPS Virtualized Queue:** Smoothly handles `2,500+` transfer rows across Dark Mode (Deep Indigo `#051230` / Dark Tyrian `#12354E`) and Light Mode (Warm Paper `#F7F5EE`).
@@ -145,10 +145,10 @@ flowchart LR
 ## Installation & Quick Start
 
 ### Option 1 — Portable Installer (Recommended · Zero Administrator Rights)
-1. Download **`HyperPull_Portable_Setup_v12.2.4.exe`** from the [**Latest GitHub Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
+1. Download **`HyperPull_Portable_Setup_v12.4.0.exe`** from the [**Latest GitHub Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
 2. *(Optional)* Verify the download integrity against **`SHA256SUMS.txt`** in PowerShell:
    ```powershell
-   Get-FileHash .\HyperPull_Portable_Setup_v12.2.4.exe -Algorithm SHA256
+   Get-FileHash .\HyperPull_Portable_Setup_v12.4.0.exe -Algorithm SHA256
    ```
 3. Run the installer—it installs into `%LOCALAPPDATA%\HyperPull\App` with Desktop/Start Menu shortcuts, browser extension bundles, and optional `winget` tools (`FFmpeg`, `yt-dlp`, `aria2c`).
 
@@ -167,7 +167,7 @@ flowchart LR
 | [**Dependencies & Toolchain**](docs/DEPENDENCIES.md) | Rust crates, Windows `.NET 4.x` packaging pipeline, and optional `winget` CLI integrations |
 | [**Build & Release Guide**](CHANGELOG.md) | Running the 109-test verification suite, local packaging, `--qa-audit`, and automated GitHub Releases |
 | [**Security Policy**](SECURITY.md) | Threat model, DPAPI encryption, SSRF/path-traversal protections, and private vulnerability reporting |
-| [**Changelog**](CHANGELOG.md) | Full release history from `v12.0.0` through `v12.2.4` |
+| [**Changelog**](CHANGELOG.md) | Full release history from `v12.0.0` through `v12.4.0` |
 
 ---
 

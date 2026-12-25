@@ -1,5 +1,28 @@
 # Changelog
 
+## [12.4.0] — 2026-12-25
+### Fixed — Size-First TS → MP4 Optimization + Quality-First Override
+* **Size-First Dynamic Bitrate Capping (`crates/hyperpull-core/src/media_convert.rs`):** Eliminated TS → MP4 bloat (where unconstrained `CQ 24` VBR could double low-bitrate HLS `.ts` streams) by computing source bitrate from file size + duration and enforcing a dynamic NVENC `-maxrate`/`-bufsize` ceiling (`~72%` on Size-First `CQ 29`, `~58%` on Max Compact `CQ 33`) with `-preset p6 -multipass qres -bf 3 -b_ref_mode middle -rc-lookahead 20` and `96k` AAC.
+* **Cross-Container Bloat Guard:** Extended `should_discard_bloated_encode` across `.ts`/`.mkv`/`.flv` → `.mp4` (96% threshold) with automatic lossless `.ts` → `.mp4` remux fallback so Size-First outputs are always smaller than the source.
+* **Quality-First Override Toggle (`quality_first`):** Added a **Quality First** preset (`CQ 20`) and explicit **Prioritize Quality over Size** toggle in Media Converter that removes the bitrate cap, upgrades audio to `192k` AAC / `160k` Opus / `256k` MP3, and disables the bloat guard whenever archival quality is preferred.
+
+### Added — Flagship Engine & Studio Upgrades
+* **Instagram & Social Gallery Studio (`crates/hyperpull-core/src/social_studio.rs`, `Ctrl+G`):** Inspects Instagram Reels, Posts, Multi-Slide Carousels, Stories, Highlights, HD Profile Avatars, X/Twitter, TikTok, Reddit, and Pinterest via a 3-tier cascade (`gallery-dl` → `yt-dlp` → Native OpenGraph/JSON) with humanized per-slide rate-limit jitter, `caption.txt` archiving, and 1-click **Send to Music Studio** handoff.
+* **Mid-Download Live Media Preview (`GET /api/v1/downloads/{id}/stream`, `POST /api/v1/downloads/{id}/sequential`):** Adds **▶ Preview** and **Seq** buttons directly on active media transfers, streaming partial downloads into an embedded HTML5 video/audio player via authenticated localhost HTTP `Range` requests.
+* **Multi-NIC Network Bonding (`crates/hyperpull-core/src/net_bond.rs`, `engine.rs`):** Zero-dependency Win32 `iphlpapi::GetIpAddrTable` adapter discovery and round-robin `.local_address()` socket pooling so HTTP/1.1 downloads aggregate Ethernet + Wi-Fi + USB 5G tethering simultaneously.
+* **DPAPI Debrid Vault & Opt-In Local MCP Server (`crates/hyperpull-core/src/debrid_mcp.rs`, `db.rs`):** Stores Real-Debrid, AllDebrid, and TorBox API tokens encrypted with Windows DPAPI to unrestrict hoster links into 64-lane HTTPS downloads, plus an opt-in localhost **MCP 2024-11-05 JSON-RPC 2.0 server** (`POST /mcp`) exposing 5 tools for VS Code, Claude Desktop, and Ollama agents.
+
+## [12.3.0] — 2026-12-25
+### Added — Music Studio v2 Power Pack
+* **Zero-Reencode Lossless Cut & Tag Mode (`-c:a copy`):** Instant (<0.2s) lossless trim + album poster & ID3v2.3/MP4/FLAC metadata update whenever **Lossless Copy** is enabled on matching containers (`MP3`, `M4A`/`M4R`, `FLAC`, `WAV`, `OGG`, `Opus`), with automatic re-encode fallback if needed.
+* **Interactive Draggable Dual-Handle Zoom Waveform + Cut-Middle + Auto-Chorus 30s Hook Finder:**
+  * Upgraded waveform extraction to **240 bars** with pointer-draggable **IN** (cream) and **OUT** (amber) handles, **1× / 2× / 4× / 8×** zoom + scroll-wheel zoom + pan slider.
+  * Added **Keep** vs **Cut Middle** mode (removes the highlighted middle section and smoothly crossfades/joins outer segments via FFmpeg `filter_complex`).
+  * Added pure-Rust **Auto-Chorus 30s Hook Finder** (`find_best_chorus_window`) that locates the loudest sustained 30-second chorus/drop in 0ms on probe.
+* **Open-Source LRCLIB Synced Lyrics (`.lrc` & Embedded):** Zero-API-key `GET /api/v1/audio/lyrics/search` client pulling millisecond-timestamped `[mm:ss.xx]` lyrics from `lrclib.net`, embedding into tags, and optionally saving a matching `.lrc` sidecar file beside exported tracks.
+* **Pitch-Safe Speed (`0.50×–2.00×`), Key (`±12 st`) & Hall Reverb FX:** Independent FFmpeg `asetrate` + `aresample` + chained `atempo` + `aecho` hall reverb with 1-click **Slowed + Reverb**, **Nightcore**, and **1.0× Reset** presets, plus live preview playback speed sync.
+* **1-Click QR Code Send-to-Phone (Zero USB Cable):** On-demand read-only local Wi-Fi transfer server (`POST /api/v1/audio/share` → `/dl/{id}`, 30-minute auto-expiring links) rendering an ISO 18004 SVG QR code via HyperPull's pure-Rust QR engine so any exported ringtone or track downloads straight to Android/iPhone over Wi-Fi.
+
 ## [12.2.4] — 2026-12-25
 ### Fixed & Improved
 * **Disguised HLS / MPEG-TS Anti-Leech Auto-Strip & Recovery (`crates/hyperpull-core/src/stream_hls.rs`, `media_convert.rs`):**
