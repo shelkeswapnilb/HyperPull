@@ -1,5 +1,15 @@
 # Changelog
 
+## [12.2.4] — 2026-12-25
+### Fixed & Improved
+* **Disguised HLS / MPEG-TS Anti-Leech Auto-Strip & Recovery (`crates/hyperpull-core/src/stream_hls.rs`, `media_convert.rs`):**
+  * Automatically strips fake 1×1 `BMP` / `PNG` / `JPEG` / `GIF` headers prepended to HLS segments by anti-leech CDNs (`strip_disguised_hls_segment_prefix`) during both VOD and Live DVR downloads so streams remux cleanly to `.mp4` on the first pass.
+  * Automatically detects already-downloaded disguised `.ts` files (`is_disguised_mpegts_file`, preventing FFmpeg's `bmp_pipe` 1×1 misdetection) and forces `-f mpegts -fflags +genpts+discardcorrupt -err_detect ignore_err` with safe video/audio stream mapping (`-map 0:v:0? -map 0:a:0? -sn -dn`) in duration probing, `convert_ts_to_mp4`, and Media Converter.
+* **Real FFmpeg Error Capture & Activity Log Recording (`crates/hyperpull-core/src/media_convert.rs`, `main.rs`):**
+  * Replaced `.stderr(Stdio::null())` in `convert_local_media` with a bounded async `stderr` reader and `summarize_convert_stderr()` so any conversion failure displays the exact FFmpeg root cause instead of a generic error.
+  * Wired Media Converter completions, cancellations, and failures directly into **Live Engine Activity & Event Log** (`CONVERTER` category, visible under **Errors** and **OK** filters).
+* **Evergreen Hero Banner (`docs/screenshots/hero-banner.png`):** Removed hardcoded `v12.1.1` version text and updated the status pill to `CI Verified · 0 Warnings` so GitHub showcase artwork never goes stale across releases.
+
 ## [12.2.3] — 2026-12-25
 ### Added & Improved
 * **Media Converter Pause / Resume / Cancel Controls (`crates/hyperpull-core/src/media_convert.rs`, `main.rs`, `ui/index.html`):**
