@@ -1,5 +1,23 @@
 # Changelog
 
+## [12.6.0] — 2026-12-25
+### Added — Multi-Track Stream Muxer, Smart Chapter Splitter & Public Torrent Search
+* **Multi-Track HLS & DASH Audio/Subtitle Muxer (`crates/hyperpull-core/src/stream_mux.rs`, `Ctrl+H`):** Parses `#EXT-X-MEDIA` (HLS) and `<AdaptationSet>` (DASH MPD) manifests (`POST /api/v1/streams/inspect`) to expose selectable video renditions, multiple audio languages (`en`, `hi`, `ja`, etc.), and soft subtitle tracks, then muxes all chosen tracks losslessly (`-c copy` + per-track ISO-639 language metadata) into a single `.mkv` or `.mp4` (`POST /api/v1/streams/mux`).
+* **Smart Chapter Splitter (`crates/hyperpull-core/src/chapter_split.rs`, `POST /api/v1/chapters/{probe,split}`):** Probes embedded chapters from local concerts, podcasts, lectures, and audiobooks via `ffprobe` and splits selected chapters into numbered, metadata-tagged tracks (`01 - Title.mp3/.m4a/.flac/.mp4/.mkv`), plus adds a **Split Chapters (`--split-chapters`)** toggle for `yt-dlp` YouTube downloads in Settings.
+* **Built-In Public Torrent Search (`crates/hyperpull-core/src/torrent.rs`, `POST /api/v1/torrent/search`):** Searches zero-API-key public torrent indexes (**Archive.org** + public index) concurrently right inside **Torrent / Magnet Studio**, deduplicating by info-hash and offering 1-click **Inspect Magnet** handoff into the file-tree picker.
+
+## [12.5.0] — 2026-12-25
+### Added — Pro Audio AI & Power Suite
+* **Local AI Vocal Remover & 2/4/6-Stem Splitter (`crates/hyperpull-core/src/audio_ai_pro.rs`, `POST /api/v1/audio/stems`):** Auto-detects local CUDA-accelerated **Demucs v4** (`htdemucs` 4-stem / `htdemucs_6s` 6-stem) and **UVR5 `audio-separator`**, paired with an instant built-in zero-dependency **FFmpeg Mid/Side Studio Vocal Remover** (Pure Instrumental BGM + Vocals Focus) and 1-click **Open in Waveform** / **QR to Phone** handoff.
+* **Acoustic Fingerprint Auto-ID (`POST /api/v1/audio/fingerprint`):** Runs Chromaprint `fpcalc -json` and queries **AcoustID → MusicBrainz** to auto-identify untagged or randomly named songs purely from audio waveform with 1-click **Apply + Credits**.
+* **Batch Album Tagger, ReplayGain (`EBU R128`) & Mask Renamer (`POST /api/v1/audio/batch-tag`):** Scans multi-track folders with FFmpeg `ebur128`, writes non-destructive `REPLAYGAIN_TRACK_GAIN` and shared Album/Artist/Composer/Year/Genre tags losslessly (`-c copy`), and renames tracks via customizable masks (`%track% - %title% (%artist%)`).
+* **Crossfade Audio Merger & Mashup (`POST /api/v1/audio/merge`):** Joins 2–12 selected tracks into a seamless 320k MP3 mix with configurable `0–8s` triangular crossfades (`acrossfade`) and EBU R128 loudness normalization.
+* **Laptop Battery Power Guard (`crates/hyperpull-core/src/power_guard.rs`):** Zero-dependency Win32 `kernel32::GetSystemPowerStatus` monitor that auto-pauses active queues when unplugged below your battery threshold (default `25%`), auto-resumes on AC power restoration, and surfaces live AC/Battery telemetry in Settings and `/api/v1/system/status`.
+* **Cloud / NAS Auto-Push (`crates/hyperpull-core/src/hooks.rs`, `POST /api/v1/hooks/test-cloud`):** Mirrors completed downloads automatically to any `rclone` remote (`gdrive:Backups`, `onedrive:Media`) or local/UNC NAS folder (`\\NAS\Media`) with Activity Log recording and a 1-click **Test** button.
+
+### Fixed
+* **Zero-Warning Release Hygiene (`media_convert.rs`, `net_bond.rs`):** Gated test-only helpers (`build_universal_ffmpeg_attempts`, `pick_bonded_ip_for_lane`) with `#[cfg(test)]` so both `cargo test --workspace` and `cargo build --release --workspace` compile with **0 warnings** under `RUSTFLAGS="-D warnings"`.
+
 ## [12.4.0] — 2026-12-25
 ### Fixed — Size-First TS → MP4 Optimization + Quality-First Override
 * **Size-First Dynamic Bitrate Capping (`crates/hyperpull-core/src/media_convert.rs`):** Eliminated TS → MP4 bloat (where unconstrained `CQ 24` VBR could double low-bitrate HLS `.ts` streams) by computing source bitrate from file size + duration and enforcing a dynamic NVENC `-maxrate`/`-bufsize` ceiling (`~72%` on Size-First `CQ 29`, `~58%` on Max Compact `CQ 33`) with `-preset p6 -multipass qres -bf 3 -b_ref_mode middle -rc-lookahead 20` and `96k` AAC.
