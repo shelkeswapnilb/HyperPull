@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.2.2] — 2026-12-25
+### Fixed
+* **Instant Lossless HLS → MP4 Remux & Real Telemetry (`crates/hyperpull-core/src/stream_hls.rs`):** Switched HLS stream finalization from slow full re-encoding to an instant lossless `-c copy` MP4 remux, replaced segment-count `total_bytes` reporting with real byte projection (`estimate_hls_total_bytes`) so transfers never display `1.53 KB / 784.00 B`, and added RAII `active_sockets` tracking so live thread counts display accurately during parallel segment capture.
+* **FFmpeg Hang & Corrupt-Timestamp Guard (`crates/hyperpull-core/src/media_convert.rs`):** Detached `stdin`/`stdout`/`stderr` (`Stdio::null()`) and added `-fflags +genpts+discardcorrupt -err_detect ignore_err` across all `convert_ts_to_mp4` stages so malformed HLS timestamps or stderr pipe buffers can never stall post-processing.
+* **Live Post-Download Stage Badges (`ui/index.html`):** Active rows in `Probing`, `Extracting`, `Muxing`, `Compressing MP4`, or `Verifying` now show their live phase badge (e.g. `MUXING` / `VERIFYING`) and detail message instead of appearing frozen at `100.0% · 0 KB/s · 0 threads`.
+* **Media Converter Form Alignment (`ui/index.html`):** Bottom-aligned `.row2` / `.row3` form grids (`align-items: end`) and shortened `Target Format` and `Auto (Best)` labels to eliminate vertical dropdown stagger and clipped dropdown text.
+* **Audio Studio Link Fetcher Compile Fix (`crates/hyperpull-core/src/main.rs`):** Fixed `AppSettings::ytdlp_cookies_browser` field lookup inside `audio_studio_fetch_url`.
+
 ## [12.2.1] — 2026-12-25
 ### Fixed & Added
 * **Fixed Audio Export Failure (`libmp3lame` 96 kHz error):** Added codec-aware sample-rate clamping (`clamp_sample_rate_for_format`) in `audio_studio.rs` and auto-synced `#audioSampleRate` in `ui/index.html` (MP3/M4R/M4A/Opus/OGG capped cleanly at `48 kHz`; `96 kHz` enabled for FLAC/WAV), plus `summarize_ffmpeg_error()` and compact scrollable `.toast` bounds.
