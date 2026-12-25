@@ -1,0 +1,75 @@
+name: Bug Report
+description: Report a crash, download stall, conversion glitch, or UI issue in HyperPull
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! Please include your HyperPull version and any sanitized Activity Log lines so we can reproduce and fix it fast.
+
+  - type: input
+    id: version
+    attributes:
+      label: HyperPull Version
+      description: Found in the top-left badge or via `hyperpull-cli status`
+      placeholder: "v12.7.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: studio
+    attributes:
+      label: Affected Studio / Component
+      options:
+        - Core Download Engine (64-Lane / Multi-NIC / HLS / DASH)
+        - CUDA NVENC Media Converter (Ctrl+3)
+        - Music & Ringtone Studio / Pro Audio AI (Ctrl+M)
+        - Instagram & Social Gallery Studio (Ctrl+G)
+        - Multi-Track Stream Muxer & Chapter Splitter (Ctrl+H)
+        - BitTorrent / Magnet Studio (Ctrl+5)
+        - Debrid Vault / Local MCP Server
+        - Browser Companion Extension (Chrome / Edge / Firefox)
+        - Portable Installer / System Tray / DPI Layout
+        - Settings, Scheduler, Guards & Cloud Push
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Windows & GPU Environment
+      description: Windows version, display scaling (100%/125%/150%), and GPU if media-related
+      placeholder: "Windows 11 24H2 (125% scaling), RTX 3070 Ti"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Clear step-by-step instructions to trigger the bug
+      placeholder: |
+        1. Open Media Converter (Ctrl+3)
+        2. Select a .ts file with Size First mode
+        3. Click Start Encode
+        4. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Activity Log / Error Output (Sanitized)
+      description: Paste relevant lines from Activity Log (remove any private tokens, cookies, or personal paths)
+      render: text
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      options:
+        - label: I tested on the latest release from GitHub Releases
+          required: true
+        - label: I removed any personal session tokens, cookies, or API keys from logs
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, Tips & Show-and-Tell (GitHub Discussions)
+    url: https://github.com/shelkeswapnilb/HyperPull/discussions
+    about: Ask usage questions, share ringtone/FFmpeg workflows, or discuss ideas with the community.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/shelkeswapnilb/HyperPull/blob/main/SECURITY.md
+    about: Please report security issues privately rather than opening a public issue.

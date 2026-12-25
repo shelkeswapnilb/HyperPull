@@ -16,8 +16,8 @@
   <img src="https://img.shields.io/badge/Download_Latest-HyperPull_Portable_Setup_(Windows_x64)-0093A5?style=for-the-badge&logo=windows&logoColor=F8F2C8" alt="Download Latest Release" />
 </a>
 &nbsp;
-<a href="#-60-second-quick-start">
-  <img src="https://img.shields.io/badge/Quick_Start-Zero--UAC_Setup-437742?style=for-the-badge" alt="60-Second Quick Start" />
+<a href="https://shelkeswapnilb.github.io/HyperPull/">
+  <img src="https://img.shields.io/badge/Interactive_Showcase-Live_Studio_Explorer_%26_Estimator-437742?style=for-the-badge" alt="Live Interactive Showcase" />
 </a>
 &nbsp;
 <a href="#-engineering-deep-dive-for-developers">
@@ -375,11 +375,16 @@ See [**SECURITY.md**](SECURITY.md) for full details and responsible disclosure i
 
 | Resource | Description |
 |---|---|
+| [**Interactive Showcase Site**](https://shelkeswapnilb.github.io/HyperPull/) | Live Dark/Light Sanzo Wada Studio Explorer, CUDA/Multi-NIC Estimator & MCP/CLI Command Builder |
 | [**How to Use Guide**](docs/HOW_TO_USE.md) | Installation, System Tray controls, browser extension pairing, keyboard shortcuts & studio walkthroughs |
 | [**System Architecture**](docs/ARCHITECTURE.md) | 36-module Rust core breakdown, Native Messaging IPC, SQLite WAL + DPAPI vaults & security boundaries |
+| [**REST API, JSON-RPC & MCP Reference**](docs/API_AND_MCP.md) | Complete `/api/v1/*`, 12 aria2 JSON-RPC methods, and MCP `2024-11-05` tool schemas & examples |
+| [**CLI Reference (`hyperpull-cli`)**](docs/CLI_REFERENCE.md) | All 18 subcommands, flags, exit codes, and PowerShell batch automation recipes |
+| [**Benchmarks & CUDA Notes**](docs/BENCHMARKS.md) | Size-First vs. Quality-First NVENC math, 3× parallel `scale_cuda`, and 512 KB coalesced I/O |
+| [**FAQ & Troubleshooting**](docs/FAQ.md) | SmartScreen verification, optional 9-tool installs, disguised BMP-TS, Wi-Fi QR & DPAPI |
 | [**Security Policy**](SECURITY.md) | Threat model, local-only guarantees, DPAPI encryption & private vulnerability reporting |
 | [**Full Changelog**](CHANGELOG.md) | Detailed release history from `v12.0.0` through `v12.7.0` |
-| [**Latest Releases & Checksums**](https://github.com/shelkeswapnilb/HyperPull/releases/latest) | Signed Windows portable installer, standalone executable, browser companions & `SHA256SUMS.txt` |
+| [**Latest Releases & Checksums**](https://github.com/shelkeswapnilb/HyperPull/releases/latest) | Windows portable installer, standalone executable, browser companions & `SHA256SUMS.txt` |
 
 > [!IMPORTANT]
 > **About This Repository:** This public repository hosts HyperPull's documentation, architecture guides, visual showcase, issue tracking, and verified Windows release binaries (automatically built and published with 154 passing tests, CodeQL v4 scanning, and 12-case DPI QA). Source code is maintained privately.

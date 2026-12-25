@@ -1,0 +1,42 @@
+name: Feature Request
+description: Propose a new studio capability, protocol, CLI flag, or workflow enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - Core Transfer Engine & Protocols
+        - GPU Media Converter
+        - Music & Pro Audio AI Studio
+        - Social Gallery / Multi-Track Muxer
+        - CLI / REST API / Local MCP Server
+        - Browser Companion Extension
+        - UI / Sanzo Wada Design System
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Workflow Need
+      description: Describe the real-world friction or task this feature would solve
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the ideal UX, shortcut, CLI flag, or API behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or Examples
+      description: Optional mockups, reference tools, or sample public URLs

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HyperPull v12.7.0 — Interactive Studio Showcase &amp; Developer Hub</title>
+  <meta name="description" content="Local-first Rust 64-lane Multi-NIC download accelerator, zero-copy CUDA NVENC converter, 4-tab Pro Audio AI studio, Social Gallery capture, DPAPI Debrid Vault &amp; opt-in MCP server for Windows." />
+  <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
+  <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
+  <meta property="og:image" content="https://shelkeswapnilb.github.io/HyperPull/screenshots/social-preview-og.png" />
+  <style>
+    :root {
+      --wada-indigo: #051230;
+      --wada-tyrian: #12354E;
+      --wada-cerulean: #0093A5;
+      --wada-cerulean-hi: #00B6C8;
+      --wada-cossack: #437742;
+      --wada-amber: #F99D1B;
+      --wada-vermilion: #E54B2B;
+      --wada-cream: #F8F2C8;
+
+      --bg-canvas: #051230;
+      --bg-surface: #0B1D3B;
+      --bg-card: #102546;
+      --bg-code: #07152F;
+      --border-hairline: #1F3C5E;
+      --ink-primary: #F8F2C8;
+      --ink-secondary: #98B6C8;
+      --ink-muted: #6E8FA4;
+      --accent: #0093A5;
+      --accent-ink: #051230;
+      --ok-bg: #163826;
+      --ok-ink: #7FD88B;
+      --warn-bg: #3D2B10;
+      --warn-ink: #F9B84A;
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F7F5EE;
+      --bg-surface: #EFECE2;
+      --bg-card: #FAF8F2;
+      --bg-code: #EDE9DC;
+      --border-hairline: #D4CEBE;
+      --ink-primary: #0F2033;
+      --ink-secondary: #415969;
+      --ink-muted: #667C8B;
+      --accent: #008294;
+      --accent-ink: #F8F2C8;
+      --ok-bg: #DFEFE0;
+      --ok-ink: #275A2B;
+      --warn-bg: #F6E6C6;
+      --warn-ink: #7A4B00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .mono { font-family: ui-monospace, "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; }
+    a { color: var(--wada-cerulean-hi); text-decoration: none; }
+    [data-theme="light"] a { color: #006E7E; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1.5px solid var(--border-hairline);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 2px solid var(--wada-cerulean);
+      background: var(--wada-indigo);
+      color: var(--wada-cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink-primary); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+    .btn-ghost:hover { border-color: var(--wada-cerulean); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 20px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border-hairline);
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--wada-cerulean-hi);
+      margin-bottom: 4px;
+    }
+    [data-theme="light"] .eyebrow { color: #007585; }
+    h1 { font-size: 40px; line-height: 1.12; letter-spacing: -0.8px; }
+    h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.4px; }
+    h3 { font-size: 17px; line-height: 1.3; }
+    .lead { font-size: 17px; color: var(--ink-secondary); max-width: 760px; margin-top: 12px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--wada-cossack); }
+    .pill.accent { background: var(--wada-cerulean); color: var(--wada-indigo); border-color: var(--wada-cerulean); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .release-box { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--ink-muted); font-weight: 700; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .code-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .palette-strip {
+      display: flex;
+      height: 10px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      margin-top: 10px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .shot-frame {
+      background: var(--bg-code);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .shot-frame img { width: 100%; display: block; height: auto; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .bullet-list li {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+    }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
+    input[type="range"] { width: 100%; accent-color: var(--wada-cerulean); cursor: pointer; }
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg-code);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .bar-track {
+      height: 12px;
+      border-radius: 6px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: var(--wada-cerulean); transition: width 0.2s ease; }
+    .bar-fill.ok { background: var(--wada-cossack); }
+
+    .chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+    .chk-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-hairline);
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+    .doc-card:hover { border-color: var(--wada-cerulean); text-decoration: none; }
+    .doc-card p { font-size: 13px; color: var(--ink-secondary); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 18, 48, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 90vh; border: 2px solid var(--wada-cerulean); border-radius: 8px; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: var(--wada-cossack);
+      color: var(--wada-cream);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1.5px solid var(--border-hairline);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    footer {
+      border-top: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .explorer-grid, .calc-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">↓</span>
+        <span>HyperPull</span>
+        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.7.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Showcase Sections">
+        <a href="#explorer">Studio Explorer</a>
+        <a href="#calculator">Speed &amp; CUDA Estimator</a>
+        <a href="#builder">MCP / CLI / Toolchain Builder</a>
+        <a href="#docs">Developer Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="btn btn-ghost btn-sm" onclick="toggleTheme()">☀ Light Paper</button>
+        <a class="btn btn-sm" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Download .exe</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero-grid" aria-label="Hero Overview">
+      <div class="card">
+        <div class="eyebrow mono">Sanzo Wada Swiss-Grid Architecture · Windows 10/11 x64</div>
+        <h1>Local-First Rust Turbo Download &amp; Media Studio</h1>
+        <p class="lead">
+          64-lane Multi-NIC acceleration, 3× parallel zero-copy CUDA NVENC conversion, 4-tab Pro Audio AI &amp; Stem Studio, Social Gallery capture, DPAPI Debrid Vault, and opt-in Local MCP server — packed into a single ~10 MB zero-UAC executable.
+        </p>
+        <div class="pill-row mono">
+          <span class="pill accent">Rust + Tokio 64-Lane</span>
+          <span class="pill ok">154 Tests · 0 Warnings</span>
+          <span class="pill">CUDA Zero-Copy NVENC</span>
+          <span class="pill">14 Built-In Studios</span>
+          <span class="pill">Zero Telemetry · DPAPI</span>
+        </div>
+        <div class="cta-row">
+          <a id="heroDownloadBtn" class="btn" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">⬇ Download Portable Setup (.exe)</a>
+          <a class="btn btn-ghost" href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="#explorer">Explore 14 Studios ↓</a>
+        </div>
+        <div class="palette-strip" title="Sanzo Wada Haishoku Sokan Palette">
+          <span style="flex:1.5;background:#051230;"></span>
+          <span style="flex:1;background:#12354E;"></span>
+          <span style="flex:1;background:#0093A5;"></span>
+          <span style="flex:1;background:#437742;"></span>
+          <span style="flex:1;background:#F99D1B;"></span>
+          <span style="flex:1;background:#E54B2B;"></span>
+          <span style="flex:1.5;background:#F8F2C8;"></span>
+        </div>
+      </div>
+
+      <aside class="card release-box" aria-label="Live Release Metadata">
+        <div>
+          <div class="eyebrow mono">Live GitHub Release Telemetry</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong id="relTagTitle" style="font-size:19px;">HyperPull v12.7.0</strong>
+            <span id="relStatusPill" class="pill ok mono" style="font-size:11px;">CI Verified</span>
+          </div>
+          <div class="stat-grid-2">
+            <div class="stat-tile">
+              <div class="stat-lbl mono">Installer Size</div>
+              <div id="relSizeVal" class="stat-val mono">~10.1 MB</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl mono">Latest Downloads</div>
+              <div id="relDlCount" class="stat-val mono">Live API</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 IN POWERSHELL</span>
+            <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
+          </div>
+          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.7.0.exe -Algorithm SHA256</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="explorer" style="margin-top:46px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Interactive Preview</div>
+          <h2>Explore HyperPull's Flagship Studios</h2>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Click any studio tab or click the screenshot to zoom full screen</span>
+      </div>
+
+      <div id="studioTabs" class="tab-bar" role="tablist" aria-label="Studio Selector">
+        <button type="button" class="tab-btn active" data-studio="tour" onclick="selectStudio('tour', this)">🎬 5-Studio Tour (GIF)</button>
+        <button type="button" class="tab-btn" data-studio="dashboard" onclick="selectStudio('dashboard', this)">⚡ 64-Lane Dashboard (Ctrl+1)</button>
+        <button type="button" class="tab-btn" data-studio="converter" onclick="selectStudio('converter', this)">🎞 CUDA NVENC Converter (Ctrl+3)</button>
+        <button type="button" class="tab-btn" data-studio="music" onclick="selectStudio('music', this)">🎵 Music Studio v2 &amp; AI (Ctrl+M)</button>
+        <button type="button" class="tab-btn" data-studio="social" onclick="selectStudio('social', this)">📸 Social + Debrid + MCP (Ctrl+G)</button>
+        <button type="button" class="tab-btn" data-studio="muxer" onclick="selectStudio('muxer', this)">🧩 Multi-Track Muxer &amp; Chapters (Ctrl+H)</button>
+        <button type="button" class="tab-btn" data-studio="installer" onclick="selectStudio('installer', this)">📦 Zero-UAC Installer</button>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="shot-frame" onclick="openLightbox()">
+          <img id="explorerImg" src="screenshots/hyperpull-tour.gif" alt="HyperPull Interactive Studio Preview" />
+        </div>
+        <div class="card">
+          <div id="explorerBadge" class="pill accent mono" style="display:inline-block;margin-bottom:10px;">Animated Tour · 5 Flagship Studios</div>
+          <h3 id="explorerTitle">Complete Workflow in 12 Seconds</h3>
+          <p id="explorerDesc" style="margin-top:8px;color:var(--ink-secondary);font-size:13.5px;">
+            Watch HyperPull cycle through 64-lane Multi-NIC downloads, zero-copy CUDA NVENC video shrinking, 240-bar Music Studio with QR phone transfer, Social + Debrid + Local MCP, and Multi-Track HLS/DASH muxing.
+          </p>
+          <ul id="explorerBullets" class="bullet-list"></ul>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openLightbox()">🔍 Full-Screen Zoom</button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">Read Studio Guide ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" style="margin-top:46px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Interactive Simulator</div>
+          <h2>CUDA Size-First Estimator &amp; Multi-NIC Accelerator</h2>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Model real-world TS→MP4 savings &amp; Multi-NIC lane scaling</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card">
+          <h3>1. TS / MKV / MP4 Compression Estimator</h3>
+          <p style="font-size:13px;color:var(--ink-secondary);margin:4px 0 16px;">Compare HyperPull's Size-First dynamic bitrate cap against naive unconstrained VBR.</p>
+
+          <div class="field">
+            <div class="field-hdr"><span>Source File Size</span><span id="calcSizeLbl" class="mono">880 MB</span></div>
+            <input id="calcSizeRange" type="range" min="100" max="5000" step="20" value="880" oninput="updateEstimators()" />
+          </div>
+
+          <div class="field">
+            <div class="field-hdr"><span>Converter Profile</span><span id="calcCqLbl" class="mono">CQ 29 · 72% Cap · 96k AAC</span></div>
+            <select id="calcModeSel" onchange="updateEstimators()">
+              <option value="size_first" selected>Size First (Default — CQ 29 + Dynamic Maxrate + Bloat Guard)</option>
+              <option value="max_compact">Max Compact (CQ 33 + 58% Bitrate Cap)</option>
+              <option value="quality_first">Quality First (CQ 20 + Unconstrained VBR + 192k AAC)</option>
+              <option value="remux">Lossless Stream Copy Remux (-c copy · TS → MP4)</option>
+            </select>
+          </div>
+
+          <div class="stat-grid-2" style="margin-top:12px;">
+            <div class="stat-tile">
+              <div class="stat-lbl mono">Estimated Output</div>
+              <div id="calcOutSize" class="stat-val mono" style="color:var(--ok-ink);">510 MB</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl mono">Space Saved / RTX Time</div>
+              <div id="calcSavedTime" class="stat-val mono">-42% · ~48s</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="field-hdr"><span>Output vs. Source Footprint</span><span id="calcRatioTxt" class="mono">58% of original</span></div>
+            <div class="bar-track"><div id="calcRatioBar" class="bar-fill ok" style="width:58%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. 64-Lane Multi-NIC Speed &amp; ETA Estimator</h3>
+          <p style="font-size:13px;color:var(--ink-secondary);margin:4px 0 16px;">See how HyperPull bonds Ethernet + Wi-Fi + USB 5G tether across parallel work-stealing lanes.</p>
+
+          <div class="field">
+            <div class="field-hdr"><span>Download Size</span><span id="netSizeLbl" class="mono">4.8 GB</span></div>
+            <input id="netSizeRange" type="range" min="1" max="50" step="0.5" value="4.8" oninput="updateEstimators()" />
+          </div>
+
+          <div class="field">
+            <div class="field-hdr"><span>Primary ISP Bandwidth</span><span id="netIsp1Lbl" class="mono">150 Mbps</span></div>
+            <input id="netIsp1Range" type="range" min="20" max="1000" step="10" value="150" oninput="updateEstimators()" />
+          </div>
+
+          <div class="field">
+            <div class="field-hdr"><span>Secondary Bonded Adapter (5G Tether / 2nd NIC)</span><span id="netIsp2Lbl" class="mono">100 Mbps</span></div>
+            <input id="netIsp2Range" type="range" min="0" max="500" step="10" value="100" oninput="updateEstimators()" />
+          </div>
+
+          <div class="stat-grid-2" style="margin-top:12px;">
+            <div class="stat-tile">
+              <div class="stat-lbl mono">Browser (1 Stream)</div>
+              <div id="netBrowserEta" class="stat-val mono" style="color:var(--warn-ink);">~11m 30s</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl mono">HyperPull Bonded (32L)</div>
+              <div id="netHpEta" class="stat-val mono" style="color:var(--ok-ink);">~2m 45s</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="field-hdr"><span>Effective Throughput Gain</span><span id="netGainTxt" class="mono">4.2× faster · ~29.8 MB/s</span></div>
+            <div class="bar-track"><div id="netGainBar" class="bar-fill" style="width:82%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="builder" style="margin-top:46px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Zero-Friction Developer Tools</div>
+          <h2>Interactive MCP, CLI &amp; Toolchain Command Builder</h2>
+        </div>
+        <div class="tab-bar" style="margin-bottom:0;">
+          <button type="button" class="tab-btn active" data-bmode="mcp" onclick="selectBuilderTab('mcp', this)">MCP 2024-11-05 JSON</button>
+          <button type="button" class="tab-btn" data-bmode="cli" onclick="selectBuilderTab('cli', this)">hyperpull-cli Builder</button>
+          <button type="button" class="tab-btn" data-bmode="tools" onclick="selectBuilderTab('tools', this)">9-Tool Installer Script</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="bPaneMcp">
+          <p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:12px;">
+            Generate a ready-to-paste MCP configuration for VS Code Copilot, Claude Desktop, or local Ollama agents. Enable the opt-in server inside <strong>More Tools → Debrid Vault &amp; MCP Server</strong> first.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-hdr"><span>Client Preset</span></div>
+              <select id="mcpClientSel" onchange="renderBuilderOutput()">
+                <option value="vscode">VS Code / Cursor (mcp.json)</option>
+                <option value="claude">Claude Desktop (claude_desktop_config.json)</option>
+                <option value="pwsh_test">PowerShell Self-Test (tools/list)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-hdr"><span>Server Name</span></div>
+              <input id="mcpSrvName" type="text" class="mono" value="hyperpull" oninput="renderBuilderOutput()" />
+            </div>
+          </div>
+        </div>
+
+        <div id="bPaneCli" style="display:none;">
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:10px;">
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-hdr"><span>Download URL or Magnet</span></div>
+              <input id="cliUrlIn" type="text" class="mono" value="https://releases.ubuntu.com/24.04/ubuntu-24.04-desktop-amd64.iso" oninput="renderBuilderOutput()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-hdr"><span>Lanes (1–64)</span></div>
+              <input id="cliLanesIn" type="number" min="1" max="64" value="32" class="mono" oninput="renderBuilderOutput()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <div class="field-hdr"><span>Priority</span></div>
+              <select id="cliPrioIn" onchange="renderBuilderOutput()">
+                <option value="high" selected>high</option>
+                <option value="normal">normal</option>
+                <option value="low">low</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;">
+            <label><input id="cliPreviewChk" type="checkbox" checked onchange="renderBuilderOutput()" /> Sequential Preview (<code>--preview</code>)</label>
+            <label><input id="cliTagChk" type="checkbox" checked onchange="renderBuilderOutput()" /> Tag <code>--tag linux</code></label>
+            <label><input id="cliDirChk" type="checkbox" onchange="renderBuilderOutput()" /> Custom Dir <code>--dir "D:\Downloads"</code></label>
+          </div>
+        </div>
+
+        <div id="bPaneTools" style="display:none;">
+          <p style="font-size:13.5px;color:var(--ink-secondary);">Check the optional local engines you want to install on Windows, then copy the generated PowerShell command:</p>
+          <div class="chk-grid">
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install Gyan.FFmpeg" checked onchange="renderBuilderOutput()" /> FFmpeg + FFprobe (NVENC)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install yt-dlp.yt-dlp" checked onchange="renderBuilderOutput()" /> yt-dlp (1,000+ Sites)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install aria2.aria2" checked onchange="renderBuilderOutput()" /> aria2c (BitTorrent/DHT)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install gallery-dl.gallery-dl" onchange="renderBuilderOutput()" /> gallery-dl (IG Carousels)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install Rclone.Rclone" onchange="renderBuilderOutput()" /> rclone (Cloud Auto-Push)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install AcoustID.Chromaprint" onchange="renderBuilderOutput()" /> fpcalc (Audio Fingerprint)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="pip install demucs" onchange="renderBuilderOutput()" /> Demucs v4 (CUDA Stems)</label>
+            <label class="chk-card"><input type="checkbox" class="tool-chk" value="cargo install deep-filter-cli" onchange="renderBuilderOutput()" /> DeepFilterNet (AI Denoise)</label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
+          <span id="builderOutLabel" class="mono" style="font-size:11.5px;color:var(--ink-secondary);font-weight:700;">GENERATED OUTPUT</span>
+          <button type="button" class="btn btn-sm" onclick="copyElText('builderCodeOut')">📋 Copy Snippet</button>
+        </div>
+        <div id="builderCodeOut" class="code-box mono"></div>
+      </div>
+    </section>
+
+    <section id="docs" style="margin-top:46px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Reference Portal</div>
+          <h2>Documentation for Newcomers &amp; Senior Engineers</h2>
+        </div>
+      </div>
+
+      <div class="docs-grid">
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">
+          <h3>📖 How to Use Guide</h3>
+          <p>Zero-UAC install, System Tray controls, MV3 browser companion setup, all 14 studios &amp; shortcuts.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">
+          <h3>🏗 System Architecture</h3>
+          <p>Process topology, 36-module Rust core breakdown, Win32 FFI, SQLite WAL &amp; DPAPI boundaries.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/API_AND_MCP.md" target="_blank" rel="noopener">
+          <h3>🔌 REST API, JSON-RPC &amp; MCP</h3>
+          <p>Complete reference for /api/v1/*, 12 aria2 JSON-RPC methods, and MCP 2024-11-05 tools.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/CLI_REFERENCE.md" target="_blank" rel="noopener">
+          <h3>⌨️ CLI Reference</h3>
+          <p>All 18 hyperpull-cli.exe commands, flags, exit codes, and PowerShell batch recipes.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">
+          <h3>📊 Benchmarks &amp; CUDA Notes</h3>
+          <p>Size-First vs Quality-First NVENC math, 3× parallel scale_cuda, and 512 KB coalesced disk I/O.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/FAQ.md" target="_blank" rel="noopener">
+          <h3>❓ FAQ &amp; Troubleshooting</h3>
+          <p>SmartScreen verification, disguised BMP-TS streams, Wi-Fi QR firewall, DPAPI &amp; optional tools.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/SECURITY.md" target="_blank" rel="noopener">
+          <h3>🛡 Security Policy</h3>
+          <p>Loopback CSPRNG Bearer auth, SSRF guard, Zip-Slip protection &amp; responsible disclosure.</p>
+        </a>
+        <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+          <h3>📜 Full Changelog</h3>
+          <p>Complete version history from v12.0.0 through v12.7.0 with verified 154-test milestones.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width:1220px;margin:0 auto;">
+      <strong>HyperPull</strong> — Local-First Rust Turbo Download &amp; Media Studio ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">GitHub Repository</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Latest Release</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Report a Bug</a>
+      <div class="mono" style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">
+        Sanzo Wada Haishoku Sōkan Design System · Zero Telemetry · Zero Admin Rights
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Full-screen HyperPull screenshot" />
+  </div>
+  <div id="toast" class="toast">Copied to clipboard ✓</div>
+
+  <script>
+    const STUDIOS = {
+      tour: {
+        img: "screenshots/hyperpull-tour.gif",
+        badge: "Animated Tour · 5 Flagship Studios",
+        title: "Complete Workflow in 12 Seconds",
+        desc: "Watch HyperPull cycle through 64-lane Multi-NIC transfers, zero-copy CUDA NVENC shrinking, Music Studio v2 + Wi-Fi QR, Social + Debrid + MCP, and Multi-Track HLS/DASH Muxing.",
+        bullets: [
+          "All 14 workspaces compiled into one ~10 MB zero-UAC Windows executable.",
+          "Switch seamlessly between Deep Indigo Dark Mode and Warm Paper Light Mode.",
+          "Press Ctrl+K anywhere to jump across studios, queues, and bulk actions."
+        ]
+      },
+      dashboard: {
+        img: "screenshots/dashboard-live.png",
+        badge: "Ctrl+1 · Core 64-Lane Engine",
+        title: "Live 64-Lane Multi-NIC Dashboard & Segment Inspector",
+        desc: "Work-stealing HTTP/1.1 & HTTP/2 range engine with 512 KB coalesced disk writes, live SHA-256 verification, and 64-block visual telemetry.",
+        bullets: [
+          "Multi-NIC Bonding: aggregates Wi-Fi + Ethernet + USB 5G tether via Win32 iphlpapi.",
+          "Mid-Download Live Preview: click Seq + ▶ Preview to stream partial video/audio immediately.",
+          "Auto-strips disguised 1×1 BMP/PNG anti-leech headers from HLS segments."
+        ]
+      },
+      converter: {
+        img: "screenshots/media-converter.png",
+        badge: "Ctrl+3 · Zero-Copy CUDA NVENC",
+        title: "Size-First / Quality-First Media Converter (3× Parallel)",
+        desc: "12 video & 6 audio target formats keeping NVDEC decode, scale_cuda, and hevc_nvenc completely inside GPU VRAM.",
+        bullets: [
+          "Size-First Dynamic Bitrate Cap (CQ 29) prevents TS→MP4 bloat; 1-click Quality First (CQ 20, 192k AAC).",
+          "Per-job & bulk Pause/Resume via Win32 NtSuspendProcess drops GPU load to 0% without losing frames.",
+          "Live FFmpeg -progress pipe:1 speed (18.4x), ETA, and verified space-saved reporting."
+        ]
+      },
+      music: {
+        img: "screenshots/music-studio-v2.png",
+        badge: "Ctrl+M · 4-Tab Pro Audio Workstation",
+        title: "Music Studio v2, AI Stems, Mastering & Wi-Fi QR",
+        desc: "Full local audio workstation covering ringtone cutting, lossless tagging, neural vocal/stem separation, acoustic fingerprinting, and reference mastering.",
+        bullets: [
+          "240-bar zoomable waveform (1×–8×), draggable IN/OUT handles, Auto-Chorus 30s & Lossless -c:a copy.",
+          "CUDA Demucs v4 / FFmpeg Vocal Remover, Chromaprint AcoustID Auto-ID, DeepFilterNet Denoise & Reference Master.",
+          "LRCLIB synced .lrc lyrics + 1-click Wi-Fi QR Send-to-Phone (zero USB cable)."
+        ]
+      },
+      social: {
+        img: "screenshots/social-debrid-mcp.png",
+        badge: "Ctrl+G · Social, Debrid & AI Agents",
+        title: "Social Gallery Studio + DPAPI Debrid Vault & Local MCP",
+        desc: "Capture multi-slide social galleries, unrestrict premium hosters with Windows DPAPI security, and connect local AI agents via MCP 2024-11-05.",
+        bullets: [
+          "Instagram Reels, Carousels, Stories, Highlights, HD Avatars, X, TikTok & Reddit with humanized jitter.",
+          "Windows DPAPI-encrypted Real-Debrid, AllDebrid & TorBox unrestrictor into 64-lane HTTPS.",
+          "Opt-in localhost MCP server (POST /mcp) exposing 5 safe tools to VS Code, Claude & Ollama."
+        ]
+      },
+      muxer: {
+        img: "screenshots/stream-muxer-chapters.png",
+        badge: "Ctrl+H · Streams, Chapters & Toolchain",
+        title: "Multi-Track HLS/DASH Muxer, Chapter Splitter & 9-Tool Health",
+        desc: "Select multiple audio languages and soft subtitles from HLS/DASH manifests, split concerts by chapter, and monitor your 9-tool CLI ecosystem.",
+        bullets: [
+          "Lossless -c copy MKV/MP4 muxing with per-track ISO-639 language metadata.",
+          "Smart Chapter Splitter auto-numbers and tags tracks from concerts, podcasts & audiobooks.",
+          "Unified 9-Tool Health Center, HTTP/3 Transport Probe, Battery Guard, Hotspot Guard & rclone Auto-Push."
+        ]
+      },
+      installer: {
+        img: "screenshots/portable-installer.png",
+        badge: "Zero-UAC · Per-Monitor DPI v2",
+        title: "Borderless ~10 MB Portable Installer (--qa-audit Verified)",
+        desc: "Installs cleanly into %LOCALAPPDATA%\\HyperPull\\App with zero Administrator prompts, crisp scaling across 100%–200% DPI, and SHA-256 verified releases.",
+        bullets: [
+          "Verified by an automated 12-case DPI & clipping QA gate before every release.",
+          "Includes Chrome/Edge/Brave/Firefox MV3 extensions and optional winget CLI auto-install.",
+          "Zero leftover system files — clean uninstall or run standalone HyperPull.exe from USB."
+        ]
+      }
+    };
+
+    let currentBuilderMode = "mcp";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__hpToast);
+      window.__hpToast = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = theme === "dark" ? "☀ Light Paper" : "☾ Deep Indigo";
+      try { localStorage.setItem("hp_showcase_theme", theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    function selectStudio(key, btnEl) {
+      const s = STUDIOS[key];
+      if (!s) return;
+      document.querySelectorAll("#studioTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("explorerImg").src = s.img;
+      document.getElementById("explorerBadge").textContent = s.badge;
+      document.getElementById("explorerTitle").textContent = s.title;
+      document.getElementById("explorerDesc").textContent = s.desc;
+      const ul = document.getElementById("explorerBullets");
+      ul.textContent = "";
+      for (const b of s.bullets) {
+        const li = document.createElement("li");
+        li.textContent = b;
+        ul.appendChild(li);
+      }
+    }
+
+    function openLightbox() {
+      const src = document.getElementById("explorerImg").src;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function fmtDuration(secs) {
+      const s = Math.max(1, Math.round(secs));
+      if (s < 60) return "~" + s + "s";
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return "~" + m + "m " + String(r).padStart(2, "0") + "s";
+    }
+
+    function updateEstimators() {
+      const srcMB = parseFloat(document.getElementById("calcSizeRange").value) || 880;
+      const mode = document.getElementById("calcModeSel").value;
+      document.getElementById("calcSizeLbl").textContent = srcMB >= 1000 ? (srcMB / 1024).toFixed(2) + " GB" : Math.round(srcMB) + " MB";
+
+      let ratio = 0.58, cqTxt = "CQ 29 · 72% Cap · 96k AAC", secsPerGb = 54;
+      if (mode === "max_compact") { ratio = 0.45; cqTxt = "CQ 33 · 58% Cap · 96k AAC"; secsPerGb = 52; }
+      else if (mode === "quality_first") { ratio = 0.94; cqTxt = "CQ 20 · Unconstrained · 192k AAC"; secsPerGb = 58; }
+      else if (mode === "remux") { ratio = 0.94; cqTxt = "Lossless -c copy · 0% Re-Encode"; secsPerGb = 2.1; }
+
+      const outMB = srcMB * ratio;
+      const savedPct = Math.round((1 - ratio) * 100);
+      const estSec = Math.max(1, Math.round((srcMB / 1024) * secsPerGb));
+
+      document.getElementById("calcCqLbl").textContent = cqTxt;
+      document.getElementById("calcOutSize").textContent = outMB >= 1000 ? (outMB / 1024).toFixed(2) + " GB" : Math.round(outMB) + " MB";
+      document.getElementById("calcSavedTime").textContent = (savedPct > 0 ? "-" + savedPct + "%" : "0%") + " · " + fmtDuration(estSec);
+      document.getElementById("calcRatioTxt").textContent = Math.round(ratio * 100) + "% of original";
+      document.getElementById("calcRatioBar").style.width = Math.min(100, Math.round(ratio * 100)) + "%";
+
+      const dlGB = parseFloat(document.getElementById("netSizeRange").value) || 4.8;
+      const isp1 = parseFloat(document.getElementById("netIsp1Range").value) || 150;
+      const isp2 = parseFloat(document.getElementById("netIsp2Range").value) || 0;
+      document.getElementById("netSizeLbl").textContent = dlGB.toFixed(1) + " GB";
+      document.getElementById("netIsp1Lbl").textContent = Math.round(isp1) + " Mbps";
+      document.getElementById("netIsp2Lbl").textContent = isp2 > 0 ? Math.round(isp2) + " Mbps" : "Off (Single NIC)";
+
+      const totalMB = dlGB * 1024;
+      const browserMBps = Math.max(1.5, (isp1 / 8) * 0.34);
+      const hpMBps = Math.max(browserMBps, ((isp1 + isp2) / 8) * 0.92);
+      const brSec = totalMB / browserMBps;
+      const hpSec = totalMB / hpMBps;
+      const gain = hpMBps / browserMBps;
+
+      document.getElementById("netBrowserEta").textContent = fmtDuration(brSec);
+      document.getElementById("netHpEta").textContent = fmtDuration(hpSec);
+      document.getElementById("netGainTxt").textContent = gain.toFixed(1) + "× faster · ~" + hpMBps.toFixed(1) + " MB/s";
+      document.getElementById("netGainBar").style.width = Math.min(100, Math.round((gain / 6) * 100)) + "%";
+    }
+
+    function selectBuilderTab(mode, btnEl) {
+      currentBuilderMode = mode;
+      document.querySelectorAll("[data-bmode]").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("bPaneMcp").style.display = mode === "mcp" ? "block" : "none";
+      document.getElementById("bPaneCli").style.display = mode === "cli" ? "block" : "none";
+      document.getElementById("bPaneTools").style.display = mode === "tools" ? "block" : "none";
+      renderBuilderOutput();
+    }
+
+    function renderBuilderOutput() {
+      const out = document.getElementById("builderCodeOut");
+      const lbl = document.getElementById("builderOutLabel");
+      if (currentBuilderMode === "mcp") {
+        const preset = document.getElementById("mcpClientSel").value;
+        const name = (document.getElementById("mcpSrvName").value || "hyperpull").replace(/[^a-zA-Z0-9_-]/g, "") || "hyperpull";
+        if (preset === "pwsh_test") {
+          lbl.textContent = "POWERSHELL — LIVE MCP TOOLS/LIST TEST";
+          out.textContent =
+            '$tok = (Get-Content "$env:LOCALAPPDATA\\HyperPull\\session.token").Trim()\n' +
+            'Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:49217/mcp" `\n' +
+            '  -Headers @{ Authorization = "Bearer $tok" } -ContentType "application/json" `\n' +
+            '  -Body \'{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\'';
+        } else {
+          lbl.textContent = preset === "vscode" ? "VS CODE / CURSOR — mcp.json" : "CLAUDE DESKTOP — claude_desktop_config.json";
+          const obj = { mcpServers: {} };
+          obj.mcpServers[name] = {
+            url: "http://127.0.0.1:49217/mcp",
+            headers: { Authorization: "Bearer <PASTE_FROM_LOCALAPPDATA_HyperPull_session.token>" }
+          };
+          out.textContent = JSON.stringify(obj, null, 2);
+        }
+      } else if (currentBuilderMode === "cli") {
+        lbl.textContent = "HYPERPULL-CLI COMMAND";
+        const url = (document.getElementById("cliUrlIn").value || "https://example.com/file.iso").trim();
+        const lanes = Math.max(1, Math.min(64, parseInt(document.getElementById("cliLanesIn").value || "32", 10)));
+        const prio = document.getElementById("cliPrioIn").value || "high";
+        const parts = ["hyperpull-cli", "add", '"' + url + '"', "--lanes", String(lanes), "--priority", prio];
+        if (document.getElementById("cliPreviewChk").checked) parts.push("--preview");
+        if (document.getElementById("cliTagChk").checked) parts.push("--tag linux");
+        if (document.getElementById("cliDirChk").checked) parts.push('--dir "D:\\Downloads"');
+        out.textContent = parts.join(" ");
+      } else {
+        lbl.textContent = "POWERSHELL — OPTIONAL ECOSYSTEM TOOLS INSTALLER";
+        const cmds = [];
+        document.querySelectorAll(".tool-chk:checked").forEach((c) => cmds.push(c.value));
+        out.textContent = cmds.length ? cmds.join("\n") : "# Select one or more optional tools above";
+      }
+    }
+
+    async function copyElText(id) {
+      const txt = document.getElementById(id)?.textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("Copied to clipboard ✓");
+      } catch (_) {
+        showToast("Select and copy the snippet above");
+      }
+    }
+
+    async function loadLiveReleaseTelemetry() {
+      try {
+        const res = await fetch("https://api.github.com/repos/shelkeswapnilb/HyperPull/releases/latest");
+        if (!res.ok) return;
+        const rel = await res.json();
+        const tag = rel.tag_name || "v12.7.0";
+        document.getElementById("navVerBadge").textContent = tag;
+        document.getElementById("relTagTitle").textContent = "HyperPull " + tag;
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        let totalDl = 0;
+        let setupAsset = null;
+        for (const a of assets) {
+          totalDl += Number(a.download_count || 0);
+          if (/Portable_Setup.*\.exe$/i.test(a.name || "")) setupAsset = a;
+        }
+        document.getElementById("relDlCount").textContent = totalDl.toLocaleString();
+        if (setupAsset) {
+          const mb = (setupAsset.size / 1048576).toFixed(1) + " MB";
+          document.getElementById("relSizeVal").textContent = mb;
+          document.getElementById("heroDownloadBtn").href = setupAsset.browser_download_url;
+          document.getElementById("heroDownloadBtn").textContent = "⬇ Download " + setupAsset.name + " (" + mb + ")";
+          document.getElementById("relShaCmd").textContent = "Get-FileHash .\\" + setupAsset.name + " -Algorithm SHA256";
+        }
+      } catch (_) {}
+    }
+
+    (function init() {
+      let saved = null;
+      try { saved = localStorage.getItem("hp_showcase_theme"); } catch (_) {}
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      applyTheme(saved || (prefersLight ? "light" : "dark"));
+      selectStudio("tour", document.querySelector('#studioTabs .tab-btn[data-studio="tour"]'));
+      updateEstimators();
+      renderBuilderOutput();
+      loadLiveReleaseTelemetry();
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+    })();
+  </script>
+</body>
+</html>
