@@ -1,5 +1,10 @@
 # Changelog
 
+## [12.7.1] — 2026-12-26
+### Fixed — Settings & Extension Hub Drawer Navigation & Layout Clipping
+* **Settings Drawer & Section Flexbox Fix (`ui/index.html`):** Added `flex-shrink: 0` to `.set-group`, `.settings-content > *`, and `.studio-card` so the 7 Settings category cards no longer compress to zero body height inside `.settings-content` and scroll cleanly at full height.
+* **Live Settings Navigation, Breadcrumb & Scroll-Spy (`ui/index.html`):** Upgraded `switchSettingsSection()` to clear active search filters, scroll `#settingsScrollArea` directly to the selected category with cerulean border feedback, update the breadcrumb trail, lazily load DPAPI vault / host rules / routing / LAN remote data, and stay synchronized via a passive scroll-spy listener.
+
 ## [12.7.0] — 2026-12-26
 ### Added — Neural Denoise, Reference Mastering, Metered Guard & Unified Toolchain Center
 * **Neural Voice Denoise & Reference-Track Auto-Mastering (`crates/hyperpull-core/src/audio_master.rs`, `POST /api/v1/audio/{denoise,master-match}`):**

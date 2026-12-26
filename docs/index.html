@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperPull v12.7.0 — Interactive Studio Showcase &amp; Developer Hub</title>
+  <title>HyperPull v12.7.1 — Interactive Studio Showcase &amp; Developer Hub</title>
   <meta name="description" content="Local-first Rust 64-lane Multi-NIC download accelerator, zero-copy CUDA NVENC converter, 4-tab Pro Audio AI studio, Social Gallery capture, DPAPI Debrid Vault &amp; opt-in MCP server for Windows." />
   <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
   <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
@@ -365,7 +365,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">↓</span>
         <span>HyperPull</span>
-        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.7.0</span>
+        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.7.1</span>
       </a>
       <nav class="nav-links" aria-label="Showcase Sections">
         <a href="#explorer">Studio Explorer</a>
@@ -415,7 +415,7 @@
         <div>
           <div class="eyebrow mono">Live GitHub Release Telemetry</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <strong id="relTagTitle" style="font-size:19px;">HyperPull v12.7.0</strong>
+            <strong id="relTagTitle" style="font-size:19px;">HyperPull v12.7.1</strong>
             <span id="relStatusPill" class="pill ok mono" style="font-size:11px;">CI Verified</span>
           </div>
           <div class="stat-grid-2">
@@ -435,7 +435,7 @@
             <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 IN POWERSHELL</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
-          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.7.0.exe -Algorithm SHA256</div>
+          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.7.1.exe -Algorithm SHA256</div>
         </div>
       </aside>
     </section>
@@ -683,7 +683,7 @@
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
           <h3>📜 Full Changelog</h3>
-          <p>Complete version history from v12.0.0 through v12.7.0 with verified 154-test milestones.</p>
+          <p>Complete version history from v12.0.0 through v12.7.1 with verified 154-test milestones.</p>
         </a>
       </div>
     </section>
@@ -951,7 +951,7 @@
         const res = await fetch("https://api.github.com/repos/shelkeswapnilb/HyperPull/releases/latest");
         if (!res.ok) return;
         const rel = await res.json();
-        const tag = rel.tag_name || "v12.7.0";
+        const tag = rel.tag_name || "v12.7.1";
         document.getElementById("navVerBadge").textContent = tag;
         document.getElementById("relTagTitle").textContent = "HyperPull " + tag;
         const assets = Array.isArray(rel.assets) ? rel.assets : [];

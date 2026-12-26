@@ -1,4 +1,4 @@
-# HyperPull CLI Reference (`hyperpull-cli.exe` · `v12.7.0`)
+# HyperPull CLI Reference (`hyperpull-cli.exe` · `v12.7.1`)
 
 `hyperpull-cli.exe` is a lightweight native Rust command-line companion installed inside `%LOCALAPPDATA%\HyperPull\App\`. It reads your active session token from `%LOCALAPPDATA%\HyperPull\session.token` automatically and communicates over `127.0.0.1:49217` with sub-millisecond latency.
 

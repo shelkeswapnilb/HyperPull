@@ -61,10 +61,10 @@
 ## ⚡ 60-Second Quick Start
 
 ### 1. Install in One Click (No Administrator Rights Required)
-1. Download **`HyperPull_Portable_Setup_v12.7.0.exe`** from [**Latest Releases**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
+1. Download **`HyperPull_Portable_Setup_v12.7.1.exe`** from [**Latest Releases**](https://github.com/shelkeswapnilb/HyperPull/releases/latest).
 2. *(Optional)* Verify integrity against **`SHA256SUMS.txt`** in PowerShell:
    ```powershell
-   Get-FileHash .\HyperPull_Portable_Setup_v12.7.0.exe -Algorithm SHA256
+   Get-FileHash .\HyperPull_Portable_Setup_v12.7.1.exe -Algorithm SHA256
    ```
 3. Run the installer — it installs cleanly into `%LOCALAPPDATA%\HyperPull\App`, creates Desktop/Start Menu shortcuts, and offers optional one-click `winget` installation for `FFmpeg`, `yt-dlp`, and `aria2c`.
 
@@ -157,7 +157,7 @@ Click any thumbnail below to inspect the full high-resolution studio screenshot 
 
 ## 📊 How HyperPull Compares
 
-| Capability | **HyperPull `v12.7.0`** | Traditional Paid DM (IDM) | Java Multi-Host DM (JD2) | Browser Built-In | Standalone `yt-dlp` / `ffmpeg` |
+| Capability | **HyperPull `v12.7.1`** | Traditional Paid DM (IDM) | Java Multi-Host DM (JD2) | Browser Built-In | Standalone `yt-dlp` / `ffmpeg` |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Zero-UAC Portable Single-EXE (~10 MB)** | ✅ | ❌ (Admin + License) | ❌ (JVM Runtime) | ✅ | ⚠️ (Multiple CLIs) |
 | **64-Lane Work-Stealing + Multi-NIC Bonding** | ✅ | ⚠️ (32 lanes, single NIC) | ⚠️ (20 chunks) | ❌ (1 stream) | ❌ |
@@ -276,7 +276,7 @@ sequenceDiagram
 
 <br />
 
-| Scenario | Previous / Naive Approach | HyperPull `v12.7.0` Behavior | Typical Result |
+| Scenario | Previous / Naive Approach | HyperPull `v12.7.1` Behavior | Typical Result |
 |---|---|---|---|
 | **HLS `.ts` (881 MB, ~945 kbps) → `.mp4`** | Unconstrained `CQ 24` VBR tries to preserve source noise → **1.87 GB (+112% bloat)** | Probes true bitrate, caps NVENC at `~72%` (`-maxrate` + `-multipass qres` + `96k` AAC) + 96% bloat guard | **~510 MB (`-42%`)** or instant lossless remux (`-6%`) |
 | **Batch 4K/1080p Local Queue (RTX 3070 Ti)** | 1 job at a time + CPU `scale` round-trip over PCIe (`~8x`) | **3× parallel NVENC slots** + zero-copy `scale_cuda` in VRAM | **~15x–28x** per stream (~2× batch throughput) |
@@ -358,11 +358,11 @@ See [**SECURITY.md**](SECURITY.md) for full details and responsible disclosure i
 
 ---
 
-## 🗺️ Release Highlights (`v12.2` → `v12.7.0`)
+## 🗺️ Release Highlights (`v12.2` → `v12.7.1`)
 
 | Version | Key Milestones |
 |---|---|
-| **`v12.7.0`** | Neural Voice Denoise (`DeepFilterNet` / `RNNoise` / 6-stage Studio DSP), Reference-Track Auto-Mastering, Metered / Hotspot Guard, 9-Tool Health Center & HTTP/3 Transport Probe |
+| **`v12.7.1`** | Neural Voice Denoise (`DeepFilterNet` / `RNNoise` / 6-stage Studio DSP), Reference-Track Auto-Mastering, Metered / Hotspot Guard, 9-Tool Health Center & HTTP/3 Transport Probe |
 | **`v12.6.0`** | Multi-Track HLS/DASH Audio+Subtitle Muxer (`Ctrl+H`), Smart Chapter Splitter (`--split-chapters`), and Built-In Public Torrent Search |
 | **`v12.5.0`** | Local AI Vocal Remover & 2/4/6-Stem Splitter (CUDA Demucs / FFmpeg DSP), Chromaprint AcoustID Auto-ID, Batch ReplayGain 2.0, Crossfade Merger, Battery Guard & `rclone` Cloud/NAS Push |
 | **`v12.4.0`** | Size-First TS→MP4 Dynamic Bitrate Cap + Quality-First Override, Instagram & Social Gallery Studio (`Ctrl+G`), Mid-Download Live Preview, Multi-NIC Bonding, DPAPI Debrid Vault & Local MCP Server |
@@ -383,7 +383,7 @@ See [**SECURITY.md**](SECURITY.md) for full details and responsible disclosure i
 | [**Benchmarks & CUDA Notes**](docs/BENCHMARKS.md) | Size-First vs. Quality-First NVENC math, 3× parallel `scale_cuda`, and 512 KB coalesced I/O |
 | [**FAQ & Troubleshooting**](docs/FAQ.md) | SmartScreen verification, optional 9-tool installs, disguised BMP-TS, Wi-Fi QR & DPAPI |
 | [**Security Policy**](SECURITY.md) | Threat model, local-only guarantees, DPAPI encryption & private vulnerability reporting |
-| [**Full Changelog**](CHANGELOG.md) | Detailed release history from `v12.0.0` through `v12.7.0` |
+| [**Full Changelog**](CHANGELOG.md) | Detailed release history from `v12.0.0` through `v12.7.1` |
 | [**Latest Releases & Checksums**](https://github.com/shelkeswapnilb/HyperPull/releases/latest) | Windows portable installer, standalone executable, browser companions & `SHA256SUMS.txt` |
 
 > [!IMPORTANT]

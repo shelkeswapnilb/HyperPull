@@ -1,4 +1,4 @@
-# Performance Architecture & Compression Benchmarks (`v12.7.0`)
+# Performance Architecture & Compression Benchmarks (`v12.7.1`)
 
 This document outlines the engineering design behind HyperPull's throughput, GPU transcoding efficiency, and low resource footprint, along with reproducible commands so you can verify numbers on your own hardware.
 

@@ -1,4 +1,4 @@
-# HyperPull System Architecture (v12.7.0)
+# HyperPull System Architecture (v12.7.1)
 
 ## 1. High-Level Process & IPC Topology
 

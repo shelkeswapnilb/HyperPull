@@ -1,14 +1,14 @@
-# How to Use HyperPull v12.7.0
+# How to Use HyperPull v12.7.1
 
 ## 1. Installing HyperPull
 
 ### Using the Shareable Portable Installer
-1. Download and run **`HyperPull_Portable_Setup_v12.7.0.exe`** from the latest GitHub Release.
+1. Download and run **`HyperPull_Portable_Setup_v12.7.1.exe`** from the latest GitHub Release.
 2. Leave the recommended options checked:
    * **Create Desktop & Start Menu shortcuts**
    * **Start HyperPull automatically in System Tray with Windows**
    * **Auto-install missing CLI dependencies via winget** (`FFmpeg`, `yt-dlp`, `aria2c`)
-3. Click **Install HyperPull v12.7.0**. HyperPull installs into `%LOCALAPPDATA%\HyperPull\App` without requiring Administrator privileges.
+3. Click **Install HyperPull v12.7.1**. HyperPull installs into `%LOCALAPPDATA%\HyperPull\App` without requiring Administrator privileges.
 
 ### Launching & System Tray Controls
 * Double-click the **HyperPull** Desktop shortcut to launch (or restore instantly if running in the tray).
@@ -22,7 +22,7 @@
 1. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
 2. Click **Load unpacked** and select `%LOCALAPPDATA%\HyperPull\App\extension`.
 3. Copy the 32-character Extension ID, open HyperPull **`Ctrl+,` → 6. Browser Extensions**, paste the ID, and click **Save All**.
-4. Reload the extension—the popup header shows **`Connected · v12.7.0`** with a Cossack Green dot.
+4. Reload the extension—the popup header shows **`Connected · v12.7.1`** with a Cossack Green dot.
 
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** and select `%LOCALAPPDATA%\HyperPull\App\extension-firefox\manifest.json`.
@@ -52,7 +52,7 @@
 
 ---
 
-## 4. Quick Walkthroughs for Key v12.2–v12.7.0 Workflows
+## 4. Quick Walkthroughs for Key v12.2–v12.7.1 Workflows
 
 ### Shrinking Large `.ts` / `.mkv` / `.mp4` Videos Without Bloat (`Ctrl+3`)
 * **Size First (Default):** Leaves **Size First** (`CQ 29`) and **Size-First Bloat Guard** checked. HyperPull probes each file's true bitrate, caps NVENC below source bitrate using zero-copy CUDA (`-preset p6 -multipass qres`), and automatically strips disguised BMP/PNG `.ts` headers.

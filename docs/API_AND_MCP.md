@@ -1,4 +1,4 @@
-# HyperPull Local REST API, JSON-RPC & MCP Server Reference (`v12.7.0`)
+# HyperPull Local REST API, JSON-RPC & MCP Server Reference (`v12.7.1`)
 
 HyperPull's Rust core (`hyperpull-core.exe`) binds strictly to **`http://127.0.0.1:49217`** — zero external exposure unless you explicitly enable the PIN-protected LAN Remote or ephemeral Wi-Fi QR Audio Share.
 

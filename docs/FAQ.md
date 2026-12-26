@@ -1,9 +1,9 @@
-# Frequently Asked Questions & Troubleshooting (`v12.7.0`)
+# Frequently Asked Questions & Troubleshooting (`v12.7.1`)
 
 ### 1. Why does Windows SmartScreen show a warning on first run?
 HyperPull is an independent, zero-UAC single-EXE distribution without a paid EV Authenticode certificate. Every release ships with **`SHA256SUMS.txt`** built directly in automated CI. Verify your download in PowerShell before running:
 ```powershell
-Get-FileHash .\HyperPull_Portable_Setup_v12.7.0.exe -Algorithm SHA256
+Get-FileHash .\HyperPull_Portable_Setup_v12.7.1.exe -Algorithm SHA256
 ```
 Then click **More info → Run anyway** on SmartScreen.
 
@@ -30,7 +30,7 @@ HyperPull's core 64-lane downloader, Remote ZIP picker, LinkGrabber, Multi-NIC b
 
 ---
 
-### 4. Why did a `.ts` video convert into a huge `.mp4` before, and how does `v12.7.0` prevent it?
+### 4. Why did a `.ts` video convert into a huge `.mp4` before, and how does `v12.7.1` prevent it?
 Low-bitrate HLS `.ts` streams often trigger bitrate bloat under unconstrained VBR. In `v12.4.0+`, **Size First (`CQ 29`)** is the default: HyperPull calculates the file's exact source bitrate, enforces a dynamic `-maxrate` cap, and runs a cross-container **Size-First Bloat Guard** (falling back to a lossless `.ts` → `.mp4` remux if an encode nears source size). Need maximum archival fidelity instead? Click **Quality First** (or check **Prioritize Quality over Size**) to encode unconstrained at `CQ 20` with `192k` AAC.
 
 ---
