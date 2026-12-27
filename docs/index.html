@@ -3,34 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperPull v12.7.1 — Interactive Studio Showcase &amp; Developer Hub</title>
-  <meta name="description" content="Local-first Rust 64-lane Multi-NIC download accelerator, zero-copy CUDA NVENC converter, 4-tab Pro Audio AI studio, Social Gallery capture, DPAPI Debrid Vault &amp; opt-in MCP server for Windows." />
+  <title>HyperPull v12.7.1 — Interactive Rust Download &amp; Media Studio Showcase</title>
+  <meta name="description" content="Try HyperPull live in your browser: 64-block Multi-NIC transfer simulator, draggable 240-bar waveform cutter, local MCP 2024-11-05 sandbox, CUDA Size-First estimator &amp; 14 studios." />
   <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
-  <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
+  <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, 4-tab AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
   <meta property="og:image" content="https://shelkeswapnilb.github.io/HyperPull/screenshots/social-preview-og.png" />
   <style>
     :root {
       --wada-indigo: #051230;
       --wada-tyrian: #12354E;
       --wada-cerulean: #0093A5;
-      --wada-cerulean-hi: #00B6C8;
+      --wada-cerulean-hi: #00C4B4;
       --wada-cossack: #437742;
       --wada-amber: #F99D1B;
       --wada-vermilion: #E54B2B;
       --wada-cream: #F8F2C8;
 
       --bg-canvas: #051230;
-      --bg-surface: #0B1D3B;
-      --bg-card: #102546;
-      --bg-code: #07152F;
-      --border-hairline: #1F3C5E;
+      --bg-surface: #0A1B38;
+      --bg-card: #0F2343;
+      --bg-card-hi: #132A4F;
+      --bg-code: #06132B;
+      --border-hairline: #1E3A5C;
+      --border-strong: #2B507A;
+      --grid-dot: rgba(120, 184, 200, 0.14);
+      --hero-glow: radial-gradient(760px circle at 24% 8%, rgba(0, 147, 165, 0.22), transparent 65%);
       --ink-primary: #F8F2C8;
-      --ink-secondary: #98B6C8;
-      --ink-muted: #6E8FA4;
+      --ink-secondary: #9CB8C9;
+      --ink-muted: #6C8DA2;
       --accent: #0093A5;
       --accent-ink: #051230;
-      --ok-bg: #163826;
-      --ok-ink: #7FD88B;
+      --ok-bg: #153726;
+      --ok-ink: #7FE08D;
       --warn-bg: #3D2B10;
       --warn-ink: #F9B84A;
     }
@@ -38,23 +42,30 @@
       --bg-canvas: #F7F5EE;
       --bg-surface: #EFECE2;
       --bg-card: #FAF8F2;
-      --bg-code: #EDE9DC;
+      --bg-card-hi: #F2EFE5;
+      --bg-code: #ECE8DB;
       --border-hairline: #D4CEBE;
+      --border-strong: #B8B09C;
+      --grid-dot: rgba(18, 53, 78, 0.10);
+      --hero-glow: radial-gradient(760px circle at 24% 8%, rgba(0, 147, 165, 0.12), transparent 65%);
       --ink-primary: #0F2033;
-      --ink-secondary: #415969;
+      --ink-secondary: #3E5566;
       --ink-muted: #667C8B;
       --accent: #008294;
       --accent-ink: #F8F2C8;
-      --ok-bg: #DFEFE0;
-      --ok-ink: #275A2B;
-      --warn-bg: #F6E6C6;
+      --ok-bg: #DCEFE0;
+      --ok-ink: #245928;
+      --warn-bg: #F6E5C2;
       --warn-ink: #7A4B00;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg-canvas);
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-glow), radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 680px, 24px 24px;
+      background-repeat: no-repeat, repeat;
       color: var(--ink-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 15px;
@@ -65,21 +76,22 @@
     [data-theme="light"] a { color: #006E7E; }
     a:hover { text-decoration: underline; }
 
+    /* Sticky Top Navigation */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       background: var(--bg-surface);
       border-bottom: 1.5px solid var(--border-hairline);
     }
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
@@ -103,18 +115,41 @@
       justify-content: center;
       font-size: 15px;
     }
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-code);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .cmd-trigger:hover { border-color: var(--wada-cerulean); color: var(--ink-primary); }
+    .kbd {
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       font-size: 13.5px;
       font-weight: 600;
     }
     .nav-links a { color: var(--ink-secondary); }
     .nav-links a:hover { color: var(--ink-primary); text-decoration: none; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
+    /* Buttons & Badges */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -138,8 +173,27 @@
     }
     .btn-ghost:hover { border-color: var(--wada-cerulean); }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-ok { background: var(--wada-cossack); color: var(--wada-cream); }
 
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 20px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--wada-cossack); }
+    .pill.accent { background: var(--wada-cerulean); color: var(--wada-indigo); border-color: var(--wada-cerulean); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--wada-amber); }
+
+    /* Layout & Typography */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 38px 20px; }
+    .section { margin-top: 56px; }
     .section-head {
       display: flex;
       align-items: flex-end;
@@ -151,55 +205,76 @@
       border-bottom: 1.5px solid var(--border-hairline);
     }
     .eyebrow {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--wada-cerulean-hi);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     [data-theme="light"] .eyebrow { color: #007585; }
-    h1 { font-size: 40px; line-height: 1.12; letter-spacing: -0.8px; }
-    h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.4px; }
-    h3 { font-size: 17px; line-height: 1.3; }
-    .lead { font-size: 17px; color: var(--ink-secondary); max-width: 760px; margin-top: 12px; }
+    h1 { font-size: 46px; line-height: 1.08; letter-spacing: -1.1px; font-weight: 800; }
+    h2 { font-size: 27px; line-height: 1.2; letter-spacing: -0.5px; font-weight: 800; }
+    h3 { font-size: 17px; line-height: 1.3; font-weight: 700; }
+    .lead { font-size: 17.5px; color: var(--ink-secondary); max-width: 720px; margin-top: 14px; line-height: 1.58; }
 
-    .hero-grid {
+    /* Hero Stage */
+    .hero-stage {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       gap: 22px;
       align-items: stretch;
     }
     .card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 22px;
+      border-radius: 10px;
+      padding: 24px;
     }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .pill {
-      padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-secondary);
+    .card.featured { border-color: var(--wada-cerulean); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
     }
-    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--wada-cossack); }
-    .pill.accent { background: var(--wada-cerulean); color: var(--wada-indigo); border-color: var(--wada-cerulean); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-
-    .release-box { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-tile {
+    .kpi {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 12px 14px;
     }
-    .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--ink-muted); font-weight: 700; }
-    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .kpi-v { font-size: 22px; font-weight: 800; color: var(--ink-primary); }
+    .kpi-k { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; margin-top: 2px; }
+
+    /* Asymmetric Live Bento Playground */
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .bento-bot {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    .live-canvas {
+      width: 100%;
+      display: block;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+      background: #06132B;
+    }
+    .sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
     .code-box {
       background: var(--bg-code);
       border: 1px solid var(--border-hairline);
@@ -211,51 +286,30 @@
       overflow-x: auto;
       white-space: pre;
     }
-    .palette-strip {
-      display: flex;
-      height: 10px;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid var(--border-hairline);
-      margin-top: 10px;
-    }
 
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    /* Studio Explorer */
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 6px;
       border: 1.5px solid var(--border-hairline);
       background: var(--bg-surface);
       color: var(--ink-secondary);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .explorer-grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .explorer-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; align-items: start; }
     .shot-frame {
       background: var(--bg-code);
       border: 1.5px solid var(--border-hairline);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow: hidden;
       cursor: zoom-in;
     }
     .shot-frame img { width: 100%; display: block; height: auto; }
-    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
     .bullet-list li {
       padding: 10px 12px;
       border-radius: 6px;
@@ -264,7 +318,8 @@
       font-size: 13.5px;
     }
 
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    /* Estimators & Builder */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
     input[type="range"] { width: 100%; accent-color: var(--wada-cerulean); cursor: pointer; }
@@ -277,7 +332,7 @@
       font-size: 13px;
     }
     .bar-track {
-      height: 12px;
+      height: 11px;
       border-radius: 6px;
       background: var(--bg-code);
       border: 1px solid var(--border-hairline);
@@ -286,8 +341,7 @@
     }
     .bar-fill { height: 100%; background: var(--wada-cerulean); transition: width 0.2s ease; }
     .bar-fill.ok { background: var(--wada-cossack); }
-
-    .chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin: 12px 0; }
+    .chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; margin: 12px 0; }
     .chk-card {
       display: flex;
       align-items: center;
@@ -300,7 +354,8 @@
       cursor: pointer;
     }
 
-    .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    /* Docs Portal */
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
     .doc-card {
       display: flex;
       flex-direction: column;
@@ -312,27 +367,63 @@
       color: var(--ink-primary);
       text-decoration: none;
     }
-    .doc-card:hover { border-color: var(--wada-cerulean); text-decoration: none; }
+    .doc-card:hover { border-color: var(--wada-cerulean); background: var(--bg-card-hi); text-decoration: none; }
     .doc-card p { font-size: 13px; color: var(--ink-secondary); }
 
-    .lightbox {
+    /* Command Palette Modal (Ctrl+K) & Lightbox */
+    .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(5, 18, 48, 0.92);
+      background: rgba(5, 18, 48, 0.88);
       display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 24px;
+      padding: 8vh 18px 24px;
     }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 90vh; border: 2px solid var(--wada-cerulean); border-radius: 8px; }
+    .modal-bg.open { display: flex; }
+    .cmd-dialog {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--wada-cerulean);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid var(--border-hairline);
+      border-radius: 0;
+      padding: 14px 16px;
+      font-size: 15px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .cmd-list { max-height: 360px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-primary);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+    .cmd-item:hover { background: var(--bg-surface); border-color: var(--border-hairline); }
+    .lightbox-img { max-width: 96vw; max-height: 88vh; border: 2px solid var(--wada-cerulean); border-radius: 8px; align-self: center; }
 
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      z-index: 90;
+      z-index: 120;
       padding: 10px 16px;
       border-radius: 6px;
       background: var(--wada-cossack);
@@ -347,15 +438,17 @@
     footer {
       border-top: 1.5px solid var(--border-hairline);
       background: var(--bg-surface);
-      padding: 24px 20px;
+      padding: 26px 20px;
       text-align: center;
       color: var(--ink-secondary);
       font-size: 13px;
+      margin-top: 40px;
     }
 
-    @media (max-width: 920px) {
-      .hero-grid, .explorer-grid, .calc-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 30px; }
+    @media (max-width: 960px) {
+      .hero-stage, .bento-top, .bento-bot, .explorer-grid, .calc-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 32px; }
     }
   </style>
 </head>
@@ -367,219 +460,247 @@
         <span>HyperPull</span>
         <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.7.1</span>
       </a>
-      <nav class="nav-links" aria-label="Showcase Sections">
-        <a href="#explorer">Studio Explorer</a>
-        <a href="#calculator">Speed &amp; CUDA Estimator</a>
-        <a href="#builder">MCP / CLI / Toolchain Builder</a>
-        <a href="#docs">Developer Docs</a>
+      <button type="button" class="cmd-trigger mono" onclick="openCmdPalette()">
+        <span>Search studios &amp; actions...</span>
+        <span class="kbd">Ctrl+K</span>
+      </button>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#playground">Live Playground</a>
+        <a href="#explorer">Studios</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#builder">MCP / CLI</a>
+        <a href="#docs">Docs</a>
       </nav>
       <div class="nav-actions">
-        <button id="themeToggleBtn" type="button" class="btn btn-ghost btn-sm" onclick="toggleTheme()">☀ Light Paper</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-ghost btn-sm" onclick="toggleTheme()">Light Paper</button>
         <a class="btn btn-sm" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Download .exe</a>
       </div>
     </div>
   </header>
 
   <main id="top" class="wrap">
-    <section class="hero-grid" aria-label="Hero Overview">
-      <div class="card">
-        <div class="eyebrow mono">Sanzo Wada Swiss-Grid Architecture · Windows 10/11 x64</div>
-        <h1>Local-First Rust Turbo Download &amp; Media Studio</h1>
+    <!-- ZONE 1: HERO STAGE + LIVE GITHUB RELEASE VERIFIER -->
+    <section class="hero-stage" aria-label="Hero">
+      <div class="card featured">
+        <div class="eyebrow mono">Sanzo Wada Swiss-Grid · Rust + Tokio + Win32 FFI · Windows 10/11 x64</div>
+        <h1>The Local-First Turbo Download &amp; Media Studio</h1>
         <p class="lead">
-          64-lane Multi-NIC acceleration, 3× parallel zero-copy CUDA NVENC conversion, 4-tab Pro Audio AI &amp; Stem Studio, Social Gallery capture, DPAPI Debrid Vault, and opt-in Local MCP server — packed into a single ~10 MB zero-UAC executable.
+          64-lane Multi-NIC acceleration, 3× parallel zero-copy CUDA NVENC conversion, 4-tab Pro Audio AI &amp; Stem workstation, Social Gallery capture, DPAPI Debrid Vault, and an opt-in Local MCP server — in a single ~10 MB zero-UAC executable.
         </p>
-        <div class="pill-row mono">
-          <span class="pill accent">Rust + Tokio 64-Lane</span>
-          <span class="pill ok">154 Tests · 0 Warnings</span>
-          <span class="pill">CUDA Zero-Copy NVENC</span>
-          <span class="pill">14 Built-In Studios</span>
-          <span class="pill">Zero Telemetry · DPAPI</span>
-        </div>
         <div class="cta-row">
-          <a id="heroDownloadBtn" class="btn" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">⬇ Download Portable Setup (.exe)</a>
-          <a class="btn btn-ghost" href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="btn btn-ghost" href="#explorer">Explore 14 Studios ↓</a>
+          <a id="heroDownloadBtn" class="btn" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Download Portable Setup (.exe)</a>
+          <a class="btn btn-ok" href="#playground">Try Live In-Browser Simulators</a>
+          <a class="btn btn-ghost" href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
-        <div class="palette-strip" title="Sanzo Wada Haishoku Sokan Palette">
-          <span style="flex:1.5;background:#051230;"></span>
-          <span style="flex:1;background:#12354E;"></span>
-          <span style="flex:1;background:#0093A5;"></span>
-          <span style="flex:1;background:#437742;"></span>
-          <span style="flex:1;background:#F99D1B;"></span>
-          <span style="flex:1;background:#E54B2B;"></span>
-          <span style="flex:1.5;background:#F8F2C8;"></span>
+        <div class="kpi-strip mono">
+          <div class="kpi"><div class="kpi-v">64 Lanes</div><div class="kpi-k">Multi-NIC Bonding</div></div>
+          <div class="kpi"><div class="kpi-v">-41.9%</div><div class="kpi-k">CUDA Size-First</div></div>
+          <div class="kpi"><div class="kpi-v">14 Studios</div><div class="kpi-k">Audio AI · MCP</div></div>
+          <div class="kpi"><div class="kpi-v">154 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
         </div>
       </div>
 
-      <aside class="card release-box" aria-label="Live Release Metadata">
+      <aside class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;" aria-label="Live Release Telemetry">
         <div>
-          <div class="eyebrow mono">Live GitHub Release Telemetry</div>
+          <div class="eyebrow mono">Live GitHub Releases Feed</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <strong id="relTagTitle" style="font-size:19px;">HyperPull v12.7.1</strong>
-            <span id="relStatusPill" class="pill ok mono" style="font-size:11px;">CI Verified</span>
+            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.7.1</strong>
+            <span class="pill ok mono">Zero-UAC · DPI QA</span>
           </div>
-          <div class="stat-grid-2">
-            <div class="stat-tile">
-              <div class="stat-lbl mono">Installer Size</div>
-              <div id="relSizeVal" class="stat-val mono">~10.1 MB</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-lbl mono">Latest Downloads</div>
-              <div id="relDlCount" class="stat-val mono">Live API</div>
-            </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="kpi"><div id="relSizeVal" class="kpi-v mono">~10.1 MB</div><div class="kpi-k mono">Installer Size</div></div>
+            <div class="kpi"><div id="relDlCount" class="kpi-v mono">Live API</div><div class="kpi-k mono">Release Downloads</div></div>
           </div>
         </div>
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 IN POWERSHELL</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 INTEGRITY</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
           <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.7.1.exe -Algorithm SHA256</div>
         </div>
+
+        <div style="display:flex;height:9px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Sanzo Wada Haishoku Sokan Palette">
+          <span style="flex:1.5;background:#051230;"></span><span style="flex:1;background:#12354E;"></span><span style="flex:1;background:#0093A5;"></span><span style="flex:1;background:#437742;"></span><span style="flex:1;background:#F99D1B;"></span><span style="flex:1;background:#E54B2B;"></span><span style="flex:1.5;background:#F8F2C8;"></span>
+        </div>
       </aside>
     </section>
 
-    <section id="explorer" style="margin-top:46px;">
+    <!-- ZONE 2: LIVE ASYMMETRIC INTERACTIVE BENTO PLAYGROUND -->
+    <section id="playground" class="section">
       <div class="section-head">
         <div>
-          <div class="eyebrow mono">Interactive Preview</div>
-          <h2>Explore HyperPull's Flagship Studios</h2>
+          <div class="eyebrow mono">Try Before You Download</div>
+          <h2>Live In-Browser Interactive Playground</h2>
         </div>
-        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Click any studio tab or click the screenshot to zoom full screen</span>
+        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Real HTML5 Canvas engines — drag waveform handles, bond a 2nd NIC, or run live MCP calls</span>
       </div>
 
-      <div id="studioTabs" class="tab-bar" role="tablist" aria-label="Studio Selector">
-        <button type="button" class="tab-btn active" data-studio="tour" onclick="selectStudio('tour', this)">🎬 5-Studio Tour (GIF)</button>
-        <button type="button" class="tab-btn" data-studio="dashboard" onclick="selectStudio('dashboard', this)">⚡ 64-Lane Dashboard (Ctrl+1)</button>
-        <button type="button" class="tab-btn" data-studio="converter" onclick="selectStudio('converter', this)">🎞 CUDA NVENC Converter (Ctrl+3)</button>
-        <button type="button" class="tab-btn" data-studio="music" onclick="selectStudio('music', this)">🎵 Music Studio v2 &amp; AI (Ctrl+M)</button>
-        <button type="button" class="tab-btn" data-studio="social" onclick="selectStudio('social', this)">📸 Social + Debrid + MCP (Ctrl+G)</button>
-        <button type="button" class="tab-btn" data-studio="muxer" onclick="selectStudio('muxer', this)">🧩 Multi-Track Muxer &amp; Chapters (Ctrl+H)</button>
-        <button type="button" class="tab-btn" data-studio="installer" onclick="selectStudio('installer', this)">📦 Zero-UAC Installer</button>
-      </div>
-
-      <div class="explorer-grid">
-        <div class="shot-frame" onclick="openLightbox()">
-          <img id="explorerImg" src="screenshots/hyperpull-tour.gif" alt="HyperPull Interactive Studio Preview" />
-        </div>
-        <div class="card">
-          <div id="explorerBadge" class="pill accent mono" style="display:inline-block;margin-bottom:10px;">Animated Tour · 5 Flagship Studios</div>
-          <h3 id="explorerTitle">Complete Workflow in 12 Seconds</h3>
-          <p id="explorerDesc" style="margin-top:8px;color:var(--ink-secondary);font-size:13.5px;">
-            Watch HyperPull cycle through 64-lane Multi-NIC downloads, zero-copy CUDA NVENC video shrinking, 240-bar Music Studio with QR phone transfer, Social + Debrid + Local MCP, and Multi-Track HLS/DASH muxing.
-          </p>
-          <ul id="explorerBullets" class="bullet-list"></ul>
-          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="openLightbox()">🔍 Full-Screen Zoom</button>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">Read Studio Guide ↗</a>
+      <!-- ROW 1: 2-COL LIVE 64-BLOCK MULTI-NIC SIMULATOR + 1-COL LIVE MCP TERMINAL -->
+      <div class="bento-top">
+        <!-- LIVE WIDGET 1: 64-BLOCK MULTI-NIC SIMULATOR -->
+        <div class="card featured">
+          <div class="sim-bar">
+            <div>
+              <span class="pill accent mono">LIVE SIMULATOR 01</span>
+              <h3 style="margin-top:6px;">64-Block Work-Stealing &amp; Multi-NIC Bonding Engine</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="simBondBtn" type="button" class="btn btn-sm" onclick="toggleSimMultiNic()">+ Bond 5G Tether (2nd NIC)</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="restartSimTransfer()">↻ Restart 4.8 GB ISO</button>
+            </div>
+          </div>
+          <canvas id="segSimCanvas" class="live-canvas" width="720" height="178"></canvas>
+          <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-top:12px;" class="mono">
+            <div class="kpi"><div id="simSpeedVal" class="kpi-v" style="font-size:18px;color:var(--wada-cerulean-hi);">18.4 MB/s</div><div class="kpi-k">Throughput</div></div>
+            <div class="kpi"><div id="simPctVal" class="kpi-v" style="font-size:18px;">0.0%</div><div class="kpi-k">4.80 GB ISO</div></div>
+            <div class="kpi"><div id="simNicVal" class="kpi-v" style="font-size:18px;">1 NIC (16L)</div><div class="kpi-k">Active Pool</div></div>
+            <div class="kpi"><div id="simDiskVal" class="kpi-v" style="font-size:18px;color:var(--ok-ink);">512 KB</div><div class="kpi-k">Coalesced I/O</div></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="calculator" style="margin-top:46px;">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow mono">Interactive Simulator</div>
-          <h2>CUDA Size-First Estimator &amp; Multi-NIC Accelerator</h2>
+        <!-- LIVE WIDGET 2: INTERACTIVE LOCAL MCP 2024-11-05 SANDBOX -->
+        <div class="card" style="display:flex;flex-direction:column;">
+          <div class="sim-bar" style="margin-bottom:8px;">
+            <div>
+              <span class="pill ok mono">LIVE SIMULATOR 02 · POST /mcp</span>
+              <h3 style="margin-top:6px;">Local MCP 2024-11-05 Sandbox</h3>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:10px;">Click any registered MCP tool to inspect the live JSON-RPC 2.0 response returned to VS Code, Claude, or Ollama:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <button type="button" class="tab-btn active" data-mcp-sim="list" onclick="runMcpSim('list', this)">list_downloads</button>
+            <button type="button" class="tab-btn" data-mcp-sim="probe" onclick="runMcpSim('probe', this)">probe_media</button>
+            <button type="button" class="tab-btn" data-mcp-sim="analytics" onclick="runMcpSim('analytics', this)">get_analytics</button>
+            <button type="button" class="tab-btn" data-mcp-sim="add" onclick="runMcpSim('add', this)">add_download</button>
+          </div>
+          <div id="mcpSimOut" class="code-box mono" style="flex:1;min-height:170px;font-size:11.5px;"></div>
         </div>
-        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Model real-world TS→MP4 savings &amp; Multi-NIC lane scaling</span>
       </div>
 
-      <div class="calc-grid">
+      <!-- ROW 2: LIVE DRAGGABLE 240-BAR WAVEFORM CUTTER + CUDA SIZE-FIRST SIMULATOR -->
+      <div class="bento-bot">
+        <!-- LIVE WIDGET 3: DRAGGABLE 240-BAR WAVEFORM & AUTO-CHORUS -->
         <div class="card">
-          <h3>1. TS / MKV / MP4 Compression Estimator</h3>
-          <p style="font-size:13px;color:var(--ink-secondary);margin:4px 0 16px;">Compare HyperPull's Size-First dynamic bitrate cap against naive unconstrained VBR.</p>
+          <div class="sim-bar">
+            <div>
+              <span class="pill warn mono">LIVE SIMULATOR 03 · DRAG HANDLES</span>
+              <h3 style="margin-top:6px;">240-Bar Waveform Cutter &amp; Auto-Chorus 30s</h3>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="triggerSimChorus()">⚡ Auto-Chorus 30s</button>
+              <button id="simCutModeBtn" type="button" class="btn btn-ghost btn-sm" onclick="toggleSimCutMode()">Mode: Keep</button>
+            </div>
+          </div>
+          <canvas id="waveSimCanvas" class="live-canvas" width="660" height="120" style="cursor:ew-resize;touch-action:none;" title="Drag the cream IN or amber OUT handles"></canvas>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--ink-secondary);" class="mono">
+            <span id="waveSimReadout">Keep 01:02.0 – 01:32.0 (30.0s ringtone) · Drag cream IN / amber OUT handles</span>
+            <span style="color:var(--ok-ink);font-weight:700;">-c:a copy · 0.14s</span>
+          </div>
+          <div id="waveSimCmd" class="code-box mono" style="margin-top:10px;font-size:11px;"></div>
+        </div>
 
+        <!-- LIVE WIDGET 4: CUDA SIZE-FIRST VS NAIVE VBR ESTIMATOR -->
+        <div class="card">
+          <span class="pill ok mono">LIVE SIMULATOR 04 · CUDA NVENC</span>
+          <h3 style="margin-top:6px;margin-bottom:12px;">Size-First Bitrate Cap vs. Unconstrained VBR</h3>
           <div class="field">
-            <div class="field-hdr"><span>Source File Size</span><span id="calcSizeLbl" class="mono">880 MB</span></div>
+            <div class="field-hdr"><span>Source HLS .TS / .MKV Size</span><span id="calcSizeLbl" class="mono">880 MB</span></div>
             <input id="calcSizeRange" type="range" min="100" max="5000" step="20" value="880" oninput="updateEstimators()" />
           </div>
-
           <div class="field">
             <div class="field-hdr"><span>Converter Profile</span><span id="calcCqLbl" class="mono">CQ 29 · 72% Cap · 96k AAC</span></div>
             <select id="calcModeSel" onchange="updateEstimators()">
-              <option value="size_first" selected>Size First (Default — CQ 29 + Dynamic Maxrate + Bloat Guard)</option>
+              <option value="size_first" selected>Size First (Default — CQ 29 + Dynamic Maxrate)</option>
               <option value="max_compact">Max Compact (CQ 33 + 58% Bitrate Cap)</option>
               <option value="quality_first">Quality First (CQ 20 + Unconstrained VBR + 192k AAC)</option>
               <option value="remux">Lossless Stream Copy Remux (-c copy · TS → MP4)</option>
             </select>
           </div>
-
-          <div class="stat-grid-2" style="margin-top:12px;">
-            <div class="stat-tile">
-              <div class="stat-lbl mono">Estimated Output</div>
-              <div id="calcOutSize" class="stat-val mono" style="color:var(--ok-ink);">510 MB</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-lbl mono">Space Saved / RTX Time</div>
-              <div id="calcSavedTime" class="stat-val mono">-42% · ~48s</div>
-            </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+            <div class="kpi"><div id="calcOutSize" class="kpi-v mono" style="color:var(--ok-ink);">510 MB</div><div class="kpi-k mono">HyperPull Output</div></div>
+            <div class="kpi"><div id="calcSavedTime" class="kpi-v mono">-42% · ~48s</div><div class="kpi-k mono">Saved · RTX Time</div></div>
           </div>
-
-          <div style="margin-top:14px;">
-            <div class="field-hdr"><span>Output vs. Source Footprint</span><span id="calcRatioTxt" class="mono">58% of original</span></div>
+          <div style="margin-top:10px;">
+            <div class="field-hdr"><span>Output Footprint vs. Source</span><span id="calcRatioTxt" class="mono">58% of original</span></div>
             <div class="bar-track"><div id="calcRatioBar" class="bar-fill ok" style="width:58%;"></div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>2. 64-Lane Multi-NIC Speed &amp; ETA Estimator</h3>
-          <p style="font-size:13px;color:var(--ink-secondary);margin:4px 0 16px;">See how HyperPull bonds Ethernet + Wi-Fi + USB 5G tether across parallel work-stealing lanes.</p>
-
-          <div class="field">
-            <div class="field-hdr"><span>Download Size</span><span id="netSizeLbl" class="mono">4.8 GB</span></div>
-            <input id="netSizeRange" type="range" min="1" max="50" step="0.5" value="4.8" oninput="updateEstimators()" />
-          </div>
-
-          <div class="field">
-            <div class="field-hdr"><span>Primary ISP Bandwidth</span><span id="netIsp1Lbl" class="mono">150 Mbps</span></div>
-            <input id="netIsp1Range" type="range" min="20" max="1000" step="10" value="150" oninput="updateEstimators()" />
-          </div>
-
-          <div class="field">
-            <div class="field-hdr"><span>Secondary Bonded Adapter (5G Tether / 2nd NIC)</span><span id="netIsp2Lbl" class="mono">100 Mbps</span></div>
-            <input id="netIsp2Range" type="range" min="0" max="500" step="10" value="100" oninput="updateEstimators()" />
-          </div>
-
-          <div class="stat-grid-2" style="margin-top:12px;">
-            <div class="stat-tile">
-              <div class="stat-lbl mono">Browser (1 Stream)</div>
-              <div id="netBrowserEta" class="stat-val mono" style="color:var(--warn-ink);">~11m 30s</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-lbl mono">HyperPull Bonded (32L)</div>
-              <div id="netHpEta" class="stat-val mono" style="color:var(--ok-ink);">~2m 45s</div>
-            </div>
-          </div>
-
-          <div style="margin-top:14px;">
-            <div class="field-hdr"><span>Effective Throughput Gain</span><span id="netGainTxt" class="mono">4.2× faster · ~29.8 MB/s</span></div>
-            <div class="bar-track"><div id="netGainBar" class="bar-fill" style="width:82%;"></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="builder" style="margin-top:46px;">
+    <!-- ZONE 3: HIGH-DPI STUDIO EXPLORER -->
+    <section id="explorer" class="section">
       <div class="section-head">
         <div>
-          <div class="eyebrow mono">Zero-Friction Developer Tools</div>
-          <h2>Interactive MCP, CLI &amp; Toolchain Command Builder</h2>
+          <div class="eyebrow mono">14 Integrated Workspaces</div>
+          <h2>Visual Studio Explorer</h2>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Click any screenshot to zoom full screen</span>
+      </div>
+
+      <div id="studioTabs" class="tab-bar" role="tablist" aria-label="Studio Selector">
+        <button type="button" class="tab-btn active" data-studio="tour" onclick="selectStudio('tour', this)">5-Studio Tour (GIF)</button>
+        <button type="button" class="tab-btn" data-studio="bento" onclick="selectStudio('bento', this)">Feature Bento</button>
+        <button type="button" class="tab-btn" data-studio="dashboard" onclick="selectStudio('dashboard', this)">64-Lane Dashboard</button>
+        <button type="button" class="tab-btn" data-studio="converter" onclick="selectStudio('converter', this)">CUDA Converter</button>
+        <button type="button" class="tab-btn" data-studio="music" onclick="selectStudio('music', this)">Music Studio AI</button>
+        <button type="button" class="tab-btn" data-studio="social" onclick="selectStudio('social', this)">Social · Debrid · MCP</button>
+        <button type="button" class="tab-btn" data-studio="muxer" onclick="selectStudio('muxer', this)">Multi-Track Muxer</button>
+        <button type="button" class="tab-btn" data-studio="installer" onclick="selectStudio('installer', this)">Portable Installer</button>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="shot-frame" onclick="openLightbox()">
+          <img id="explorerImg" src="screenshots/dashboard-4k.png" alt="HyperPull Studio Preview" />
+        </div>
+        <div class="card">
+          <div id="explorerBadge" class="pill accent mono" style="margin-bottom:10px;">Animated Tour · 5 Flagship Studios</div>
+          <h3 id="explorerTitle">Complete Workflow in 12 Seconds</h3>
+          <p id="explorerDesc" style="margin-top:8px;color:var(--ink-secondary);font-size:13.5px;"></p>
+          <ul id="explorerBullets" class="bullet-list"></ul>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openLightbox()">Full-Screen Zoom</button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">Studio Guide ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE 4: BENCHMARKS & ARCHITECTURE BLUEPRINT -->
+    <section id="benchmarks" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Verified Engineering Proof</div>
+          <h2>Benchmarks &amp; System Architecture Blueprint</h2>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Auto-adapts to your active Dark / Light Paper theme</span>
+      </div>
+      <div class="shot-frame" style="margin-bottom:18px;" onclick="openLightboxUrl(document.getElementById('benchImg').src)">
+        <img id="benchImg" src="screenshots/benchmarks-4k-dark.png" alt="HyperPull Compression and Multi-NIC Throughput Benchmarks" />
+      </div>
+      <div class="shot-frame" onclick="openLightboxUrl(document.getElementById('archImg').src)">
+        <img id="archImg" src="screenshots/architecture-4k-dark.png" alt="HyperPull System Architecture Blueprint" />
+      </div>
+    </section>
+
+    <!-- ZONE 5: INTERACTIVE MCP / CLI / TOOLCHAIN COMMAND BUILDER -->
+    <section id="builder" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Developer Automation</div>
+          <h2>MCP, CLI &amp; 9-Tool Command Builder</h2>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
           <button type="button" class="tab-btn active" data-bmode="mcp" onclick="selectBuilderTab('mcp', this)">MCP 2024-11-05 JSON</button>
           <button type="button" class="tab-btn" data-bmode="cli" onclick="selectBuilderTab('cli', this)">hyperpull-cli Builder</button>
-          <button type="button" class="tab-btn" data-bmode="tools" onclick="selectBuilderTab('tools', this)">9-Tool Installer Script</button>
+          <button type="button" class="tab-btn" data-bmode="tools" onclick="selectBuilderTab('tools', this)">9-Tool Installer</button>
         </div>
       </div>
 
       <div class="card">
         <div id="bPaneMcp">
-          <p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:12px;">
-            Generate a ready-to-paste MCP configuration for VS Code Copilot, Claude Desktop, or local Ollama agents. Enable the opt-in server inside <strong>More Tools → Debrid Vault &amp; MCP Server</strong> first.
-          </p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
             <div class="field" style="margin-bottom:0;">
               <div class="field-hdr"><span>Client Preset</span></div>
@@ -623,7 +744,6 @@
         </div>
 
         <div id="bPaneTools" style="display:none;">
-          <p style="font-size:13.5px;color:var(--ink-secondary);">Check the optional local engines you want to install on Windows, then copy the generated PowerShell command:</p>
           <div class="chk-grid">
             <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install Gyan.FFmpeg" checked onchange="renderBuilderOutput()" /> FFmpeg + FFprobe (NVENC)</label>
             <label class="chk-card"><input type="checkbox" class="tool-chk" value="winget install yt-dlp.yt-dlp" checked onchange="renderBuilderOutput()" /> yt-dlp (1,000+ Sites)</label>
@@ -638,89 +758,112 @@
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
           <span id="builderOutLabel" class="mono" style="font-size:11.5px;color:var(--ink-secondary);font-weight:700;">GENERATED OUTPUT</span>
-          <button type="button" class="btn btn-sm" onclick="copyElText('builderCodeOut')">📋 Copy Snippet</button>
+          <button type="button" class="btn btn-sm" onclick="copyElText('builderCodeOut')">Copy Snippet</button>
         </div>
         <div id="builderCodeOut" class="code-box mono"></div>
       </div>
     </section>
 
-    <section id="docs" style="margin-top:46px;">
+    <!-- ZONE 6: DOCUMENTATION PORTAL -->
+    <section id="docs" class="section">
       <div class="section-head">
         <div>
-          <div class="eyebrow mono">Reference Portal</div>
-          <h2>Documentation for Newcomers &amp; Senior Engineers</h2>
+          <div class="eyebrow mono">Reference Documentation</div>
+          <h2>Guides for Newcomers &amp; Senior Engineers</h2>
         </div>
       </div>
-
       <div class="docs-grid">
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">
-          <h3>📖 How to Use Guide</h3>
-          <p>Zero-UAC install, System Tray controls, MV3 browser companion setup, all 14 studios &amp; shortcuts.</p>
+          <h3>How to Use Guide</h3>
+          <p>Zero-UAC install, System Tray controls, MV3 browser companion setup &amp; all 14 studio shortcuts.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">
-          <h3>🏗 System Architecture</h3>
+          <h3>System Architecture</h3>
           <p>Process topology, 36-module Rust core breakdown, Win32 FFI, SQLite WAL &amp; DPAPI boundaries.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/API_AND_MCP.md" target="_blank" rel="noopener">
-          <h3>🔌 REST API, JSON-RPC &amp; MCP</h3>
-          <p>Complete reference for /api/v1/*, 12 aria2 JSON-RPC methods, and MCP 2024-11-05 tools.</p>
+          <h3>REST API, JSON-RPC &amp; MCP</h3>
+          <p>Complete /api/v1/* endpoints, 12 aria2 JSON-RPC methods &amp; MCP 2024-11-05 tool schemas.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/CLI_REFERENCE.md" target="_blank" rel="noopener">
-          <h3>⌨️ CLI Reference</h3>
-          <p>All 18 hyperpull-cli.exe commands, flags, exit codes, and PowerShell batch recipes.</p>
+          <h3>CLI Reference (hyperpull-cli)</h3>
+          <p>All 18 native CLI subcommands, flags, exit codes, and PowerShell batch automation recipes.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">
-          <h3>📊 Benchmarks &amp; CUDA Notes</h3>
-          <p>Size-First vs Quality-First NVENC math, 3× parallel scale_cuda, and 512 KB coalesced disk I/O.</p>
+          <h3>Benchmarks &amp; CUDA Notes</h3>
+          <p>Size-First vs Quality-First NVENC math, 3× parallel scale_cuda &amp; 512 KB coalesced disk I/O.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/FAQ.md" target="_blank" rel="noopener">
-          <h3>❓ FAQ &amp; Troubleshooting</h3>
+          <h3>FAQ &amp; Troubleshooting</h3>
           <p>SmartScreen verification, disguised BMP-TS streams, Wi-Fi QR firewall, DPAPI &amp; optional tools.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/SECURITY.md" target="_blank" rel="noopener">
-          <h3>🛡 Security Policy</h3>
+          <h3>Security Policy</h3>
           <p>Loopback CSPRNG Bearer auth, SSRF guard, Zip-Slip protection &amp; responsible disclosure.</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
-          <h3>📜 Full Changelog</h3>
-          <p>Complete version history from v12.0.0 through v12.7.1 with verified 154-test milestones.</p>
+          <h3>Full Changelog</h3>
+          <p>Complete release history from v12.0.0 through v12.7.1 with 154 passing automated tests.</p>
         </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div style="max-width:1220px;margin:0 auto;">
+    <div style="max-width:1240px;margin:0 auto;">
       <strong>HyperPull</strong> — Local-First Rust Turbo Download &amp; Media Studio ·
-      <a href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">GitHub Repository</a> ·
-      <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Latest Release</a> ·
-      <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Report a Bug</a>
+      <a href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Releases</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/discussions" target="_blank" rel="noopener">Discussions</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Issues</a>
       <div class="mono" style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">
-        Sanzo Wada Haishoku Sōkan Design System · Zero Telemetry · Zero Admin Rights
+        Sanzo Wada Haishoku Sōkan Design System · Zero Telemetry · Zero Admin Rights · Press Ctrl+K anytime
       </div>
     </div>
   </footer>
 
-  <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="Full-screen HyperPull screenshot" />
+  <!-- LIVE CTRL+K COMMAND PALETTE MODAL -->
+  <div id="cmdModal" class="modal-bg" onclick="if(event.target===this)closeCmdPalette()">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <input id="cmdSearchInput" class="cmd-input" type="text" placeholder="Type a studio, simulator, or action (e.g. waveform, mcp, light, cuda)..." oninput="renderCmdList(this.value)" />
+      <div id="cmdListBox" class="cmd-list"></div>
+    </div>
   </div>
-  <div id="toast" class="toast">Copied to clipboard ✓</div>
+
+  <!-- FULL-SCREEN LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="modal-bg" style="align-items:center;" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Full-screen preview" />
+  </div>
+
+  <div id="toast" class="toast">Copied ✓</div>
 
   <script>
     const STUDIOS = {
       tour: {
-        img: "screenshots/hyperpull-tour.gif",
+        img: "screenshots/dashboard-4k.png",
         badge: "Animated Tour · 5 Flagship Studios",
         title: "Complete Workflow in 12 Seconds",
         desc: "Watch HyperPull cycle through 64-lane Multi-NIC transfers, zero-copy CUDA NVENC shrinking, Music Studio v2 + Wi-Fi QR, Social + Debrid + MCP, and Multi-Track HLS/DASH Muxing.",
         bullets: [
           "All 14 workspaces compiled into one ~10 MB zero-UAC Windows executable.",
           "Switch seamlessly between Deep Indigo Dark Mode and Warm Paper Light Mode.",
-          "Press Ctrl+K anywhere to jump across studios, queues, and bulk actions."
+          "Press Ctrl+K anywhere (including right here on this site!) to jump cleanly."
+        ]
+      },
+      bento: {
+        imgDark: "screenshots/studio-suite-4k.png",
+        imgLight: "screenshots/studio-suite-4k.png",
+        badge: "Architecture Overview · 14 Studios",
+        title: "Everything Unified in One Local-First Workstation",
+        desc: "Replaces legacy paid download managers, fragmented FFmpeg/yt-dlp scripts, standalone audio cutters, and unencrypted credential stores.",
+        bullets: [
+          "64-lane work-stealing HTTP/1.1 & HTTP/2 engine with Win32 Multi-NIC bonding.",
+          "3× parallel zero-copy CUDA NVENC converter with Size-First bitrate capping.",
+          "4-tab Pro Audio AI workstation + DPAPI Debrid Vault + Local MCP 2024-11-05 server."
         ]
       },
       dashboard: {
-        img: "screenshots/dashboard-live.png",
+        img: "screenshots/dashboard-4k.png",
         badge: "Ctrl+1 · Core 64-Lane Engine",
         title: "Live 64-Lane Multi-NIC Dashboard & Segment Inspector",
         desc: "Work-stealing HTTP/1.1 & HTTP/2 range engine with 512 KB coalesced disk writes, live SHA-256 verification, and 64-block visual telemetry.",
@@ -731,7 +874,7 @@
         ]
       },
       converter: {
-        img: "screenshots/media-converter.png",
+        img: "screenshots/studio-suite-4k.png",
         badge: "Ctrl+3 · Zero-Copy CUDA NVENC",
         title: "Size-First / Quality-First Media Converter (3× Parallel)",
         desc: "12 video & 6 audio target formats keeping NVDEC decode, scale_cuda, and hevc_nvenc completely inside GPU VRAM.",
@@ -742,7 +885,7 @@
         ]
       },
       music: {
-        img: "screenshots/music-studio-v2.png",
+        img: "screenshots/studio-suite-4k.png",
         badge: "Ctrl+M · 4-Tab Pro Audio Workstation",
         title: "Music Studio v2, AI Stems, Mastering & Wi-Fi QR",
         desc: "Full local audio workstation covering ringtone cutting, lossless tagging, neural vocal/stem separation, acoustic fingerprinting, and reference mastering.",
@@ -753,7 +896,7 @@
         ]
       },
       social: {
-        img: "screenshots/social-debrid-mcp.png",
+        img: "screenshots/studio-suite-4k.png",
         badge: "Ctrl+G · Social, Debrid & AI Agents",
         title: "Social Gallery Studio + DPAPI Debrid Vault & Local MCP",
         desc: "Capture multi-slide social galleries, unrestrict premium hosters with Windows DPAPI security, and connect local AI agents via MCP 2024-11-05.",
@@ -764,7 +907,7 @@
         ]
       },
       muxer: {
-        img: "screenshots/stream-muxer-chapters.png",
+        img: "screenshots/studio-suite-4k.png",
         badge: "Ctrl+H · Streams, Chapters & Toolchain",
         title: "Multi-Track HLS/DASH Muxer, Chapter Splitter & 9-Tool Health",
         desc: "Select multiple audio languages and soft subtitles from HLS/DASH manifests, split concerts by chapter, and monitor your 9-tool CLI ecosystem.",
@@ -775,7 +918,7 @@
         ]
       },
       installer: {
-        img: "screenshots/portable-installer.png",
+        img: "screenshots/dashboard-4k.png",
         badge: "Zero-UAC · Per-Monitor DPI v2",
         title: "Borderless ~10 MB Portable Installer (--qa-audit Verified)",
         desc: "Installs cleanly into %LOCALAPPDATA%\\HyperPull\\App with zero Administrator prompts, crisp scaling across 100%–200% DPI, and SHA-256 verified releases.",
@@ -787,8 +930,288 @@
       }
     };
 
+    const MCP_RESPONSES = {
+      list: {
+        jsonrpc: "2.0", id: 1,
+        result: {
+          isError: false,
+          content: [{ type: "text", text: JSON.stringify({
+            count: 2,
+            downloads: [
+              { id: "a91f-4c02", filename: "ubuntu-24.04.2-desktop-amd64.iso", status: "Downloading", progress_pct: 68.4, speed_mbps: 34.2, lanes: 32 },
+              { id: "e30b-8a11", filename: "Big_Buck_Bunny_4K_Compact.mp4", status: "Completed", size_mb: 512.4, sha256_verified: true }
+            ]
+          }, null, 2) }]
+        }
+      },
+      probe: {
+        jsonrpc: "2.0", id: 2,
+        result: {
+          isError: false,
+          content: [{ type: "text", text: JSON.stringify({
+            title: "Open Cinema 4K HDR Demo",
+            protocol: "HLS Master (#EXT-X-MEDIA)",
+            formats: [
+              { resolution: "3840x2160", codec: "hevc", bitrate_kbps: 14800 },
+              { resolution: "1920x1080", codec: "avc1", bitrate_kbps: 5800 }
+            ],
+            audio_languages: ["en", "hi", "ja"]
+          }, null, 2) }]
+        }
+      },
+      analytics: {
+        jsonrpc: "2.0", id: 3,
+        result: {
+          isError: false,
+          content: [{ type: "text", text: JSON.stringify({
+            analytics: { today_gb: 14.8, week_gb: 96.4, peak_mbps: 62.7, total_completed: 142 },
+            interfaces: [
+              { ip: "192.168.1.25", label: "NIC #4 · LAN / Wi-Fi" },
+              { ip: "192.168.42.99", label: "NIC #7 · Mobile / USB Tether" }
+            ]
+          }, null, 2) }]
+        }
+      },
+      add: {
+        jsonrpc: "2.0", id: 4,
+        result: {
+          isError: false,
+          content: [{ type: "text", text: JSON.stringify({
+            queued: { id: "f77c-109e", filename: "ffmpeg-7.1-full_build.7z", lanes: 32, sequential: true, tags: ["mcp"], status: "Downloading" }
+          }, null, 2) }]
+        }
+      }
+    };
+
+    let activeStudioKey = "tour";
     let currentBuilderMode = "mcp";
 
+    // --- LIVE WIDGET 1: 64-BLOCK MULTI-NIC SIMULATOR ---
+    const simState = {
+      blocks: new Float32Array(64),
+      nicOwner: new Uint8Array(64),
+      bonded: false,
+      running: true
+    };
+
+    function restartSimTransfer() {
+      for (let i = 0; i < 64; i++) {
+        simState.blocks[i] = i < 14 ? 1.0 : 0.0;
+        simState.nicOwner[i] = i % 2;
+      }
+      simState.running = true;
+    }
+
+    function toggleSimMultiNic() {
+      simState.bonded = !simState.bonded;
+      const btn = document.getElementById("simBondBtn");
+      if (btn) {
+        btn.textContent = simState.bonded ? "✓ Multi-NIC Bonded (2 NICs)" : "+ Bond 5G Tether (2nd NIC)";
+        btn.className = simState.bonded ? "btn btn-ok btn-sm" : "btn btn-sm";
+      }
+      showToast(simState.bonded ? "Bonded NIC #2 (USB 5G Tether) — throughput doubled!" : "Switched back to Single NIC (16 lanes)");
+    }
+
+    function tickAndDrawSegSim() {
+      const canvas = document.getElementById("segSimCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+
+      const activeLanes = simState.bonded ? 12 : 6;
+      let activeIndices = [];
+      let sum = 0;
+      for (let i = 0; i < 64; i++) {
+        if (simState.blocks[i] < 1.0 && activeIndices.length < activeLanes) {
+          activeIndices.push(i);
+          const rate = (simState.bonded ? 0.036 : 0.019) * (0.7 + ((i * 17) % 7) * 0.09);
+          simState.blocks[i] = Math.min(1.0, simState.blocks[i] + rate);
+        }
+        sum += simState.blocks[i];
+      }
+      if (sum >= 63.99) {
+        setTimeout(restartSimTransfer, 1600);
+        simState.running = false;
+      }
+
+      ctx.fillStyle = "#06132B";
+      ctx.fillRect(0, 0, W, H);
+
+      const cols = 16, rows = 4;
+      const padX = 16, padY = 26, gap = 7;
+      const bw = (W - padX * 2 - gap * (cols - 1)) / cols;
+      const bh = (H - padY - 24 - gap * (rows - 1)) / rows;
+
+      ctx.fillStyle = "#8FB0C4";
+      ctx.font = "bold 11px Consolas, monospace";
+      ctx.fillText("64-BLOCK LIVE WORK-STEALING MAP  ·  GREEN = VERIFIED  ·  CYAN = NIC #1  ·  AMBER = NIC #2 (5G TETHER)", padX, 16);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          const v = simState.blocks[i];
+          const x = padX + c * (bw + gap);
+          const y = padY + r * (bh + gap);
+          ctx.fillStyle = "#13294B";
+          ctx.fillRect(x, y, bw, bh);
+          if (v >= 0.999) {
+            ctx.fillStyle = "#437742";
+            ctx.fillRect(x, y, bw, bh);
+          } else if (v > 0) {
+            const isNic2 = simState.bonded && simState.nicOwner[i] === 1;
+            ctx.fillStyle = isNic2 ? "#F99D1B" : "#0093A5";
+            ctx.fillRect(x, y, bw * v, bh);
+          }
+        }
+      }
+
+      const pct = (sum / 64) * 100;
+      const jitter = (Math.sin(Date.now() / 420) * 1.1);
+      const speed = (simState.bonded ? 31.4 : 17.6) + jitter;
+      document.getElementById("simSpeedVal").textContent = speed.toFixed(1) + " MB/s";
+      document.getElementById("simPctVal").textContent = pct.toFixed(1) + "%";
+      document.getElementById("simNicVal").textContent = simState.bonded ? "2 NICs (32L)" : "1 NIC (16L)";
+    }
+
+    // --- LIVE WIDGET 3: DRAGGABLE 240-BAR WAVEFORM & AUTO-CHORUS ---
+    const waveSim = {
+      peaks: [],
+      dur: 228.0,
+      inSec: 62.0,
+      outSec: 92.0,
+      cutMiddle: false,
+      dragging: null
+    };
+    for (let i = 0; i < 120; i++) {
+      const inHook = i >= 32 && i <= 49;
+      const base = inHook
+        ? 64 + Math.round(30 * Math.abs(Math.sin(i * 0.45)))
+        : 22 + Math.round(28 * Math.abs(Math.sin(i * 0.27)) + 10 * Math.abs(Math.cos(i * 0.7)));
+      waveSim.peaks.push(Math.min(98, base));
+    }
+
+    function fmtClock(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const rem = (s - m * 60).toFixed(1).padStart(4, "0");
+      return String(m).padStart(2, "0") + ":" + rem;
+    }
+
+    function drawWaveSim() {
+      const canvas = document.getElementById("waveSimCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#06132B";
+      ctx.fillRect(0, 0, W, H);
+
+      const xIn = (waveSim.inSec / waveSim.dur) * W;
+      const xOut = (waveSim.outSec / waveSim.dur) * W;
+
+      if (waveSim.cutMiddle) {
+        ctx.fillStyle = "rgba(0, 147, 165, 0.14)";
+        ctx.fillRect(0, 0, xIn, H);
+        ctx.fillRect(xOut, 0, W - xOut, H);
+        ctx.fillStyle = "rgba(229, 75, 43, 0.22)";
+        ctx.fillRect(xIn, 0, xOut - xIn, H);
+      } else {
+        ctx.fillStyle = "rgba(0, 147, 165, 0.18)";
+        ctx.fillRect(xIn, 0, xOut - xIn, H);
+      }
+
+      const n = waveSim.peaks.length;
+      const bw = W / n;
+      for (let i = 0; i < n; i++) {
+        const t = ((i + 0.5) / n) * waveSim.dur;
+        const h = Math.max(6, (waveSim.peaks[i] / 100) * (H - 28));
+        const y = (H - h) / 2;
+        const inSel = t >= waveSim.inSec && t <= waveSim.outSec;
+        ctx.fillStyle = waveSim.cutMiddle
+          ? (inSel ? "#E54B2B" : "#0093A5")
+          : (inSel ? "#0093A5" : "#273E59");
+        ctx.fillRect(i * bw + 1, y, Math.max(2, bw - 2), h);
+      }
+
+      const drawHandle = (hx, color, lbl) => {
+        const cx = Math.max(8, Math.min(W - 8, hx));
+        ctx.fillStyle = color;
+        ctx.fillRect(cx - 1.5, 0, 3, H);
+        ctx.fillRect(cx - 11, 0, 22, 16);
+        ctx.fillStyle = "#051230";
+        ctx.font = "bold 9px Consolas, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(lbl, cx, 11);
+      };
+      drawHandle(xIn, "#F8F2C8", "IN");
+      drawHandle(xOut, "#F99D1B", "OUT");
+
+      const len = waveSim.cutMiddle ? (waveSim.inSec + (waveSim.dur - waveSim.outSec)) : (waveSim.outSec - waveSim.inSec);
+      const modeLbl = waveSim.cutMiddle ? "Cut Middle" : "Keep";
+      document.getElementById("waveSimReadout").textContent =
+        `${modeLbl} ${fmtClock(waveSim.inSec)} – ${fmtClock(waveSim.outSec)} (Output ${fmtClock(len)})`;
+      document.getElementById("waveSimCmd").textContent = waveSim.cutMiddle
+        ? `ffmpeg -i track.flac -filter_complex "[0:a]atrim=0:${waveSim.inSec.toFixed(1)}[a1];[0:a]atrim=start=${waveSim.outSec.toFixed(1)}[a2];[a1][a2]acrossfade=d=0.04[aout]" -map "[aout]" out_cut.mp3`
+        : `ffmpeg -ss ${waveSim.inSec.toFixed(1)} -i track.mp3 -t ${(waveSim.outSec - waveSim.inSec).toFixed(1)} -c:a copy -id3v2_version 3 out_lossless.mp3`;
+    }
+
+    function triggerSimChorus() {
+      waveSim.cutMiddle = false;
+      waveSim.inSec = 60.8;
+      waveSim.outSec = 90.8;
+      document.getElementById("simCutModeBtn").textContent = "Mode: Keep";
+      drawWaveSim();
+      showToast("Auto-Chorus detected loudest 30s hook: 01:00.8 – 01:30.8 ✓");
+    }
+
+    function toggleSimCutMode() {
+      waveSim.cutMiddle = !waveSim.cutMiddle;
+      document.getElementById("simCutModeBtn").textContent = waveSim.cutMiddle ? "Mode: Cut Middle" : "Mode: Keep";
+      drawWaveSim();
+    }
+
+    function bindWaveSimEvents() {
+      const c = document.getElementById("waveSimCanvas");
+      if (!c) return;
+      const toTime = (clientX) => {
+        const r = c.getBoundingClientRect();
+        return Math.max(0, Math.min(waveSim.dur, ((clientX - r.left) / Math.max(1, r.width)) * waveSim.dur));
+      };
+      c.addEventListener("pointerdown", (ev) => {
+        const t = toTime(ev.clientX);
+        const dIn = Math.abs(t - waveSim.inSec);
+        const dOut = Math.abs(t - waveSim.outSec);
+        waveSim.dragging = dIn <= dOut ? "in" : "out";
+        c.setPointerCapture(ev.pointerId);
+        if (waveSim.dragging === "in") waveSim.inSec = Math.min(waveSim.outSec - 4, t);
+        else waveSim.outSec = Math.max(waveSim.inSec + 4, t);
+        drawWaveSim();
+      });
+      c.addEventListener("pointermove", (ev) => {
+        if (!waveSim.dragging) return;
+        const t = toTime(ev.clientX);
+        if (waveSim.dragging === "in") waveSim.inSec = Math.max(0, Math.min(waveSim.outSec - 4, t));
+        else waveSim.outSec = Math.min(waveSim.dur, Math.max(waveSim.inSec + 4, t));
+        drawWaveSim();
+      });
+      const stop = (ev) => {
+        if (waveSim.dragging) {
+          waveSim.dragging = null;
+          try { c.releasePointerCapture(ev.pointerId); } catch (_) {}
+        }
+      };
+      c.addEventListener("pointerup", stop);
+      c.addEventListener("pointercancel", stop);
+    }
+
+    // --- LIVE WIDGET 2: MCP SANDBOX ---
+    function runMcpSim(key, btnEl) {
+      document.querySelectorAll("[data-mcp-sim]").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const resp = MCP_RESPONSES[key] || MCP_RESPONSES.list;
+      document.getElementById("mcpSimOut").textContent = JSON.stringify(resp, null, 2);
+    }
+
+    // --- THEME, STUDIO EXPLORER, LIGHTBOX & CTRL+K COMMAND PALETTE ---
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -800,7 +1223,15 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.textContent = theme === "dark" ? "☀ Light Paper" : "☾ Deep Indigo";
+      if (btn) btn.textContent = theme === "dark" ? "Light Paper" : "Deep Indigo";
+      const suf = theme === "light" ? "light" : "dark";
+      const bi = document.getElementById("benchImg");
+      const ai = document.getElementById("archImg");
+      if (bi) bi.src = `screenshots/benchmarks-4k-${suf}.png`;
+      if (ai) ai.src = `screenshots/architecture-4k-${suf}.png`;
+      if (activeStudioKey === "bento") {
+        document.getElementById("explorerImg").src = `screenshots/studio-suite-4k.png`;
+      }
       try { localStorage.setItem("hp_showcase_theme", theme); } catch (_) {}
     }
 
@@ -812,9 +1243,12 @@
     function selectStudio(key, btnEl) {
       const s = STUDIOS[key];
       if (!s) return;
+      activeStudioKey = key;
       document.querySelectorAll("#studioTabs .tab-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      document.getElementById("explorerImg").src = s.img;
+      const curTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      const src = s.imgDark ? (curTheme === "light" ? s.imgLight : s.imgDark) : s.img;
+      document.getElementById("explorerImg").src = src;
       document.getElementById("explorerBadge").textContent = s.badge;
       document.getElementById("explorerTitle").textContent = s.title;
       document.getElementById("explorerDesc").textContent = s.desc;
@@ -828,13 +1262,57 @@
     }
 
     function openLightbox() {
-      const src = document.getElementById("explorerImg").src;
-      document.getElementById("lightboxImg").src = src;
+      openLightboxUrl(document.getElementById("explorerImg").src);
+    }
+
+    function openLightboxUrl(url) {
+      document.getElementById("lightboxImg").src = url;
       document.getElementById("lightboxModal").classList.add("open");
     }
 
     function closeLightbox() {
       document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    const CMD_ITEMS = [
+      { label: "Live Playground: 64-Block Multi-NIC Simulator", tag: "Playground", run: () => { location.hash = "#playground"; toggleSimMultiNic(); } },
+      { label: "Live Playground: Auto-Chorus 30s Waveform Cutter", tag: "Audio AI", run: () => { location.hash = "#playground"; triggerSimChorus(); } },
+      { label: "Live Playground: Local MCP 2024-11-05 Sandbox", tag: "MCP", run: () => { location.hash = "#playground"; runMcpSim("analytics", document.querySelector('[data-mcp-sim="analytics"]')); } },
+      { label: "Toggle Theme (Deep Indigo Dark / Warm Paper Light)", tag: "Theme", run: () => toggleTheme() },
+      { label: "Studio Explorer: CUDA NVENC Converter (Ctrl+3)", tag: "Studio", run: () => { location.hash = "#explorer"; selectStudio("converter", document.querySelector('[data-studio="converter"]')); } },
+      { label: "Studio Explorer: Music Studio v2 & AI Stems (Ctrl+M)", tag: "Studio", run: () => { location.hash = "#explorer"; selectStudio("music", document.querySelector('[data-studio="music"]')); } },
+      { label: "Studio Explorer: Social Gallery, Debrid & MCP (Ctrl+G)", tag: "Studio", run: () => { location.hash = "#explorer"; selectStudio("social", document.querySelector('[data-studio="social"]')); } },
+      { label: "Studio Explorer: Multi-Track Muxer & Chapters (Ctrl+H)", tag: "Studio", run: () => { location.hash = "#explorer"; selectStudio("muxer", document.querySelector('[data-studio="muxer"]')); } },
+      { label: "Jump to Benchmarks & System Architecture Blueprint", tag: "Engineering", run: () => { location.hash = "#benchmarks"; } },
+      { label: "Copy SHA-256 PowerShell Verification Command", tag: "Security", run: () => copyElText("relShaCmd") },
+      { label: "Download Latest HyperPull Portable Setup (.exe)", tag: "Release", run: () => window.open(document.getElementById("heroDownloadBtn").href, "_blank") }
+    ];
+
+    function openCmdPalette() {
+      document.getElementById("cmdModal").classList.add("open");
+      const inp = document.getElementById("cmdSearchInput");
+      inp.value = "";
+      renderCmdList("");
+      setTimeout(() => inp.focus(), 20);
+    }
+
+    function closeCmdPalette() {
+      document.getElementById("cmdModal").classList.remove("open");
+    }
+
+    function renderCmdList(q) {
+      const box = document.getElementById("cmdListBox");
+      const needle = (q || "").trim().toLowerCase();
+      box.textContent = "";
+      const hits = CMD_ITEMS.filter((it) => !needle || it.label.toLowerCase().includes(needle) || it.tag.toLowerCase().includes(needle));
+      for (const it of hits) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cmd-item";
+        b.innerHTML = `<span style="font-weight:600;font-size:13.5px;">${it.label}</span><span class="pill mono">${it.tag}</span>`;
+        b.onclick = () => { closeCmdPalette(); it.run(); };
+        box.appendChild(b);
+      }
     }
 
     function fmtDuration(secs) {
@@ -864,25 +1342,6 @@
       document.getElementById("calcSavedTime").textContent = (savedPct > 0 ? "-" + savedPct + "%" : "0%") + " · " + fmtDuration(estSec);
       document.getElementById("calcRatioTxt").textContent = Math.round(ratio * 100) + "% of original";
       document.getElementById("calcRatioBar").style.width = Math.min(100, Math.round(ratio * 100)) + "%";
-
-      const dlGB = parseFloat(document.getElementById("netSizeRange").value) || 4.8;
-      const isp1 = parseFloat(document.getElementById("netIsp1Range").value) || 150;
-      const isp2 = parseFloat(document.getElementById("netIsp2Range").value) || 0;
-      document.getElementById("netSizeLbl").textContent = dlGB.toFixed(1) + " GB";
-      document.getElementById("netIsp1Lbl").textContent = Math.round(isp1) + " Mbps";
-      document.getElementById("netIsp2Lbl").textContent = isp2 > 0 ? Math.round(isp2) + " Mbps" : "Off (Single NIC)";
-
-      const totalMB = dlGB * 1024;
-      const browserMBps = Math.max(1.5, (isp1 / 8) * 0.34);
-      const hpMBps = Math.max(browserMBps, ((isp1 + isp2) / 8) * 0.92);
-      const brSec = totalMB / browserMBps;
-      const hpSec = totalMB / hpMBps;
-      const gain = hpMBps / browserMBps;
-
-      document.getElementById("netBrowserEta").textContent = fmtDuration(brSec);
-      document.getElementById("netHpEta").textContent = fmtDuration(hpSec);
-      document.getElementById("netGainTxt").textContent = gain.toFixed(1) + "× faster · ~" + hpMBps.toFixed(1) + " MB/s";
-      document.getElementById("netGainBar").style.width = Math.min(100, Math.round((gain / 6) * 100)) + "%";
     }
 
     function selectBuilderTab(mode, btnEl) {
@@ -966,7 +1425,7 @@
           const mb = (setupAsset.size / 1048576).toFixed(1) + " MB";
           document.getElementById("relSizeVal").textContent = mb;
           document.getElementById("heroDownloadBtn").href = setupAsset.browser_download_url;
-          document.getElementById("heroDownloadBtn").textContent = "⬇ Download " + setupAsset.name + " (" + mb + ")";
+          document.getElementById("heroDownloadBtn").textContent = "Download " + setupAsset.name + " (" + mb + ")";
           document.getElementById("relShaCmd").textContent = "Get-FileHash .\\" + setupAsset.name + " -Algorithm SHA256";
         }
       } catch (_) {}
@@ -978,10 +1437,23 @@
       const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
       applyTheme(saved || (prefersLight ? "light" : "dark"));
       selectStudio("tour", document.querySelector('#studioTabs .tab-btn[data-studio="tour"]'));
+      restartSimTransfer();
+      setInterval(tickAndDrawSegSim, 110);
+      bindWaveSimEvents();
+      drawWaveSim();
+      runMcpSim("list", document.querySelector('[data-mcp-sim="list"]'));
       updateEstimators();
       renderBuilderOutput();
       loadLiveReleaseTelemetry();
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openCmdPalette();
+        } else if (e.key === "Escape") {
+          closeCmdPalette();
+          closeLightbox();
+        }
+      });
     })();
   </script>
 </body>
