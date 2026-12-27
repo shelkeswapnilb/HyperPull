@@ -1,5 +1,19 @@
 # Changelog
 
+## [12.8.0] — 2026-12-27
+### Added — Encrypted Private Vault (AES-256-GCM + DPAPI), Multi-NIC Live Telemetry & Failover, and Native Rust E2E QA
+* **Encrypted Private Vault (`crates/hyperpull-core/src/vault_crypto.rs`, `Alt+V`, Loopback-Only API):**
+  * Zero-dependency pure-Rust **FIPS-197 AES-256-GCM (NIST SP 800-38D)** seekable container format (`HPV1`, 256 KiB authenticated chunks) with master key wrapped via Windows **DPAPI (`CryptProtectData`)** and optional constant-time **Vault PIN** protection.
+  * Added **Encrypted Private Vault Studio (`Alt+V`)**, **Save to Vault** toggle in Add URL (`Ctrl+N`), and **Auto-Encrypt Incognito** setting in Settings (`Ctrl+,`), storing opaque `.hpvault` files in `%LOCALAPPDATA%\HyperPull\PrivateVault` and securely wiping plaintext headers/tails before deletion.
+  * Added zero-temp-file in-app playback (`GET /api/v1/vault/stream/{id}`) decrypting requested HTTP Range slices directly in RAM, strictly isolated from LAN Remote, MCP, aria2 RPC, and Activity Log (`423 Locked` when locked, automatic key zeroization on lock).
+* **Multi-NIC Live Telemetry & Automatic Failover (`crates/hyperpull-core/src/net_bond.rs`, `engine.rs`, `ui/index.html`):**
+  * Added lock-free per-adapter byte counters, RAII socket guards (`NicSocketGuard`), 1-second speed delta ticks, 60-second rolling history, and `GET /api/v1/network/telemetry`.
+  * Added automatic failover circuit breaker in `download_range_lane()`: 2 consecutive transport errors or chunk stalls degrade a bonded adapter for 30 seconds and immediately migrate lanes to healthy adapters (or OS default route if all bonded adapters fail).
+  * Added **Multi-NIC Live Throughput Split & Failover Health** multi-series SVG chart and adapter status list inside **Transfer Analytics (`Ctrl+9`)**.
+* **Native Rust E2E QA Runner & Zero-PowerShell Build Hygiene (`crates/hyperpull-cli/src/main.rs`, `Run_Local_QA.cmd`, `Build_Portable_Installer.cmd`):**
+  * Added `hyperpull-cli.exe qa` and pure-ASCII `Run_Local_QA.cmd` verifying `RUSTFLAGS="-D warnings"` (`168` tests), all 11 live loopback API/Privacy/Vault/Multi-NIC/MCP gates, and the 12-case Per-Monitor DPI `--qa-audit`.
+  * Replaced PowerShell archive invocation in `Build_Portable_Installer.cmd` with native Windows `tar.exe` (`bsdtar`) to eliminate AV script-bypass false positives.
+
 ## [12.7.1] — 2026-12-27
 ### Fixed — Privacy Hardening, Split-HLS Audio, Smooth Streaming, Title Capture, QR Share & Runtime Refresh
 * **Privacy-by-Default Studios & 1-Click Privacy Mask (`ui/index.html`, `main.rs`, `audio_studio.rs`, `engine.rs`, `tray/HyperPullTray.cs`):**

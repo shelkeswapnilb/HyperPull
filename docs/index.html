@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperPull v12.7.1 — Interactive Rust Download &amp; Media Studio Showcase</title>
-  <meta name="description" content="Try HyperPull live in your browser: 64-block Multi-NIC transfer simulator, draggable 240-bar waveform cutter, local MCP 2024-11-05 sandbox, CUDA Size-First estimator &amp; 14 studios." />
+  <title>HyperPull v12.8.0 — Interactive Rust Download &amp; Media Studio Showcase</title>
+  <meta name="description" content="Try HyperPull live in your browser: 64-block Multi-NIC transfer simulator, draggable 240-bar waveform cutter, local MCP 2024-11-05 sandbox, CUDA Size-First estimator &amp; 15 studios." />
   <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
   <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, 4-tab AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
   <meta property="og:image" content="https://shelkeswapnilb.github.io/HyperPull/screenshots/social-preview-og.png" />
@@ -73,7 +73,7 @@
     }
     .mono { font-family: ui-monospace, "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; }
     a { color: var(--wada-cerulean-hi); text-decoration: none; }
-    [data-theme="light"] a { color: #006E7E; }
+    [data-theme="light"] a:not(.btn):not(.brand) { color: #006E7E; }
     a:hover { text-decoration: underline; }
 
     /* Sticky Top Navigation */
@@ -173,7 +173,9 @@
     }
     .btn-ghost:hover { border-color: var(--wada-cerulean); }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; }
-    .btn-ok { background: var(--wada-cossack); color: var(--wada-cream); }
+    .btn-ok, a.btn-ok { background: var(--wada-cossack); color: var(--wada-cream); }
+    a.btn { color: var(--accent-ink); }
+    a.btn-ghost { color: var(--ink-primary); }
 
     .pill {
       display: inline-flex;
@@ -458,7 +460,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">↓</span>
         <span>HyperPull</span>
-        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.7.1</span>
+        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.8.0</span>
       </a>
       <button type="button" class="cmd-trigger mono" onclick="openCmdPalette()">
         <span>Search studios &amp; actions...</span>
@@ -485,7 +487,7 @@
         <div class="eyebrow mono">Sanzo Wada Swiss-Grid · Rust + Tokio + Win32 FFI · Windows 10/11 x64</div>
         <h1>The Local-First Turbo Download &amp; Media Studio</h1>
         <p class="lead">
-          64-lane Multi-NIC acceleration, 3× parallel zero-copy CUDA NVENC conversion, 4-tab Pro Audio AI &amp; Stem workstation, Social Gallery capture, DPAPI Debrid Vault, and an opt-in Local MCP server — in a single ~10 MB zero-UAC executable.
+          64-lane Multi-NIC acceleration with automatic failover, pure-Rust AES-256-GCM + DPAPI Encrypted Private Vault, 3× parallel CUDA NVENC conversion, 4-tab Pro Audio AI studio, and an opt-in Local MCP server — in a single 10.8 MB zero-UAC executable.
         </p>
         <div class="cta-row">
           <a id="heroDownloadBtn" class="btn" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Download Portable Setup (.exe)</a>
@@ -495,8 +497,8 @@
         <div class="kpi-strip mono">
           <div class="kpi"><div class="kpi-v">64 Lanes</div><div class="kpi-k">Multi-NIC Bonding</div></div>
           <div class="kpi"><div class="kpi-v">-41.9%</div><div class="kpi-k">CUDA Size-First</div></div>
-          <div class="kpi"><div class="kpi-v">14 Studios</div><div class="kpi-k">Audio AI · MCP</div></div>
-          <div class="kpi"><div class="kpi-v">154 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
+          <div class="kpi"><div class="kpi-v">15 Studios</div><div class="kpi-k">Vault · AI · MCP</div></div>
+          <div class="kpi"><div class="kpi-v">168 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
         </div>
       </div>
 
@@ -504,7 +506,7 @@
         <div>
           <div class="eyebrow mono">Live GitHub Releases Feed</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.7.1</strong>
+            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.0</strong>
             <span class="pill ok mono">Zero-UAC · DPI QA</span>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -518,7 +520,7 @@
             <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 INTEGRITY</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
-          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.7.1.exe -Algorithm SHA256</div>
+          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.8.0.exe -Algorithm SHA256</div>
         </div>
 
         <div style="display:flex;height:9px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Sanzo Wada Haishoku Sokan Palette">
@@ -634,7 +636,7 @@
     <section id="explorer" class="section">
       <div class="section-head">
         <div>
-          <div class="eyebrow mono">14 Integrated Workspaces</div>
+          <div class="eyebrow mono">15 Integrated Workspaces</div>
           <h2>Visual Studio Explorer</h2>
         </div>
         <span class="mono" style="font-size:12px;color:var(--ink-secondary);">Click any screenshot to zoom full screen</span>
@@ -775,7 +777,7 @@
       <div class="docs-grid">
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/HOW_TO_USE.md" target="_blank" rel="noopener">
           <h3>How to Use Guide</h3>
-          <p>Zero-UAC install, System Tray controls, MV3 browser companion setup &amp; all 14 studio shortcuts.</p>
+          <p>Zero-UAC install, System Tray controls, MV3 browser companion setup &amp; all 15 studio shortcuts (incl. Alt+V Private Vault).</p>
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">
           <h3>System Architecture</h3>
@@ -803,7 +805,7 @@
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
           <h3>Full Changelog</h3>
-          <p>Complete release history from v12.0.0 through v12.7.1 with 154 passing automated tests.</p>
+          <p>Complete release history from v12.0.0 through v12.8.0 with 168 passing automated tests &amp; native Rust CLI QA.</p>
         </a>
       </div>
     </section>
@@ -845,7 +847,7 @@
         title: "Complete Workflow in 12 Seconds",
         desc: "Watch HyperPull cycle through 64-lane Multi-NIC transfers, zero-copy CUDA NVENC shrinking, Music Studio v2 + Wi-Fi QR, Social + Debrid + MCP, and Multi-Track HLS/DASH Muxing.",
         bullets: [
-          "All 14 workspaces compiled into one ~10 MB zero-UAC Windows executable.",
+          "All 15 workspaces compiled into one 10.8 MB zero-UAC Windows executable.",
           "Switch seamlessly between Deep Indigo Dark Mode and Warm Paper Light Mode.",
           "Press Ctrl+K anywhere (including right here on this site!) to jump cleanly."
         ]
@@ -853,7 +855,7 @@
       bento: {
         imgDark: "screenshots/studio-suite-4k.png",
         imgLight: "screenshots/studio-suite-4k.png",
-        badge: "Architecture Overview · 14 Studios",
+        badge: "Architecture Overview · 15 Studios",
         title: "Everything Unified in One Local-First Workstation",
         desc: "Replaces legacy paid download managers, fragmented FFmpeg/yt-dlp scripts, standalone audio cutters, and unencrypted credential stores.",
         bullets: [
@@ -920,7 +922,7 @@
       installer: {
         img: "screenshots/dashboard-4k.png",
         badge: "Zero-UAC · Per-Monitor DPI v2",
-        title: "Borderless ~10 MB Portable Installer (--qa-audit Verified)",
+        title: "Borderless 11.3 MB Portable Installer (--qa-audit Verified)",
         desc: "Installs cleanly into %LOCALAPPDATA%\\HyperPull\\App with zero Administrator prompts, crisp scaling across 100%–200% DPI, and SHA-256 verified releases.",
         bullets: [
           "Verified by an automated 12-case DPI & clipping QA gate before every release.",
@@ -1410,7 +1412,7 @@
         const res = await fetch("https://api.github.com/repos/shelkeswapnilb/HyperPull/releases/latest");
         if (!res.ok) return;
         const rel = await res.json();
-        const tag = rel.tag_name || "v12.7.1";
+        const tag = rel.tag_name || "v12.8.0";
         document.getElementById("navVerBadge").textContent = tag;
         document.getElementById("relTagTitle").textContent = "HyperPull " + tag;
         const assets = Array.isArray(rel.assets) ? rel.assets : [];
