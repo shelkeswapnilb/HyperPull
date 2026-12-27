@@ -41,7 +41,7 @@ HyperPull implements the **Model Context Protocol (`2024-11-05`)** over JSON-RPC
 ```
 
 ### Supported MCP Methods
-* `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities.tools`, and `serverInfo` (`hyperpull-mcp` `12.7.0`).
+* `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities.tools`, and `serverInfo` (`hyperpull-mcp` `12.7.1`).
 * `ping` / `notifications/initialized` — Returns `{}`.
 * `tools/list` — Returns schemas for all 5 registered tools.
 * `tools/call` — Executes one of the 5 tools below and wraps the JSON output in a standard MCP text content block.

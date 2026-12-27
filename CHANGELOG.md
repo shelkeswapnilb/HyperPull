@@ -1,9 +1,22 @@
 # Changelog
 
-## [12.7.1] — 2026-12-26
-### Fixed — Settings & Extension Hub Drawer Navigation & Layout Clipping
-* **Settings Drawer & Section Flexbox Fix (`ui/index.html`):** Added `flex-shrink: 0` to `.set-group`, `.settings-content > *`, and `.studio-card` so the 7 Settings category cards no longer compress to zero body height inside `.settings-content` and scroll cleanly at full height.
-* **Live Settings Navigation, Breadcrumb & Scroll-Spy (`ui/index.html`):** Upgraded `switchSettingsSection()` to clear active search filters, scroll `#settingsScrollArea` directly to the selected category with cerulean border feedback, update the breadcrumb trail, lazily load DPAPI vault / host rules / routing / LAN remote data, and stay synchronized via a passive scroll-spy listener.
+## [12.7.1] — 2026-12-27
+### Fixed — Privacy Hardening, Split-HLS Audio, Smooth Streaming, Title Capture, QR Share & Runtime Refresh
+* **Privacy-by-Default Studios & 1-Click Privacy Mask (`ui/index.html`, `main.rs`, `audio_studio.rs`, `engine.rs`, `tray/HyperPullTray.cs`):**
+  * **Media Converter (`Ctrl+3`)**, **Music Studio (`Ctrl+M` Tabs 1 & 3)**, **Chapter Splitter (`Ctrl+H`)**, and **Storage & Cleanup** keep local filenames hidden on open until you click **Browse Files…** (native Win32 `OFN_ALLOWMULTISELECT` multi-file picker via `POST /api/v1/convert/browse`) or **Discover Files**, with 1-click **Hide** controls.
+  * Added **Privacy Mask (`Ctrl+Shift+P` + topbar toggle)** to instantly blur filenames, URLs, paths, studio rows, and Activity Logs across the UI using Wada CTA tokens.
+  * Filtered `incognito: true` jobs out of **LAN Remote**, **LAN SSE**, **Local MCP**, **aria2 JSON-RPC**, **Activity Log** (completions, retries, H2 fallback, failures, renames), and masked them in the floating **Tray Mini-Widget**.
+* **Split-HLS Audio & Converter Audio Integrity (`stream_hls.rs`, `media_convert.rs`, `engine.rs`, Chrome & Firefox extensions):**
+  * Parsed `#EXT-X-MEDIA:TYPE=AUDIO` groups in both `stream_bridge.js` and `stream_hls.rs`, automatically downloading paired audio playlists and muxing video + audio into a playable `.mp4`.
+  * Removed `-fflags +discardcorrupt` in `media_convert.rs`, increased stream probing to `-analyzeduration 100M -probesize 100M`, added `probe_has_audio_stream()` audio integrity verification, and normalized fallback AAC tracks to `48 kHz` stereo.
+* **Smooth Continuous HLS Streaming & Clean Finalization (`stream_hls.rs`, `engine.rs`):**
+  * Replaced whole-segment `resp.bytes().await` buffering with chunk-by-chunk `resp.bytes_stream()`, moved segment writes and final joins onto `tokio::task::spawn_blocking`, expanded `spawn_speed_meter` rolling window to `2.5s`, and moved temporary segment staging into short `%TEMP%\HyperPull_HLS\` paths (eliminating `.hls_parts` clutter in `Downloads\HyperPull\Video`).
+* **Bulletproof Download Title Capture (`engine.rs`, `main.rs`, Chrome & Firefox extensions):**
+  * Fixed `download.bin (1).mp4` double-extensions via `strip_junk_media_extensions()`, hardened `is_generic_url_leaf()`, added `resolveBestTabContext()` (`frameId: 0`) across `onCreated` / popup / iframe captures, and added automatic `Referer` HTML title & URL-slug recovery.
+* **Settings Drawer, Import JSON Fix, QR to Phone, Runtime Refresh & Repo Cleanup (`ui/index.html`, `main.rs`, `tray/HyperPullTray.cs`, `Build_And_Launch.cmd`):**
+  * Fixed `.set-group` flex-shrink clipping in Settings (`Ctrl+,`), fixed **Import JSON** settings restore (`importSettingsBackup`), and upgraded **QR to Phone** with auto-tab-switch, auto-file-picker, unclipped `196×196` SVG scaling, and Wi-Fi IP adapter selector.
+  * Upgraded `HyperPullTray.cs` `RuntimeExtractor` to verify a SHA-256 hash stamp of the embedded `hyperpull-core.exe` (`12.7.1:<sha256>`) so rebuilt binaries always refresh cleanly.
+  * Fixed `check_app_update` GitHub releases URL to `shelkeswapnilb/HyperPull`, and removed 5 obsolete unreferenced scripts/previews and dead UI stubs (`158` automated tests).
 
 ## [12.7.0] — 2026-12-26
 ### Added — Neural Denoise, Reference Mastering, Metered Guard & Unified Toolchain Center
