@@ -21,11 +21,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><img src="https://img.shields.io/badge/Release-v12.8.0-0093A5?style=flat-square&logo=github" alt="Release v12.8.0"></a>
-  <img src="https://img.shields.io/badge/Tests-168%20Passing%20(%E2%80%91D%20warnings)-437742?style=flat-square&logo=rust" alt="168 Tests Passing">
-  <img src="https://img.shields.io/badge/Crypto-AES%E2%80%91256%E2%80%91GCM%20%2B%20DPAPI-00978D?style=flat-square" alt="AES-256-GCM + DPAPI">
-  <img src="https://img.shields.io/badge/AI%20Ready-MCP%20JSON%E2%80%91RPC%202.0-F99D1B?style=flat-square" alt="MCP JSON-RPC 2.0">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-12354E?style=flat-square" alt="MIT License"></a>
+  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><img src="docs/badges/release.svg" alt="Release v12.8.0"></a>
+  <img src="docs/badges/tests.svg" alt="Tests: 168 Passing (-D warnings)">
+  <img src="docs/badges/crypto.svg" alt="Crypto: AES-256-GCM + DPAPI">
+  <img src="docs/badges/mcp.svg" alt="AI Ready: MCP JSON-RPC 2.0">
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT"></a>
 </p>
 
 </div>
