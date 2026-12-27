@@ -25,7 +25,7 @@
   <img src="docs/badges/tests.svg" alt="Tests: 168 Passing (-D warnings)">
   <img src="docs/badges/crypto.svg" alt="Crypto: AES-256-GCM + DPAPI">
   <img src="docs/badges/mcp.svg" alt="AI Ready: MCP JSON-RPC 2.0">
-  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: All Rights Reserved"></a>
 </p>
 
 </div>
@@ -253,7 +253,7 @@ flowchart LR
 | **CUDA NVENC 3× Converter & Pro Audio Studio** | ✅ Built-in | ❌ | ❌ | ❌ | Manual FFmpeg |
 | **Privacy-by-Default (`Ctrl+Shift+P` + Hidden Pickers)** | ✅ Built-in | ❌ | ❌ | ❌ | N/A |
 | **Local AI MCP Server (Claude / Cursor / Copilot)** | ✅ 5 Tools | ❌ | ❌ | ❌ | ❌ |
-| **Price & Telemetry** | **Free · MIT · 0 Telemetry** | Paid | Ad-supported installer | Free | Free |
+| **Price & Telemetry** | **Free for Personal Use · 0 Telemetry** | Paid | Ad-supported installer | Free | Free |
 
 ---
 
@@ -308,5 +308,5 @@ Every public release on `shelkeswapnilb/HyperPull` is automatically built and ga
 ---
 
 <div align="center">
-  Built with Rust, Win32 FFI &amp; Sanzo Wada's archival color system by <a href="https://github.com/shelkeswapnilb"><strong>Swapnil Shelke</strong></a> · Released under the <a href="LICENSE">MIT License</a>.
+  Built with Rust, Win32 FFI &amp; Sanzo Wada's archival color system by <a href="https://github.com/shelkeswapnilb"><strong>Swapnil Shelke</strong></a> · <a href="LICENSE">All Rights Reserved (Free for Personal Use)</a>.
 </div>
