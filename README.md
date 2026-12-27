@@ -8,7 +8,7 @@
 
 <br/>
 
-**A single `10.8 MB` local-first Rust + Win32 desktop suite replacing 7 fragmented tools — 64-lane multi-NIC downloader with automatic failover, AES-256-GCM + DPAPI Encrypted Private Vault, CUDA NVENC 3× converter, pro audio studio, split-HLS/DASH muxer, and local AI MCP server.**
+**A single `11.0 MB` local-first Rust + Win32 desktop suite replacing 7 fragmented tools — 64-lane multi-NIC downloader with automatic failover, AES-256-GCM + DPAPI Encrypted Private Vault, CUDA NVENC 3× converter, pro audio studio, split-HLS/DASH muxer, and local AI MCP server.**
 
 <p>
   <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><strong>Download v12.8.0 (Windows x64)</strong></a> &nbsp;·&nbsp;
@@ -47,7 +47,7 @@ Whether you are evaluating systems engineering depth, product strategy, or learn
 
 | Audience | What Matters Most About HyperPull | Key Proof Points |
 |---|---|---|
-| **Recruiters & Hiring Managers** | End-to-end production systems ownership: **Rust async networking + zero-dependency cryptography + Win32 FFI + C# 5.0 native packaging + MV3 Chrome/Firefox extensions + CI/CD**. | Single `10.8 MB` EXE · `37` Rust core modules · `168` unit/E2E tests (`RUSTFLAGS="-D warnings"`) · Native `hyperpull-cli qa` · `12/12` Per-Monitor DPI QA · CodeQL + `SHA256SUMS.txt`. |
+| **Recruiters & Hiring Managers** | End-to-end production systems ownership: **Rust async networking + zero-dependency cryptography + Win32 FFI + C# 5.0 native packaging + MV3 Chrome/Firefox extensions + CI/CD**. | Single `11.0 MB` EXE · `37` Rust core modules · `168` unit/E2E tests (`RUSTFLAGS="-D warnings"`) · Native `hyperpull-cli qa` · `12/12` Per-Monitor DPI QA · CodeQL + `SHA256SUMS.txt`. |
 | **Product Managers & AI PMs** | **Consolidates 7 separate desktop apps** (IDM + HandBrake + Audacity + Cryptomator + yt-dlp GUI + WinRAR + USB transfer) into one zero-cloud, privacy-first workflow with **native AI Agent control**. | Local **MCP Server** (`5` tools for Claude Desktop / Cursor / Copilot) · **AES-256-GCM Private Vault** (`Alt+V`) with zero-temp-file playback · **Privacy-by-Default** (`Ctrl+Shift+P` blur, hidden pickers) · `15` unified studios. |
 | **Trainees & Junior Engineers** | Real-world showcase of foundational CS, networking, and cryptography concepts written cleanly without heavy framework bloat. | Study [Architecture](#-systems-architecture), the [Plain-English Engineering Glossary](#-plain-english-glossary-for-trainees), and the [30-Second Quick Start](#-30-second-quick-start). |
 | **Veteran / Staff Engineers** | Deterministic memory/I/O performance, defense-in-depth networking, and pure-Rust verified cryptographic primitives. | Work-stealing 64-lane multi-NIC allocator with 2-error failover circuit breaker · `512 KB` write coalescing · Pure-Rust NIST SP 800-38D AES-256-GCM (`256 KiB` seekable chunks) & FIPS-197 AES-128 & ISO 18004 QR · Win32 DPAPI + SSRF IPv4/IPv6 pinning. |
@@ -60,7 +60,7 @@ Whether you are evaluating systems engineering depth, product strategy, or learn
 |---|---|---|
 | **Slow single-stream downloads & fragile multi-NIC drops** | Dynamic 1–64 lane HTTP Range work-stealing + multi-NIC IPv4 bonding (`Ethernet + Wi-Fi + 5G`) + 2-error automatic failover circuit breaker (`net_bond.rs`) + per-adapter live telemetry (`Ctrl+9`). | **Up to 5.4×** throughput on throttled CDNs; zero-byte-loss automatic adapter migration. |
 | **Private media sitting unencrypted in `Downloads`** | Pure-Rust **AES-256-GCM + DPAPI Private Vault (`vault_crypto.rs`, `Alt+V`)** encrypts incognito downloads into `256 KiB` seekable `.hpvault` containers, wipes plaintext, and streams in-app via loopback HTTP Range. | **Zero decrypted temp files on disk**; `423 Locked` boundary; NIST SP 800-38D bit-exact verified. |
-| **Bloated 150–380 MB Electron / Java download managers** | Native Rust (`hyperpull-core`) + C# 5.0 Win32 tray wrapper with SHA-256 self-healing runtime extraction and native `tar.exe` packaging. | **`10.8 MB`** single EXE · **`~14 MB`** idle RAM · **`<180 ms`** cold start · **0 PowerShell bypass flags**. |
+| **Bloated 150–380 MB Electron / Java download managers** | Native Rust (`hyperpull-core`) + C# 5.0 Win32 tray wrapper with SHA-256 self-healing runtime extraction and native `tar.exe` packaging. | **`11.0 MB`** single EXE · **`~14 MB`** idle RAM · **`<180 ms`** cold start · **0 PowerShell bypass flags**. |
 | **Silent split-HLS videos & pulsing `.hls_parts` clutter** | Chrome/Firefox `stream_bridge.js` + Rust `stream_hls.rs` auto-pair `#EXT-X-MEDIA:TYPE=AUDIO`, stream via `bytes_stream()`, stage in `%TEMP%\HyperPull_HLS`, and guard audio with `probe_has_audio_stream()`. | **100% playable video + 48 kHz stereo AAC**; smooth MB/s; zero leftover part folders. |
 | **Fragmented post-download & QA toolchain** | 15 built-in studios + compiled **`hyperpull-cli.exe qa`** native Rust E2E verifier covering auth, privacy, Multi-NIC, Vault, studios, and MCP. | **7 desktop apps replaced** with keyboard-first (`Ctrl+K`) workflows and 1-command local QA. |
 
@@ -143,10 +143,10 @@ Enable **Localhost MCP Server** in **More Tools → Debrid & MCP** (or Settings 
 | MCP Tool | Capability | Privacy Guarantee |
 |---|---|---|
 | `hyperpull_list_downloads` | Lists active, queued, and completed transfers with speeds & ETAs | Automatically excludes `incognito: true` & vaulted jobs |
-| `hyperpull_add_download` | Dispatches HTTP/HLS/DASH/Magnet/YouTube URLs with auto-routing | Enforces SSRF & path-traversal validation |
-| `hyperpull_probe_url` | Probes resolutions, Range support, HTTP/3 `Alt-Svc`, and sizes | Zero disk writes |
-| `hyperpull_control_job` | Pauses, resumes, or retries failed transfers by job ID | Bearer-authenticated loopback only |
-| `hyperpull_system_status` | Reports NVENC GPU, 9-tool health, Battery/Metered guards & free disk | Local telemetry only |
+| `hyperpull_add_download` | Dispatches HTTP/HLS/DASH/Magnet/YouTube URLs with `lanes` (`1..64`) | Enforces SSRF & path-traversal validation |
+| `hyperpull_pause_or_resume` | Pauses or resumes a download job by UUID (`action: pause \| resume`) | Bearer-authenticated loopback only |
+| `hyperpull_get_analytics` | Returns aggregate transfer volume, peak speed & active Win32 IPv4 NICs | Excludes incognito & vaulted rows |
+| `hyperpull_probe_media` | Probes video/audio URLs for resolutions, bitrates & formats without downloading | Zero disk writes |
 
 </details>
 
@@ -188,7 +188,7 @@ flowchart LR
 
   subgraph Store["4. Storage & Runtime"]
     WAL["SQLite WAL + 512 KB<br/>Coalesced Disk I/O"]
-    EXE["10.8 MB HyperPull.exe<br/>(SHA-256 Runtime Stamp)"]
+    EXE["11.0 MB HyperPull.exe<br/>(SHA-256 Runtime Stamp)"]
   end
 
   EXT --> API
@@ -248,7 +248,7 @@ flowchart LR
 |---|:---:|:---:|:---:|:---:|:---:|
 | **64-Lane Multi-NIC + Auto-Failover & Live Chart** | ✅ Native Rust | 32-lane (Single NIC) | ✅ | aria2c | External |
 | **AES-256-GCM + DPAPI Vault (Zero-Temp Stream)** | ✅ Built-in | ❌ | ❌ | ❌ | ❌ |
-| **Zero-Bloat Footprint (`~14 MB` Idle RAM)** | ✅ `10.8 MB` EXE | ✅ | ❌ `~380 MB` JVM | ❌ `~240 MB` RAM | ✅ CLI only |
+| **Zero-Bloat Footprint (`~14 MB` Idle RAM)** | ✅ `11.0 MB` EXE | ✅ | ❌ `~380 MB` JVM | ❌ `~240 MB` RAM | ✅ CLI only |
 | **Split-HLS AES-128 + Audio Integrity Guard** | ✅ Built-in | Partial | Partial | ❌ | ✅ |
 | **CUDA NVENC 3× Converter & Pro Audio Studio** | ✅ Built-in | ❌ | ❌ | ❌ | Manual FFmpeg |
 | **Privacy-by-Default (`Ctrl+Shift+P` + Hidden Pickers)** | ✅ Built-in | ❌ | ❌ | ❌ | N/A |

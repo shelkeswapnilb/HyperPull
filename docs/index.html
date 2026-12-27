@@ -27,7 +27,6 @@
       --border-hairline: #1E3A5C;
       --border-strong: #2B507A;
       --grid-dot: rgba(120, 184, 200, 0.14);
-      --hero-glow: radial-gradient(760px circle at 24% 8%, rgba(0, 147, 165, 0.22), transparent 65%);
       --ink-primary: #F8F2C8;
       --ink-secondary: #9CB8C9;
       --ink-muted: #6C8DA2;
@@ -47,7 +46,6 @@
       --border-hairline: #D4CEBE;
       --border-strong: #B8B09C;
       --grid-dot: rgba(18, 53, 78, 0.10);
-      --hero-glow: radial-gradient(760px circle at 24% 8%, rgba(0, 147, 165, 0.12), transparent 65%);
       --ink-primary: #0F2033;
       --ink-secondary: #3E5566;
       --ink-muted: #667C8B;
@@ -60,12 +58,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background-color: var(--bg-canvas);
-      background-image: var(--hero-glow), radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 100% 680px, 24px 24px;
-      background-repeat: no-repeat, repeat;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-repeat: repeat;
+      overflow-x: clip;
       color: var(--ink-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 15px;
@@ -223,16 +222,19 @@
     /* Hero Stage */
     .hero-stage {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
       gap: 22px;
       align-items: stretch;
     }
     .card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 24px;
+      border-radius: 8px;
+      padding: 22px;
+      min-width: 0;
+      max-width: 100%;
     }
+    .hero-stage > *, .bento-top > *, .bento-bot > *, .explorer-grid > *, .calc-grid > * { min-width: 0; }
     .card.featured { border-color: var(--wada-cerulean); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .kpi-strip {
@@ -253,13 +255,13 @@
     /* Asymmetric Live Bento Playground */
     .bento-top {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 18px;
       margin-bottom: 18px;
     }
     .bento-bot {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 18px;
     }
     .live-canvas {
@@ -283,11 +285,24 @@
       border-radius: 6px;
       padding: 12px 14px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.52;
       color: var(--ink-primary);
+      max-width: 100%;
       overflow-x: auto;
-      white-space: pre;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
+    .asset-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .asset-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 10px; border-radius: 6px;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      font-size: 12px;
+    }
+    .asset-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink-primary); }
+    .asset-sz { flex-shrink: 0; color: var(--ink-secondary); font-size: 11px; }
 
     /* Studio Explorer */
     .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -302,7 +317,7 @@
       cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .explorer-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; align-items: start; }
+    .explorer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
     .shot-frame {
       background: var(--bg-code);
       border: 1.5px solid var(--border-hairline);
@@ -321,7 +336,7 @@
     }
 
     /* Estimators & Builder */
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
     input[type="range"] { width: 100%; accent-color: var(--wada-cerulean); cursor: pointer; }
@@ -448,7 +463,10 @@
     }
 
     @media (max-width: 960px) {
-      .hero-stage, .bento-top, .bento-bot, .explorer-grid, .calc-grid { grid-template-columns: 1fr; }
+      .hero-stage, .bento-top, .bento-bot, .explorer-grid, .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kpi-strip, .sim-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       h1 { font-size: 32px; }
     }
@@ -487,7 +505,7 @@
         <div class="eyebrow mono">Sanzo Wada Swiss-Grid · Rust + Tokio + Win32 FFI · Windows 10/11 x64</div>
         <h1>The Local-First Turbo Download &amp; Media Studio</h1>
         <p class="lead">
-          64-lane Multi-NIC acceleration with automatic failover, pure-Rust AES-256-GCM + DPAPI Encrypted Private Vault, 3× parallel CUDA NVENC conversion, 4-tab Pro Audio AI studio, and an opt-in Local MCP server — in a single 10.8 MB zero-UAC executable.
+          64-lane Multi-NIC acceleration with automatic failover, pure-Rust AES-256-GCM + DPAPI Encrypted Private Vault, 3× parallel CUDA NVENC conversion, 4-tab Pro Audio AI studio, and an opt-in Local MCP server — in a single 11.0 MB zero-UAC executable.
         </p>
         <div class="cta-row">
           <a id="heroDownloadBtn" class="btn" href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Download Portable Setup (.exe)</a>
@@ -505,25 +523,31 @@
       <aside class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;" aria-label="Live Release Telemetry">
         <div>
           <div class="eyebrow mono">Live GitHub Releases Feed</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
             <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.0</strong>
-            <span class="pill ok mono">Zero-UAC · DPI QA</span>
+            <span class="pill ok mono">Zero-UAC · 12/12 DPI QA</span>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="kpi"><div id="relSizeVal" class="kpi-v mono">~10.1 MB</div><div class="kpi-k mono">Installer Size</div></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
+            <div class="kpi"><div id="relSizeVal" class="kpi-v mono">11.3 MB</div><div class="kpi-k mono">Installer Size</div></div>
             <div class="kpi"><div id="relDlCount" class="kpi-v mono">Live API</div><div class="kpi-k mono">Release Downloads</div></div>
           </div>
+          <ul class="asset-list mono" aria-label="Published Release Artifacts">
+            <li class="asset-row"><span class="asset-name">HyperPull_Portable_Setup_v12.8.0.exe</span><span class="asset-sz">11.3 MB</span></li>
+            <li class="asset-row"><span class="asset-name">HyperPull.exe (Standalone Portable)</span><span class="asset-sz">11.0 MB</span></li>
+            <li class="asset-row"><span class="asset-name">Chrome/Edge + Firefox MV3 Extensions</span><span class="asset-sz">63 KB ea</span></li>
+            <li class="asset-row"><span class="asset-name">SHA256SUMS.txt (Release Manifest)</span><span class="asset-sz">383 B</span></li>
+          </ul>
         </div>
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 INTEGRITY</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 (NATIVE CMD · ZERO POWERSHELL)</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
-          <div id="relShaCmd" class="code-box mono">Get-FileHash .\HyperPull_Portable_Setup_v12.8.0.exe -Algorithm SHA256</div>
+          <div id="relShaCmd" class="code-box mono" style="font-size:11.5px;padding:9px 11px;">certutil -hashfile HyperPull_Portable_Setup_v12.8.0.exe SHA256</div>
         </div>
 
-        <div style="display:flex;height:9px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Sanzo Wada Haishoku Sokan Palette">
+        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Sanzo Wada Haishoku Sokan Palette">
           <span style="flex:1.5;background:#051230;"></span><span style="flex:1;background:#12354E;"></span><span style="flex:1;background:#0093A5;"></span><span style="flex:1;background:#437742;"></span><span style="flex:1;background:#F99D1B;"></span><span style="flex:1;background:#E54B2B;"></span><span style="flex:1.5;background:#F8F2C8;"></span>
         </div>
       </aside>
@@ -554,7 +578,7 @@
             </div>
           </div>
           <canvas id="segSimCanvas" class="live-canvas" width="720" height="178"></canvas>
-          <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-top:12px;" class="mono">
+          <div class="sim-kpi-grid mono" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-top:12px;">
             <div class="kpi"><div id="simSpeedVal" class="kpi-v" style="font-size:18px;color:var(--wada-cerulean-hi);">18.4 MB/s</div><div class="kpi-k">Throughput</div></div>
             <div class="kpi"><div id="simPctVal" class="kpi-v" style="font-size:18px;">0.0%</div><div class="kpi-k">4.80 GB ISO</div></div>
             <div class="kpi"><div id="simNicVal" class="kpi-v" style="font-size:18px;">1 NIC (16L)</div><div class="kpi-k">Active Pool</div></div>
@@ -572,12 +596,13 @@
           </div>
           <p style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:10px;">Click any registered MCP tool to inspect the live JSON-RPC 2.0 response returned to VS Code, Claude, or Ollama:</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-            <button type="button" class="tab-btn active" data-mcp-sim="list" onclick="runMcpSim('list', this)">list_downloads</button>
-            <button type="button" class="tab-btn" data-mcp-sim="probe" onclick="runMcpSim('probe', this)">probe_media</button>
-            <button type="button" class="tab-btn" data-mcp-sim="analytics" onclick="runMcpSim('analytics', this)">get_analytics</button>
-            <button type="button" class="tab-btn" data-mcp-sim="add" onclick="runMcpSim('add', this)">add_download</button>
+            <button type="button" class="tab-btn active" data-mcp-sim="list" onclick="runMcpSim('list', this)">hyperpull_list_downloads</button>
+            <button type="button" class="tab-btn" data-mcp-sim="add" onclick="runMcpSim('add', this)">hyperpull_add_download</button>
+            <button type="button" class="tab-btn" data-mcp-sim="pause" onclick="runMcpSim('pause', this)">hyperpull_pause_or_resume</button>
+            <button type="button" class="tab-btn" data-mcp-sim="analytics" onclick="runMcpSim('analytics', this)">hyperpull_get_analytics</button>
+            <button type="button" class="tab-btn" data-mcp-sim="probe" onclick="runMcpSim('probe', this)">hyperpull_probe_media</button>
           </div>
-          <div id="mcpSimOut" class="code-box mono" style="flex:1;min-height:170px;font-size:11.5px;"></div>
+          <div id="mcpSimOut" class="code-box mono" style="flex:1;min-height:190px;max-height:260px;font-size:11.5px;"></div>
         </div>
       </div>
 
@@ -643,14 +668,14 @@
       </div>
 
       <div id="studioTabs" class="tab-bar" role="tablist" aria-label="Studio Selector">
-        <button type="button" class="tab-btn active" data-studio="tour" onclick="selectStudio('tour', this)">5-Studio Tour (GIF)</button>
-        <button type="button" class="tab-btn" data-studio="bento" onclick="selectStudio('bento', this)">Feature Bento</button>
-        <button type="button" class="tab-btn" data-studio="dashboard" onclick="selectStudio('dashboard', this)">64-Lane Dashboard</button>
-        <button type="button" class="tab-btn" data-studio="converter" onclick="selectStudio('converter', this)">CUDA Converter</button>
+        <button type="button" class="tab-btn active" data-studio="dashboard" onclick="selectStudio('dashboard', this)">4K Dashboard &amp; Multi-NIC</button>
+        <button type="button" class="tab-btn" data-studio="bento" onclick="selectStudio('bento', this)">4-Panel Studio Suite</button>
+        <button type="button" class="tab-btn" data-studio="vault" onclick="selectStudio('vault', this)">Encrypted Private Vault</button>
+        <button type="button" class="tab-btn" data-studio="converter" onclick="selectStudio('converter', this)">CUDA NVENC Converter</button>
         <button type="button" class="tab-btn" data-studio="music" onclick="selectStudio('music', this)">Music Studio AI</button>
         <button type="button" class="tab-btn" data-studio="social" onclick="selectStudio('social', this)">Social · Debrid · MCP</button>
         <button type="button" class="tab-btn" data-studio="muxer" onclick="selectStudio('muxer', this)">Multi-Track Muxer</button>
-        <button type="button" class="tab-btn" data-studio="installer" onclick="selectStudio('installer', this)">Portable Installer</button>
+        <button type="button" class="tab-btn" data-studio="installer" onclick="selectStudio('installer', this)">Portable Installer &amp; QA</button>
       </div>
 
       <div class="explorer-grid">
@@ -658,8 +683,8 @@
           <img id="explorerImg" src="screenshots/dashboard-4k.png" alt="HyperPull Studio Preview" />
         </div>
         <div class="card">
-          <div id="explorerBadge" class="pill accent mono" style="margin-bottom:10px;">Animated Tour · 5 Flagship Studios</div>
-          <h3 id="explorerTitle">Complete Workflow in 12 Seconds</h3>
+          <div id="explorerBadge" class="pill accent mono" style="margin-bottom:10px;">Ctrl+1 · Core 64-Lane Multi-NIC Engine</div>
+          <h3 id="explorerTitle">Live 64-Lane Multi-NIC Dashboard &amp; Segment Inspector</h3>
           <p id="explorerDesc" style="margin-top:8px;color:var(--ink-secondary);font-size:13.5px;"></p>
           <ul id="explorerBullets" class="bullet-list"></ul>
           <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -817,7 +842,8 @@
       <a href="https://github.com/shelkeswapnilb/HyperPull" target="_blank" rel="noopener">GitHub</a> ·
       <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest" target="_blank" rel="noopener">Releases</a> ·
       <a href="https://github.com/shelkeswapnilb/HyperPull/discussions" target="_blank" rel="noopener">Discussions</a> ·
-      <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Issues</a> ·
+      <a href="https://github.com/shelkeswapnilb/HyperPull/blob/main/LICENSE" target="_blank" rel="noopener">All Rights Reserved (Free for Personal Use)</a>
       <div class="mono" style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">
         Sanzo Wada Haishoku Sōkan Design System · Zero Telemetry · Zero Admin Rights · Press Ctrl+K anytime
       </div>
@@ -841,15 +867,15 @@
 
   <script>
     const STUDIOS = {
-      tour: {
-        img: "screenshots/dashboard-4k.png",
-        badge: "Animated Tour · 5 Flagship Studios",
-        title: "Complete Workflow in 12 Seconds",
-        desc: "Watch HyperPull cycle through 64-lane Multi-NIC transfers, zero-copy CUDA NVENC shrinking, Music Studio v2 + Wi-Fi QR, Social + Debrid + MCP, and Multi-Track HLS/DASH Muxing.",
+      vault: {
+        img: "screenshots/studio-suite-4k.png",
+        badge: "Alt+V · AES-256-GCM + Windows DPAPI",
+        title: "Encrypted Private Vault & Zero-Temp-File Playback",
+        desc: "Pure-Rust FIPS-197 AES-256-GCM seekable .hpvault containers (256 KiB chunks) with DPAPI-wrapped master keys, optional PIN, and loopback HTTP Range streaming directly from RAM.",
         bullets: [
-          "All 15 workspaces compiled into one 10.8 MB zero-UAC Windows executable.",
-          "Switch seamlessly between Deep Indigo Dark Mode and Warm Paper Light Mode.",
-          "Press Ctrl+K anywhere (including right here on this site!) to jump cleanly."
+          "Save to Vault (Ctrl+N) or Auto-Encrypt Incognito (Ctrl+,) wipes plaintext headers/tails with OS CSPRNG.",
+          "Strictly loopback-only (423 Locked when locked) — never exposed to LAN Remote, MCP, aria2 RPC, or logs.",
+          "1-click Export restores decrypted media to Vault_Exports; Lock immediately zeroizes the RAM session key."
         ]
       },
       bento: {
@@ -934,58 +960,57 @@
 
     const MCP_RESPONSES = {
       list: {
-        jsonrpc: "2.0", id: 1,
-        result: {
-          isError: false,
-          content: [{ type: "text", text: JSON.stringify({
-            count: 2,
-            downloads: [
-              { id: "a91f-4c02", filename: "ubuntu-24.04.2-desktop-amd64.iso", status: "Downloading", progress_pct: 68.4, speed_mbps: 34.2, lanes: 32 },
-              { id: "e30b-8a11", filename: "Big_Buck_Bunny_4K_Compact.mp4", status: "Completed", size_mb: 512.4, sha256_verified: true }
-            ]
-          }, null, 2) }]
-        }
-      },
-      probe: {
-        jsonrpc: "2.0", id: 2,
-        result: {
-          isError: false,
-          content: [{ type: "text", text: JSON.stringify({
-            title: "Open Cinema 4K HDR Demo",
-            protocol: "HLS Master (#EXT-X-MEDIA)",
-            formats: [
-              { resolution: "3840x2160", codec: "hevc", bitrate_kbps: 14800 },
-              { resolution: "1920x1080", codec: "avc1", bitrate_kbps: 5800 }
-            ],
-            audio_languages: ["en", "hi", "ja"]
-          }, null, 2) }]
-        }
-      },
-      analytics: {
-        jsonrpc: "2.0", id: 3,
-        result: {
-          isError: false,
-          content: [{ type: "text", text: JSON.stringify({
-            analytics: { today_gb: 14.8, week_gb: 96.4, peak_mbps: 62.7, total_completed: 142 },
-            interfaces: [
-              { ip: "192.168.1.25", label: "NIC #4 · LAN / Wi-Fi" },
-              { ip: "192.168.42.99", label: "NIC #7 · Mobile / USB Tether" }
-            ]
-          }, null, 2) }]
+        tool: "hyperpull_list_downloads",
+        envelope: { jsonrpc: "2.0", id: 1, result: { isError: false, privacy: "incognito & vault jobs excluded" } },
+        payload: {
+          count: 2,
+          downloads: [
+            { id: "a91f-4c02", filename: "ubuntu-24.04.2-desktop-amd64.iso", status: "Downloading", progress_pct: 68.4, speed_mbps: 46.6, lanes: 32 },
+            { id: "e30b-8a11", filename: "Big_Buck_Bunny_4K_Compact.mp4", status: "Completed", size_mb: 512.4, sha256_verified: true }
+          ]
         }
       },
       add: {
-        jsonrpc: "2.0", id: 4,
-        result: {
-          isError: false,
-          content: [{ type: "text", text: JSON.stringify({
-            queued: { id: "f77c-109e", filename: "ffmpeg-7.1-full_build.7z", lanes: 32, sequential: true, tags: ["mcp"], status: "Downloading" }
-          }, null, 2) }]
+        tool: "hyperpull_add_download",
+        envelope: { jsonrpc: "2.0", id: 2, result: { isError: false } },
+        payload: {
+          queued: { id: "f77c-109e", filename: "ffmpeg-7.1-full_build.7z", lanes: 32, tags: ["mcp"], status: "Downloading" }
+        }
+      },
+      pause: {
+        tool: "hyperpull_pause_or_resume",
+        envelope: { jsonrpc: "2.0", id: 3, result: { isError: false } },
+        payload: {
+          id: "a91f-4c02", action: "pause", status: "Paused", bytes_checkpointed: 4337916928
+        }
+      },
+      analytics: {
+        tool: "hyperpull_get_analytics",
+        envelope: { jsonrpc: "2.0", id: 4, result: { isError: false } },
+        payload: {
+          analytics: { today_gb: 14.8, week_gb: 96.4, peak_mbps: 72.8, total_completed: 142 },
+          interfaces: [
+            { ip: "192.168.1.42", label: "NIC #4 · LAN / Wi-Fi", healthy: true },
+            { ip: "192.168.42.19", label: "NIC #9 · Mobile / USB Tether", healthy: true }
+          ]
+        }
+      },
+      probe: {
+        tool: "hyperpull_probe_media",
+        envelope: { jsonrpc: "2.0", id: 5, result: { isError: false } },
+        payload: {
+          title: "Open Cinema 4K HDR Demo",
+          protocol: "HLS Master (#EXT-X-MEDIA)",
+          formats: [
+            { resolution: "3840x2160", codec: "hevc", bitrate_kbps: 14800 },
+            { resolution: "1920x1080", codec: "avc1", bitrate_kbps: 5800 }
+          ],
+          audio_languages: ["en", "hi", "ja"]
         }
       }
     };
 
-    let activeStudioKey = "tour";
+    let activeStudioKey = "dashboard";
     let currentBuilderMode = "mcp";
 
     // --- LIVE WIDGET 1: 64-BLOCK MULTI-NIC SIMULATOR ---
@@ -1209,8 +1234,17 @@
     function runMcpSim(key, btnEl) {
       document.querySelectorAll("[data-mcp-sim]").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      const resp = MCP_RESPONSES[key] || MCP_RESPONSES.list;
-      document.getElementById("mcpSimOut").textContent = JSON.stringify(resp, null, 2);
+      const entry = MCP_RESPONSES[key] || MCP_RESPONSES.list;
+      const out = "// POST http://127.0.0.1:49217/mcp  (" + entry.tool + ")\n"
+        + JSON.stringify({
+            jsonrpc: entry.envelope.jsonrpc,
+            id: entry.envelope.id,
+            result: {
+              isError: entry.envelope.result.isError,
+              content: [{ type: "text", decoded_json: entry.payload }]
+            }
+          }, null, 2);
+      document.getElementById("mcpSimOut").textContent = out;
     }
 
     // --- THEME, STUDIO EXPLORER, LIGHTBOX & CTRL+K COMMAND PALETTE ---
@@ -1428,7 +1462,7 @@
           document.getElementById("relSizeVal").textContent = mb;
           document.getElementById("heroDownloadBtn").href = setupAsset.browser_download_url;
           document.getElementById("heroDownloadBtn").textContent = "Download " + setupAsset.name + " (" + mb + ")";
-          document.getElementById("relShaCmd").textContent = "Get-FileHash .\\" + setupAsset.name + " -Algorithm SHA256";
+          document.getElementById("relShaCmd").textContent = "certutil -hashfile " + setupAsset.name + " SHA256";
         }
       } catch (_) {}
     }
@@ -1438,7 +1472,7 @@
       try { saved = localStorage.getItem("hp_showcase_theme"); } catch (_) {}
       const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
       applyTheme(saved || (prefersLight ? "light" : "dark"));
-      selectStudio("tour", document.querySelector('#studioTabs .tab-btn[data-studio="tour"]'));
+      selectStudio("dashboard", document.querySelector('#studioTabs .tab-btn[data-studio="dashboard"]'));
       restartSimTransfer();
       setInterval(tickAndDrawSegSim, 110);
       bindWaveSimEvents();
