@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="24" role="img" aria-label="Crypto: AES-256-GCM + DPAPI">
+  <title>Crypto: AES-256-GCM + DPAPI</title>
+  <rect width="59" height="24" fill="#12354E"/>
+  <rect x="59" width="147" height="24" fill="#00978D"/>
+  <rect width="206" height="24" fill="none" stroke="#2D3F4B" stroke-width="1"/>
+  <g text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="700">
+    <text x="29.5" y="16" fill="#F8F2C8">Crypto</text>
+    <text x="132.5" y="16" fill="#F8F2C8">AES-256-GCM + DPAPI</text>
+  </g>
+</svg>

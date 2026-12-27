@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="199" height="24" role="img" aria-label="AI Ready: MCP JSON-RPC 2.0">
+  <title>AI Ready: MCP JSON-RPC 2.0</title>
+  <rect width="73" height="24" fill="#12354E"/>
+  <rect x="73" width="126" height="24" fill="#F99D1B"/>
+  <rect width="199" height="24" fill="none" stroke="#2D3F4B" stroke-width="1"/>
+  <g text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="700">
+    <text x="36.5" y="16" fill="#F8F2C8">AI Ready</text>
+    <text x="136.0" y="16" fill="#051230">MCP JSON-RPC 2.0</text>
+  </g>
+</svg>
