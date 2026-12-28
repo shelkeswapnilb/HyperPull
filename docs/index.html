@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperPull v12.8.1 — Interactive Rust Download &amp; Media Studio Showcase</title>
+  <title>HyperPull v12.8.2 — Interactive Rust Download &amp; Media Studio Showcase</title>
   <meta name="description" content="Try HyperPull live in your browser: 64-block Multi-NIC transfer simulator, draggable 240-bar waveform cutter, local MCP 2024-11-05 sandbox, CUDA Size-First estimator &amp; 15 studios." />
   <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
   <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, 4-tab AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
@@ -478,7 +478,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">↓</span>
         <span>HyperPull</span>
-        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.8.1</span>
+        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.8.2</span>
       </a>
       <button type="button" class="cmd-trigger mono" onclick="openCmdPalette()">
         <span>Search studios &amp; actions...</span>
@@ -516,7 +516,7 @@
           <div class="kpi"><div class="kpi-v">64 Lanes</div><div class="kpi-k">Multi-NIC Bonding</div></div>
           <div class="kpi"><div class="kpi-v">-41.9%</div><div class="kpi-k">CUDA Size-First</div></div>
           <div class="kpi"><div class="kpi-v">15 Studios</div><div class="kpi-k">Vault · AI · MCP</div></div>
-          <div class="kpi"><div class="kpi-v">169 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
+          <div class="kpi"><div class="kpi-v">177 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
         </div>
       </div>
 
@@ -524,7 +524,7 @@
         <div>
           <div class="eyebrow mono">Live GitHub Releases Feed</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.1</strong>
+            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.2</strong>
             <span class="pill ok mono">Zero-UAC · 12/12 DPI QA</span>
           </div>
           <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
@@ -532,7 +532,7 @@
             <div class="kpi"><div id="relDlCount" class="kpi-v mono">Live API</div><div class="kpi-k mono">Release Downloads</div></div>
           </div>
           <ul class="asset-list mono" aria-label="Published Release Artifacts">
-            <li class="asset-row"><span class="asset-name">HyperPull_Portable_Setup_v12.8.1.exe</span><span class="asset-sz">11.3 MB</span></li>
+            <li class="asset-row"><span class="asset-name">HyperPull_Portable_Setup_v12.8.2.exe</span><span class="asset-sz">11.3 MB</span></li>
             <li class="asset-row"><span class="asset-name">HyperPull.exe (Standalone Portable)</span><span class="asset-sz">11.0 MB</span></li>
             <li class="asset-row"><span class="asset-name">Chrome/Edge + Firefox MV3 Extensions</span><span class="asset-sz">63 KB ea</span></li>
             <li class="asset-row"><span class="asset-name">SHA256SUMS.txt (Release Manifest)</span><span class="asset-sz">383 B</span></li>
@@ -544,7 +544,7 @@
             <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 (NATIVE CMD · ZERO POWERSHELL)</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
-          <div id="relShaCmd" class="code-box mono" style="font-size:11.5px;padding:9px 11px;">certutil -hashfile HyperPull_Portable_Setup_v12.8.1.exe SHA256</div>
+          <div id="relShaCmd" class="code-box mono" style="font-size:11.5px;padding:9px 11px;">certutil -hashfile HyperPull_Portable_Setup_v12.8.2.exe SHA256</div>
         </div>
 
         <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Archival Color Palette">
@@ -830,7 +830,7 @@
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
           <h3>Full Changelog</h3>
-          <p>Complete release history from v12.0.0 through v12.8.1 with 169 passing automated tests &amp; native Rust CLI QA.</p>
+          <p>Complete release history from v12.0.0 through v12.8.2 with 177 passing automated tests &amp; native Rust CLI QA.</p>
         </a>
       </div>
     </section>
@@ -1446,7 +1446,7 @@
         const res = await fetch("https://api.github.com/repos/shelkeswapnilb/HyperPull/releases/latest");
         if (!res.ok) return;
         const rel = await res.json();
-        const tag = rel.tag_name || "v12.8.1";
+        const tag = rel.tag_name || "v12.8.2";
         document.getElementById("navVerBadge").textContent = tag;
         document.getElementById("relTagTitle").textContent = "HyperPull " + tag;
         const assets = Array.isArray(rel.assets) ? rel.assets : [];

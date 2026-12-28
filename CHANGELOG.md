@@ -1,5 +1,26 @@
 # Changelog
 
+## [12.8.2] — 2026-12-29
+### Fixed — Pre-Play Multi-Server Video Capture, KVS Decoder & CORS HLS 403 Recovery
+* **Pre-Play Player Config & Lazy-Video Extraction (`extension/stream_bridge.js`, `extension/frame_scanner.js`, `extension-firefox/`):**
+  * Added a `MAIN`-world pre-play extractor capturing real full-length streams before pressing Play from KVS `window.flashvars` (including `function/0/` hash decoding via `license_code`), JWPlayer, Video.js, `<meta property="og:video*">`, JSON-LD `contentUrl`, and inline player configs.
+  * Added `XMLHttpRequest` `responseType === "blob"` manifest sniffing, `HTMLMediaElement.prototype.src` / `setAttribute("src")` hooks, recursive open Shadow DOM scanning, and `< 220×120` thumbnail hover-video exclusion.
+* **Trailing-Slash KVS URL & Preview Filtering (`extension/background.js`, `extension/content.js`, `extension-firefox/`):**
+  * Fixed `extractExtension()` and `MEDIA_URL_RE` to strip trailing slashes (`/get_file/.../720p.mp4/` → `mp4`).
+  * Classified `< 1.5 MB` finite non-range MP4 clips and preview/thumb URLs as `isPreview`, automatically hiding preview clutter whenever a real video or manifest is detected, and handled `Content-Range: bytes .../*` wildcards and `binary/octet-stream` responses.
+  * Live-refreshed open dropdowns when real streams arrive, auto-triggered deep probing when only previews are present, always surfaced probe errors, and forwarded browser cookies, `Referer`, and `User-Agent` on `PROBE_URL`.
+* **Rust Deep Probe & HTML/KVS Scanner (`crates/hyperpull-core/src/engine.rs`, `extractor.rs`):**
+  * Forwarded browser cookies, `Referer`, and `User-Agent` into `yt-dlp` probes for non-YouTube sites (while preserving the `v12.8.1` YouTube client-matched UA guard).
+  * Upgraded `fast_scan_html_media()` with trailing-slash support, KVS `function/0/` decoding, `og:video` parsing, and preview-only fallthrough so preview clips never short-circuit `yt-dlp` probing (`177` automated Rust tests passing with `RUSTFLAGS="-D warnings"`).
+* **CORS-Gated HLS `403` Fix (`extension/background.js`, `crates/hyperpull-core/src/engine.rs`, `stream_hls.rs`, `extractor.rs`):**
+  * Cached exact browser request headers (`Origin`, `Referer`, `Cookie`, `Sec-Fetch-*`) by URL and tab+host in `onSendHeaders` and merged them into `HLS_PLAYLIST_CAPTURED` instead of discarding `Origin`.
+  * Updated `apply_browser_profile_headers()` to send CORS manifest headers (`Accept: */*`, `Sec-Fetch-Dest: empty`, `Sec-Fetch-Mode: cors`, auto-synthesized `Origin` from `Referer`) and bypass `Range: bytes=0-0` / `Accept-Encoding: identity` probes on `.m3u8`/`.mpd` manifests.
+  * Added origin-only `Referer` retry on HLS `403` in `stream_hls.rs` and automatic `yt-dlp` fallback (with `Origin`, `Referer`, `User-Agent`, and `Cookie`) if native HTTP/2 HLS still receives `403`.
+* **Multi-Server Embed Capture & Active-Frame Switching (`extension/manifest.json`, `background.js`, `content.js`, `stream_bridge.js`, `engine.rs`):**
+  * Enabled `match_about_blank` (Chrome & Firefox) and `match_origin_as_fallback` (Chrome) so nested dynamic/sandboxed server iframes are hooked from `document_start`.
+  * Added active-server frame tracking (`tabActiveServerMap`), server-host row badges, `ACTIVE_EMBED_CHANGED` iframe switching, 1-click **Clear** reset, active-embed `PROBE_URL` fallback, and frame-scoped `hls_media` handling so Server 1 never suppresses Server 2/3.
+  * Added BOM-safe disguised manifest & JSON player-source API (`/getSources`, `sources[]`) extraction, direct HTTP/2 ALPN startup for known HLS/DASH manifests, and `apply_browser_profile_headers_ex()` for extensionless/disguised playlists (`177` automated Rust tests passing with `RUSTFLAGS="-D warnings"`).
+
 ## [12.8.1] — 2026-12-28
 ### Fixed — Automatic YouTube HTTP 403 Recovery, Showcase Hygiene & Latest-Only Release Pruning
 * **YouTube HTTP 403 Automatic Recovery (`crates/hyperpull-core/src/extractor.rs`):**
