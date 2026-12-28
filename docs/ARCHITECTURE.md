@@ -1,4 +1,4 @@
-# HyperPull System Architecture (v12.8.0)
+# HyperPull System Architecture (v12.8.1)
 
 ## 1. High-Level Process & IPC Topology
 
@@ -17,7 +17,7 @@
 | HyperPull.exe (C# 5.0)    | --------------------------------> | - 64-Lane Multi-NIC TCP  |
 | - Embedded single-EXE     |                                   | - CUDA NVENC + Pro Audio |
 | - System Tray + Shortcuts |     Opens Chromium --app UI       | - SQLite WAL + DPAPI     |
-| - 320px Wada Mini-Widget  | --------------------------------> +------------+-------------+
+| - 320px Tray Mini-Widget  | --------------------------------> +------------+-------------+
 +---------------------------+     http://127.0.0.1:49217/                    |
                                                                              | Auto-discovered CLIs
                                                                              v

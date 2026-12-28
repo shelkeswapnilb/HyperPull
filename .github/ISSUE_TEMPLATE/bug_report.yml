@@ -13,7 +13,7 @@ body:
     attributes:
       label: HyperPull Version
       description: Found in the top-left badge or via `hyperpull-cli status`
-      placeholder: "v12.8.0"
+      placeholder: "v12.8.1"
     validations:
       required: true
 

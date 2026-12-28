@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperPull v12.8.0 — Interactive Rust Download &amp; Media Studio Showcase</title>
+  <title>HyperPull v12.8.1 — Interactive Rust Download &amp; Media Studio Showcase</title>
   <meta name="description" content="Try HyperPull live in your browser: 64-block Multi-NIC transfer simulator, draggable 240-bar waveform cutter, local MCP 2024-11-05 sandbox, CUDA Size-First estimator &amp; 15 studios." />
   <meta property="og:title" content="HyperPull — Local-First Rust Turbo Download &amp; Media Studio" />
   <meta property="og:description" content="64-lane Multi-NIC engine, 3x parallel CUDA NVENC converter, 4-tab AI Audio &amp; Stem Studio, Social Gallery, DPAPI Debrid Vault &amp; Local MCP server in one ~10 MB zero-UAC executable." />
   <meta property="og:image" content="https://shelkeswapnilb.github.io/HyperPull/screenshots/social-preview-og.png" />
   <style>
     :root {
-      --wada-indigo: #051230;
-      --wada-tyrian: #12354E;
-      --wada-cerulean: #0093A5;
-      --wada-cerulean-hi: #00C4B4;
-      --wada-cossack: #437742;
-      --wada-amber: #F99D1B;
-      --wada-vermilion: #E54B2B;
-      --wada-cream: #F8F2C8;
+      --hp-indigo: #051230;
+      --hp-tyrian: #12354E;
+      --hp-cerulean: #0093A5;
+      --hp-cerulean-hi: #00C4B4;
+      --hp-cossack: #437742;
+      --hp-amber: #F99D1B;
+      --hp-vermilion: #E54B2B;
+      --hp-cream: #F8F2C8;
 
       --bg-canvas: #051230;
       --bg-surface: #0A1B38;
@@ -71,7 +71,7 @@
       line-height: 1.55;
     }
     .mono { font-family: ui-monospace, "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; }
-    a { color: var(--wada-cerulean-hi); text-decoration: none; }
+    a { color: var(--hp-cerulean-hi); text-decoration: none; }
     [data-theme="light"] a:not(.btn):not(.brand) { color: #006E7E; }
     a:hover { text-decoration: underline; }
 
@@ -106,9 +106,9 @@
       width: 30px;
       height: 30px;
       border-radius: 6px;
-      border: 2px solid var(--wada-cerulean);
-      background: var(--wada-indigo);
-      color: var(--wada-cream);
+      border: 2px solid var(--hp-cerulean);
+      background: var(--hp-indigo);
+      color: var(--hp-cream);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -126,7 +126,7 @@
       font-size: 12.5px;
       cursor: pointer;
     }
-    .cmd-trigger:hover { border-color: var(--wada-cerulean); color: var(--ink-primary); }
+    .cmd-trigger:hover { border-color: var(--hp-cerulean); color: var(--ink-primary); }
     .kbd {
       padding: 1px 6px;
       border-radius: 4px;
@@ -170,9 +170,9 @@
       color: var(--ink-primary);
       border-color: var(--border-hairline);
     }
-    .btn-ghost:hover { border-color: var(--wada-cerulean); }
+    .btn-ghost:hover { border-color: var(--hp-cerulean); }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; }
-    .btn-ok, a.btn-ok { background: var(--wada-cossack); color: var(--wada-cream); }
+    .btn-ok, a.btn-ok { background: var(--hp-cossack); color: var(--hp-cream); }
     a.btn { color: var(--accent-ink); }
     a.btn-ghost { color: var(--ink-primary); }
 
@@ -188,9 +188,9 @@
       font-weight: 700;
       color: var(--ink-secondary);
     }
-    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--wada-cossack); }
-    .pill.accent { background: var(--wada-cerulean); color: var(--wada-indigo); border-color: var(--wada-cerulean); }
-    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--wada-amber); }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--hp-cossack); }
+    .pill.accent { background: var(--hp-cerulean); color: var(--hp-indigo); border-color: var(--hp-cerulean); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--hp-amber); }
 
     /* Layout & Typography */
     .wrap { max-width: 1240px; margin: 0 auto; padding: 38px 20px; }
@@ -210,7 +210,7 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--wada-cerulean-hi);
+      color: var(--hp-cerulean-hi);
       margin-bottom: 5px;
     }
     [data-theme="light"] .eyebrow { color: #007585; }
@@ -235,7 +235,7 @@
       max-width: 100%;
     }
     .hero-stage > *, .bento-top > *, .bento-bot > *, .explorer-grid > *, .calc-grid > * { min-width: 0; }
-    .card.featured { border-color: var(--wada-cerulean); }
+    .card.featured { border-color: var(--hp-cerulean); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .kpi-strip {
       display: grid;
@@ -339,7 +339,7 @@
     .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
-    input[type="range"] { width: 100%; accent-color: var(--wada-cerulean); cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: var(--hp-cerulean); cursor: pointer; }
     select, input[type="text"], input[type="number"] {
       background: var(--bg-code);
       color: var(--ink-primary);
@@ -356,8 +356,8 @@
       overflow: hidden;
       margin-top: 6px;
     }
-    .bar-fill { height: 100%; background: var(--wada-cerulean); transition: width 0.2s ease; }
-    .bar-fill.ok { background: var(--wada-cossack); }
+    .bar-fill { height: 100%; background: var(--hp-cerulean); transition: width 0.2s ease; }
+    .bar-fill.ok { background: var(--hp-cossack); }
     .chk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; margin: 12px 0; }
     .chk-card {
       display: flex;
@@ -384,7 +384,7 @@
       color: var(--ink-primary);
       text-decoration: none;
     }
-    .doc-card:hover { border-color: var(--wada-cerulean); background: var(--bg-card-hi); text-decoration: none; }
+    .doc-card:hover { border-color: var(--hp-cerulean); background: var(--bg-card-hi); text-decoration: none; }
     .doc-card p { font-size: 13px; color: var(--ink-secondary); }
 
     /* Command Palette Modal (Ctrl+K) & Lightbox */
@@ -403,7 +403,7 @@
       width: 100%;
       max-width: 600px;
       background: var(--bg-card);
-      border: 1.5px solid var(--wada-cerulean);
+      border: 1.5px solid var(--hp-cerulean);
       border-radius: 10px;
       overflow: hidden;
     }
@@ -434,7 +434,7 @@
       width: 100%;
     }
     .cmd-item:hover { background: var(--bg-surface); border-color: var(--border-hairline); }
-    .lightbox-img { max-width: 96vw; max-height: 88vh; border: 2px solid var(--wada-cerulean); border-radius: 8px; align-self: center; }
+    .lightbox-img { max-width: 96vw; max-height: 88vh; border: 2px solid var(--hp-cerulean); border-radius: 8px; align-self: center; }
 
     .toast {
       position: fixed;
@@ -443,8 +443,8 @@
       z-index: 120;
       padding: 10px 16px;
       border-radius: 6px;
-      background: var(--wada-cossack);
-      color: var(--wada-cream);
+      background: var(--hp-cossack);
+      color: var(--hp-cream);
       font-weight: 700;
       font-size: 13px;
       border: 1.5px solid var(--border-hairline);
@@ -478,7 +478,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">↓</span>
         <span>HyperPull</span>
-        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.8.0</span>
+        <span id="navVerBadge" class="pill ok mono" style="font-size:11px;padding:2px 7px;">v12.8.1</span>
       </a>
       <button type="button" class="cmd-trigger mono" onclick="openCmdPalette()">
         <span>Search studios &amp; actions...</span>
@@ -502,7 +502,7 @@
     <!-- ZONE 1: HERO STAGE + LIVE GITHUB RELEASE VERIFIER -->
     <section class="hero-stage" aria-label="Hero">
       <div class="card featured">
-        <div class="eyebrow mono">Sanzo Wada Swiss-Grid · Rust + Tokio + Win32 FFI · Windows 10/11 x64</div>
+        <div class="eyebrow mono">Swiss-Grid Archival UI · Rust + Tokio + Win32 FFI · Windows 10/11 x64</div>
         <h1>The Local-First Turbo Download &amp; Media Studio</h1>
         <p class="lead">
           64-lane Multi-NIC acceleration with automatic failover, pure-Rust AES-256-GCM + DPAPI Encrypted Private Vault, 3× parallel CUDA NVENC conversion, 4-tab Pro Audio AI studio, and an opt-in Local MCP server — in a single 11.0 MB zero-UAC executable.
@@ -516,7 +516,7 @@
           <div class="kpi"><div class="kpi-v">64 Lanes</div><div class="kpi-k">Multi-NIC Bonding</div></div>
           <div class="kpi"><div class="kpi-v">-41.9%</div><div class="kpi-k">CUDA Size-First</div></div>
           <div class="kpi"><div class="kpi-v">15 Studios</div><div class="kpi-k">Vault · AI · MCP</div></div>
-          <div class="kpi"><div class="kpi-v">168 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
+          <div class="kpi"><div class="kpi-v">169 Tests</div><div class="kpi-k">0 Warnings · CI</div></div>
         </div>
       </div>
 
@@ -524,7 +524,7 @@
         <div>
           <div class="eyebrow mono">Live GitHub Releases Feed</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.0</strong>
+            <strong id="relTagTitle" style="font-size:20px;">HyperPull v12.8.1</strong>
             <span class="pill ok mono">Zero-UAC · 12/12 DPI QA</span>
           </div>
           <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
@@ -532,7 +532,7 @@
             <div class="kpi"><div id="relDlCount" class="kpi-v mono">Live API</div><div class="kpi-k mono">Release Downloads</div></div>
           </div>
           <ul class="asset-list mono" aria-label="Published Release Artifacts">
-            <li class="asset-row"><span class="asset-name">HyperPull_Portable_Setup_v12.8.0.exe</span><span class="asset-sz">11.3 MB</span></li>
+            <li class="asset-row"><span class="asset-name">HyperPull_Portable_Setup_v12.8.1.exe</span><span class="asset-sz">11.3 MB</span></li>
             <li class="asset-row"><span class="asset-name">HyperPull.exe (Standalone Portable)</span><span class="asset-sz">11.0 MB</span></li>
             <li class="asset-row"><span class="asset-name">Chrome/Edge + Firefox MV3 Extensions</span><span class="asset-sz">63 KB ea</span></li>
             <li class="asset-row"><span class="asset-name">SHA256SUMS.txt (Release Manifest)</span><span class="asset-sz">383 B</span></li>
@@ -544,10 +544,10 @@
             <span class="mono" style="font-size:11px;color:var(--ink-secondary);font-weight:700;">VERIFY SHA-256 (NATIVE CMD · ZERO POWERSHELL)</span>
             <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11px;" onclick="copyElText('relShaCmd')">Copy</button>
           </div>
-          <div id="relShaCmd" class="code-box mono" style="font-size:11.5px;padding:9px 11px;">certutil -hashfile HyperPull_Portable_Setup_v12.8.0.exe SHA256</div>
+          <div id="relShaCmd" class="code-box mono" style="font-size:11.5px;padding:9px 11px;">certutil -hashfile HyperPull_Portable_Setup_v12.8.1.exe SHA256</div>
         </div>
 
-        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Sanzo Wada Haishoku Sokan Palette">
+        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border-hairline);" title="Archival Color Palette">
           <span style="flex:1.5;background:#051230;"></span><span style="flex:1;background:#12354E;"></span><span style="flex:1;background:#0093A5;"></span><span style="flex:1;background:#437742;"></span><span style="flex:1;background:#F99D1B;"></span><span style="flex:1;background:#E54B2B;"></span><span style="flex:1.5;background:#F8F2C8;"></span>
         </div>
       </aside>
@@ -579,7 +579,7 @@
           </div>
           <canvas id="segSimCanvas" class="live-canvas" width="720" height="178"></canvas>
           <div class="sim-kpi-grid mono" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-top:12px;">
-            <div class="kpi"><div id="simSpeedVal" class="kpi-v" style="font-size:18px;color:var(--wada-cerulean-hi);">18.4 MB/s</div><div class="kpi-k">Throughput</div></div>
+            <div class="kpi"><div id="simSpeedVal" class="kpi-v" style="font-size:18px;color:var(--hp-cerulean-hi);">18.4 MB/s</div><div class="kpi-k">Throughput</div></div>
             <div class="kpi"><div id="simPctVal" class="kpi-v" style="font-size:18px;">0.0%</div><div class="kpi-k">4.80 GB ISO</div></div>
             <div class="kpi"><div id="simNicVal" class="kpi-v" style="font-size:18px;">1 NIC (16L)</div><div class="kpi-k">Active Pool</div></div>
             <div class="kpi"><div id="simDiskVal" class="kpi-v" style="font-size:18px;color:var(--ok-ink);">512 KB</div><div class="kpi-k">Coalesced I/O</div></div>
@@ -830,7 +830,7 @@
         </a>
         <a class="doc-card" href="https://github.com/shelkeswapnilb/HyperPull/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
           <h3>Full Changelog</h3>
-          <p>Complete release history from v12.0.0 through v12.8.0 with 168 passing automated tests &amp; native Rust CLI QA.</p>
+          <p>Complete release history from v12.0.0 through v12.8.1 with 169 passing automated tests &amp; native Rust CLI QA.</p>
         </a>
       </div>
     </section>
@@ -845,7 +845,7 @@
       <a href="https://github.com/shelkeswapnilb/HyperPull/issues" target="_blank" rel="noopener">Issues</a> ·
       <a href="https://github.com/shelkeswapnilb/HyperPull/blob/main/LICENSE" target="_blank" rel="noopener">All Rights Reserved (Free for Personal Use)</a>
       <div class="mono" style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">
-        Sanzo Wada Haishoku Sōkan Design System · Zero Telemetry · Zero Admin Rights · Press Ctrl+K anytime
+        Archival Flat Design System · Zero Telemetry · Zero Admin Rights · Press Ctrl+K anytime
       </div>
     </div>
   </footer>
@@ -1446,7 +1446,7 @@
         const res = await fetch("https://api.github.com/repos/shelkeswapnilb/HyperPull/releases/latest");
         if (!res.ok) return;
         const rel = await res.json();
-        const tag = rel.tag_name || "v12.8.0";
+        const tag = rel.tag_name || "v12.8.1";
         document.getElementById("navVerBadge").textContent = tag;
         document.getElementById("relTagTitle").textContent = "HyperPull " + tag;
         const assets = Array.isArray(rel.assets) ? rel.assets : [];

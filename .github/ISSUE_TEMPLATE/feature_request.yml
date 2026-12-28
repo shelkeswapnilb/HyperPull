@@ -14,7 +14,7 @@ body:
         - Social Gallery / Multi-Track Muxer
         - CLI / REST API / Local MCP Server
         - Browser Companion Extension
-        - UI / Sanzo Wada Design System
+        - UI / Design System & Themes
         - Other
     validations:
       required: true
