@@ -1,4 +1,4 @@
-# HyperPull Local REST API, JSON-RPC & MCP Server Reference (`v12.8.1`)
+# HyperPull Local REST API, JSON-RPC & MCP Server Reference (`v12.8.2`)
 
 HyperPull's Rust core (`hyperpull-core.exe`) binds strictly to **`http://127.0.0.1:49217`** — zero external exposure unless you explicitly enable the PIN-protected LAN Remote or ephemeral Wi-Fi QR Audio Share.
 
@@ -41,7 +41,7 @@ HyperPull implements the **Model Context Protocol (`2024-11-05`)** over JSON-RPC
 ```
 
 ### Supported MCP Methods
-* `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities.tools`, and `serverInfo` (`hyperpull-mcp` `12.8.1`).
+* `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities.tools`, and `serverInfo` (`hyperpull-mcp` `12.8.2`).
 * `ping` / `notifications/initialized` — Returns `{}`.
 * `tools/list` — Returns schemas for all 5 registered tools.
 * `tools/call` — Executes one of the 5 tools below and wraps the JSON output in a standard MCP text content block.
