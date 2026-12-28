@@ -1,5 +1,15 @@
 # Changelog
 
+## [12.8.1] — 2026-12-28
+### Fixed — Automatic YouTube HTTP 403 Recovery, Showcase Hygiene & Latest-Only Release Pruning
+* **YouTube HTTP 403 Automatic Recovery (`crates/hyperpull-core/src/extractor.rs`):**
+  * Prevented browser extension `--user-agent` / `--referer` headers from overriding `yt-dlp`'s client-matched YouTube User-Agent on `youtube.com`, `youtu.be`, and `music.youtube.com` URLs (while preserving header forwarding for non-YouTube gated video embeds).
+  * Added automatic single-retry YouTube fallback (`--extractor-args youtube:player_client=android,tv_embedded,web`) whenever `yt-dlp` reports `HTTP 403` / `Forbidden` / `unable to download video data`.
+  * Added `--retries 5 --fragment-retries 5 --retry-sleep 1` for resilient stream fragment downloads and unit test coverage (`169` automated Rust tests passing with `RUSTFLAGS="-D warnings"`).
+* **CI Release Policy & Public Showcase Sync (`.github/workflows/release.yml`, `README.md`, `docs/`):**
+  * Replaced the 2-version public fallback policy with automatic latest-only pruning in `release.yml`, removing superseded public releases/tags after publishing while preserving full Git history in private `HyperPull-Source`.
+  * Fixed `#playground` CSS Grid overflow on GitHub Pages, synced all 5 exact MCP tool names from `debrid_mcp.rs`, aligned `All Rights Reserved (Free for Personal Use)` licensing, and removed palette attribution text while preserving the archival Deep Indigo & Warm Paper color system.
+
 ## [12.8.0] — 2026-12-27
 ### Added — Encrypted Private Vault (AES-256-GCM + DPAPI), Multi-NIC Live Telemetry & Failover, and Native Rust E2E QA
 * **Encrypted Private Vault (`crates/hyperpull-core/src/vault_crypto.rs`, `Alt+V`, Loopback-Only API):**
@@ -18,7 +28,7 @@
 ### Fixed — Privacy Hardening, Split-HLS Audio, Smooth Streaming, Title Capture, QR Share & Runtime Refresh
 * **Privacy-by-Default Studios & 1-Click Privacy Mask (`ui/index.html`, `main.rs`, `audio_studio.rs`, `engine.rs`, `tray/HyperPullTray.cs`):**
   * **Media Converter (`Ctrl+3`)**, **Music Studio (`Ctrl+M` Tabs 1 & 3)**, **Chapter Splitter (`Ctrl+H`)**, and **Storage & Cleanup** keep local filenames hidden on open until you click **Browse Files…** (native Win32 `OFN_ALLOWMULTISELECT` multi-file picker via `POST /api/v1/convert/browse`) or **Discover Files**, with 1-click **Hide** controls.
-  * Added **Privacy Mask (`Ctrl+Shift+P` + topbar toggle)** to instantly blur filenames, URLs, paths, studio rows, and Activity Logs across the UI using Wada CTA tokens.
+  * Added **Privacy Mask (`Ctrl+Shift+P` + topbar toggle)** to instantly blur filenames, URLs, paths, studio rows, and Activity Logs across the UI using high-contrast archival tokens.
   * Filtered `incognito: true` jobs out of **LAN Remote**, **LAN SSE**, **Local MCP**, **aria2 JSON-RPC**, **Activity Log** (completions, retries, H2 fallback, failures, renames), and masked them in the floating **Tray Mini-Widget**.
 * **Split-HLS Audio & Converter Audio Integrity (`stream_hls.rs`, `media_convert.rs`, `engine.rs`, Chrome & Firefox extensions):**
   * Parsed `#EXT-X-MEDIA:TYPE=AUDIO` groups in both `stream_bridge.js` and `stream_hls.rs`, automatically downloading paired audio playlists and muxing video + audio into a playable `.mp4`.
@@ -115,12 +125,12 @@
 ### Fixed & Added
 * **Fixed Audio Export Failure (`libmp3lame` 96 kHz error):** Added codec-aware sample-rate clamping (`clamp_sample_rate_for_format`) in `audio_studio.rs` and auto-synced `#audioSampleRate` in `ui/index.html` (MP3/M4R/M4A/Opus/OGG capped cleanly at `48 kHz`; `96 kHz` enabled for FLAC/WAV), plus `summarize_ffmpeg_error()` and compact scrollable `.toast` bounds.
 * **Choose From Local PC (`Browse…`) or Any Link (`From Link`):** Added a native Windows File Explorer picker (`POST /api/v1/audio/browse` via Win32 `comdlg32::GetOpenFileNameW`) and a direct URL/YouTube/SoundCloud audio fetcher (`POST /api/v1/audio/fetch-url`) straight inside **Music & Ringtone Studio**.
-* **Sanzo Wada Swiss-Grid Layout Polish (`ui/index.html`):** Fixed wrapped `Bass Trim` / `Treble Trim` labels via `.field-hdr`, eliminated right-pane horizontal overflow & clipped `Lyricist` input by enforcing `minmax(0, 1fr)` / `min-width: 0` / `overflow-x: hidden`, grouped the 3 ringtone presets cleanly into a 3-column row, and moved `Set In` / `Set Out` directly into the waveform audition toolbar.
+* **Swiss-Grid Layout Polish (`ui/index.html`):** Fixed wrapped `Bass Trim` / `Treble Trim` labels via `.field-hdr`, eliminated right-pane horizontal overflow & clipped `Lyricist` input by enforcing `minmax(0, 1fr)` / `min-width: 0` / `overflow-x: hidden`, grouped the 3 ringtone presets cleanly into a 3-column row, and moved `Set In` / `Set Out` directly into the waveform audition toolbar.
 
 ## [12.2.0] — 2026-12-25
 ### Added
 * **Music & Ringtone Studio (`crates/hyperpull-core/src/audio_studio.rs`, `main.rs`, `ui/index.html` — `Ctrl+M`):**
-  * **Audio Cutter & Ringtone Maker:** Interactive 120-bar Sanzo Wada waveform player with HTTP `Range`-capable local audition streaming, Start/End trim controls, Fade-In/Fade-Out, and 1-click ringtone presets (`30s Ringtone`, `40s iPhone .m4r`, Android `.ogg`/`.mp3`/`.m4a`/`.opus`, lossless `.flac`/`.wav`).
+  * **Audio Cutter & Ringtone Maker:** Interactive 120-bar archival waveform player with HTTP `Range`-capable local audition streaming, Start/End trim controls, Fade-In/Fade-Out, and 1-click ringtone presets (`30s Ringtone`, `40s iPhone .m4r`, Android `.ogg`/`.mp3`/`.m4a`/`.opus`, lossless `.flac`/`.wav`).
   * **Open-Source FFmpeg DSP Enhancement:** 6 mastering presets (**Studio Master EBU R128**, **Loud Ringtone -11 LUFS**, **Vocal Clarity**, **Deep Bass Punch**, **Restore/Denoise + Declick**, **Original Clean**) plus custom Bass/Treble dB sliders, FFT Denoise, Loudness Normalization, Stereo Widening, and `44.1 / 48 / 96 kHz` output.
   * **Album Poster & Full Song Credits Editor:** Embeds cover art (`-disposition:v:0 attached_pic` for MP3 ID3v2.3, M4A, M4R, FLAC) plus **Title, Singers/Artists, Composer(s), Musicians/Instruments, Lyricist, Album, Year, Genre, Track #, Publisher, Lyrics, and Comment**.
   * **Open-Source Metadata & Poster Scraper:** Queries **MusicBrainz (CC0)** (including `artist-rels` & `work-rels` for composers, musicians, lyricists, and vocalists), **Cover Art Archive**, and **iTunes Public Catalog** (high-res `600×600` poster upgrade) with zero API keys required.
@@ -152,16 +162,16 @@
 ### Fixed
 * **YouTube / Video Title Slash-Truncation Fix (`crates/hyperpull-core/src/security.rs`, `engine.rs`, `extractor.rs`):** Fixed titles containing `/` or `\` (e.g., `"Highlights 2026/27"`) being truncated to `"27.mkv"` by `Path::file_name()` inside `safe_destination_path()`. `sanitize_filename_stem()` now maps `/` and `\` to `-` and is applied across `download_cached_stream_pair`, `download_via_extractor`, and HTML/page-title filename derivation (backed by new unit test `test_video_title_with_slash_preserves_full_filename`).
 * **Missing Primary CTA in Portable Installer (`installer/HyperPullInstaller.cs`):** Fixed `LayoutAllControls()` checking `_btnPrimary.Visible` (which WinForms returns as `false` before `Form.Show()`) by gating footer layout on `!_uninstallDone` and asserting minimum CTA dimensions inside `RunGeometricAudit()`.
-* **Surgical Sanzo Wada Polish (`ui/index.html`, `extension/`, `extension-firefox/`):** Widened navigation rail (`256px`) so `Settings & Extensions [Ctrl+,]` renders unclipped, added custom Sanzo Wada dark scrollbars & checkboxes across the dashboard and extension popovers, enforced `>= 8px` gaps / `20px` outer padding, and eliminated all remaining Tailwind hexes (`#f87171`, `#94a3b8`, `#065f46`, `#7f1d1d`, `#10b981`, `#1e293b`).
+* **Surgical UI Layout Polish (`ui/index.html`, `extension/`, `extension-firefox/`):** Widened navigation rail (`256px`) so `Settings & Extensions [Ctrl+,]` renders unclipped, added custom dark scrollbars & checkboxes across the dashboard and extension popovers, enforced `>= 8px` gaps / `20px` outer padding, and eliminated all remaining Tailwind hexes (`#f87171`, `#94a3b8`, `#065f46`, `#7f1d1d`, `#10b981`, `#1e293b`).
 
 ## [12.0.2] — 2026-12-24
 ### Changed & Fixed
-* **Sanzo Wada Contract Compliance Pass (`ui/index.html`, `ui/design-system.html`, `extension/`, `extension-firefox/`):**
+* **Design System Contract Compliance Pass (`ui/index.html`, `ui/design-system.html`, `extension/`, `extension-firefox/`):**
   * Switched all Cerulean Blue (`#0093A5`) and English Red (`#D96629`) buttons across the desktop dashboard, Design System Catalog, and Chrome/Firefox companion extensions to bold Sulphur Yellow (`#F8F2C8`) ink (zero black/dark text on primary CTAs).
   * Updated dark-mode secondary muted ink to Nile Blue at 75% opacity (`rgba(188, 228, 229, 0.75)`), standardized input wells to `#0A1C3D`, and eliminated pure `#ffffff` (`.qr-box` now uses Warm Paper `#F7F5EE`).
   * Replaced fixed pixel `height` declarations on headers, footers, buttons, keycaps, pills, badges, and inputs with `min-height`, `line-height: 1.45`, generous padding (`8px 16px` buttons), and `white-space: nowrap` to guarantee zero ascender/descender slicing or button clipping at 125%–150% Windows DPI.
 * **DPI-Safe Portable Installer v2 & Automated QA Suite (`installer/HyperPullInstaller.cs`, `installer/installer-preview.html`, `scripts/verify_layout_qa.js`):**
-  * Bundled the completely rebuilt Per-Monitor DPI v2 (`760×560` logical minimum) borderless Sanzo Wada installer featuring dynamic content-measured sizing, live 4-row CLI Dependency Provisioner (`FFmpeg`, `yt-dlp`, `aria2c`), restrained Completion Card, inline Safe Uninstall & Data Retention sheet, built-in `Ctrl+Shift+D` stress harness, `--qa-audit` CLI gate, and DOM/WCAG layout verifier (`scripts/verify_layout_qa.js`).
+  * Bundled the completely rebuilt Per-Monitor DPI v2 (`760×560` logical minimum) borderless archival-flat installer featuring dynamic content-measured sizing, live 4-row CLI Dependency Provisioner (`FFmpeg`, `yt-dlp`, `aria2c`), restrained Completion Card, inline Safe Uninstall & Data Retention sheet, built-in `Ctrl+Shift+D` stress harness, `--qa-audit` CLI gate, and DOM/WCAG layout verifier (`scripts/verify_layout_qa.js`).
 
 ## [12.0.1] — 2026-12-24
 ### Fixed
@@ -178,11 +188,11 @@
 * **Browser Extension Runtime Fixes (`extension/` & `extension-firefox/`):**
   * Fixed undefined `API_BASE` reference (`ENGINE_BASE`) in `background.js` `GET_DESKTOP_STATUS` and `OPEN_DESKTOP_DASHBOARD`.
   * Wired popover **Intercept** checkbox (`hpInterceptEnabled`) directly into `chrome.downloads.onCreated` and enabled `Send Selected → Studio` with asset checkboxes.
-  * Consolidated `HP_SHOW_TOAST` inside the main `isExtAlive()`-guarded listener in `content.js`, completed flat Sanzo Wada Deep Indigo styling for the in-page dropdown menu (removing leftover blur/shadows/purple), added a 1-click **Ignore this domain** button in the floating pill menu, and wired 2-second Cossack Green confirmation toasts on right-click context menu clicks.
+  * Consolidated `HP_SHOW_TOAST` inside the main `isExtAlive()`-guarded listener in `content.js`, completed flat Deep Indigo styling for the in-page dropdown menu (removing leftover blur/shadows/purple), added a 1-click **Ignore this domain** button in the floating pill menu, and wired 2-second Cossack Green confirmation toasts on right-click context menu clicks.
 * **GitHub Privacy & Secret-Scanner Hygiene:** Replaced local drive path placeholders and test fixture strings, strengthened `.gitignore`, and updated `.github/workflows/release.yml` to publish `HyperPull_Portable_Setup_v12.0.1.exe`.
 
 ## [11.6.0] — 2026-12-23
-* Fixed sidebar header clipping via `flex-shrink: 0`, standardized all keycaps (`⌘N`/`⌘K`/`⌘,`), added bespoke `16×16`/`20×20` SVGs, 3-step Quick Setup sheet, searchable 7-category Settings Hub, `360×480` Sanzo Wada extension popover, and `/design-system` Component Catalog.
+* Fixed sidebar header clipping via `flex-shrink: 0`, standardized all keycaps (`⌘N`/`⌘K`/`⌘,`), added bespoke `16×16`/`20×20` SVGs, 3-step Quick Setup sheet, searchable 7-category Settings Hub, `360×480` extension popover, and `/design-system` Component Catalog.
 
 ## [11.5.0] — 2026-12-23
 * Unified 3-zone `StudioShell` across LinkGrabber, H.265/NVENC Converter, Site Grabber, Transfer Analytics, and Storage & Cleanup with resizable `320px` splitters and inline Cross-Studio Pipeline chips.
@@ -191,10 +201,10 @@
 * Refactored Left Navigation Rail into 3 scannable tiers with `More Tools` popover, Deep Indigo `⌘K` fuzzy Command & Studio Launcher, and `HYPERPULL_LAUNCHER_DIR` helper discovery.
 
 ## [11.3.0] — 2026-12-23
-* Added Smart Batch URL/Checksum Modal, Expandable Torrent File-Tree, 7×24 Paintable Bandwidth Matrix, 60fps Windowed Virtualization (2,500+ rows) with GPU `scaleX()` patching, WCAG ARIA grid/roving tabindex, and 320px Sanzo Wada System-Tray Mini-Widget.
+* Added Smart Batch URL/Checksum Modal, Expandable Torrent File-Tree, 7×24 Paintable Bandwidth Matrix, 60fps Windowed Virtualization (2,500+ rows) with GPU `scaleX()` patching, WCAG ARIA grid/roving tabindex, and 320px System-Tray Mini-Widget.
 
 ## [11.2.0] — 2026-12-23
-* Complete Sanzo Wada Swiss-Grid UI overhaul (Light & Dark archival palettes, Top Telemetry Bar with dual-series SVG sparkline, high-density hover-action rows, Slide-Out Inspector Drawer with 64-block segment grid).
+* Complete Swiss-Grid Archival UI overhaul (Light & Dark archival palettes, Top Telemetry Bar with dual-series SVG sparkline, high-density hover-action rows, Slide-Out Inspector Drawer with 64-block segment grid).
 
 ## [11.1.1] — 2026-12-23
 * Hardened security audit (9 fixes across hooks, preview allowlist, DOM XSS, CSP/Origin headers, FTP CRLF, aria2c flags, archive symlinks, converter allowlist, and LAN token TTL), single-EXE packaging (`RuntimeExtractor`), and explicit `[ON]`/`[OFF]` System Tray toggles.

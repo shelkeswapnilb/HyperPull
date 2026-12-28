@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-banner-dark-4k.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/hero-banner-light-4k.png">
-  <img src="docs/screenshots/hero-banner-dark-4k.png" alt="HyperPull v12.8.0 — Local-First Rust Multi-NIC Engine, AES-256-GCM Private Vault, GPU Media Studio & AI MCP Hub" width="100%">
+  <img src="docs/screenshots/hero-banner-dark-4k.png" alt="HyperPull v12.8.1 — Local-First Rust Multi-NIC Engine, AES-256-GCM Private Vault, GPU Media Studio & AI MCP Hub" width="100%">
 </picture>
 
 <br/>
@@ -11,7 +11,7 @@
 **A single `11.0 MB` local-first Rust + Win32 desktop suite replacing 7 fragmented tools — 64-lane multi-NIC downloader with automatic failover, AES-256-GCM + DPAPI Encrypted Private Vault, CUDA NVENC 3× converter, pro audio studio, split-HLS/DASH muxer, and local AI MCP server.**
 
 <p>
-  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><strong>Download v12.8.0 (Windows x64)</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><strong>Download v12.8.1 (Windows x64)</strong></a> &nbsp;·&nbsp;
   <a href="https://shelkeswapnilb.github.io/HyperPull/">Live Interactive Showcase</a> &nbsp;·&nbsp;
   <a href="#-systems-architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#-engineering-benchmarks--footprint">Benchmarks</a> &nbsp;·&nbsp;
@@ -21,8 +21,8 @@
 </p>
 
 <p>
-  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><img src="docs/badges/release.svg" alt="Release v12.8.0"></a>
-  <img src="docs/badges/tests.svg" alt="Tests: 168 Passing (-D warnings)">
+  <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><img src="docs/badges/release.svg" alt="Release v12.8.1"></a>
+  <img src="docs/badges/tests.svg" alt="Tests: 169 Passing (-D warnings)">
   <img src="docs/badges/crypto.svg" alt="Crypto: AES-256-GCM + DPAPI">
   <img src="docs/badges/mcp.svg" alt="AI Ready: MCP JSON-RPC 2.0">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: All Rights Reserved"></a>
@@ -34,9 +34,9 @@
 
 <div align="center">
   <a href="docs/screenshots/dashboard-4k.png">
-    <img src="docs/screenshots/dashboard-4k.png" alt="HyperPull v12.8.0 4K UHD Product Dashboard — 64-Lane Multi-NIC Failover, Encrypted Private Vault & 64-Block Segment Inspector" width="100%">
+    <img src="docs/screenshots/dashboard-4k.png" alt="HyperPull v12.8.1 4K UHD Product Dashboard — 64-Lane Multi-NIC Failover, Encrypted Private Vault & 64-Block Segment Inspector" width="100%">
   </a>
-  <sub><em>HyperPull v12.8.0 (4K UHD) — Live 64-lane multi-NIC transfer queue with automatic failover, AES-256-GCM Private Vault (<code>Alt+V</code>), Privacy Mask (<code>Ctrl+Shift+P</code>), and 64-block segment inspector. Click image to view full 3840×2160 resolution.</em></sub>
+  <sub><em>HyperPull v12.8.1 (4K UHD) — Live 64-lane multi-NIC transfer queue with automatic failover, AES-256-GCM Private Vault (<code>Alt+V</code>), Privacy Mask (<code>Ctrl+Shift+P</code>), and 64-block segment inspector. Click image to view full 3840×2160 resolution.</em></sub>
 </div>
 
 ---
@@ -56,7 +56,7 @@ Whether you are evaluating systems engineering depth, product strategy, or learn
 
 ## 💡 Problem → Solution → Quantified Impact
 
-| Traditional Pain Point | How HyperPull v12.8.0 Solves It | Verified Outcome |
+| Traditional Pain Point | How HyperPull v12.8.1 Solves It | Verified Outcome |
 |---|---|---|
 | **Slow single-stream downloads & fragile multi-NIC drops** | Dynamic 1–64 lane HTTP Range work-stealing + multi-NIC IPv4 bonding (`Ethernet + Wi-Fi + 5G`) + 2-error automatic failover circuit breaker (`net_bond.rs`) + per-adapter live telemetry (`Ctrl+9`). | **Up to 5.4×** throughput on throttled CDNs; zero-byte-loss automatic adapter migration. |
 | **Private media sitting unencrypted in `Downloads`** | Pure-Rust **AES-256-GCM + DPAPI Private Vault (`vault_crypto.rs`, `Alt+V`)** encrypts incognito downloads into `256 KiB` seekable `.hpvault` containers, wipes plaintext, and streams in-app via loopback HTTP Range. | **Zero decrypted temp files on disk**; `423 Locked` boundary; NIST SP 800-38D bit-exact verified. |
@@ -70,7 +70,7 @@ Whether you are evaluating systems engineering depth, product strategy, or learn
 
 <div align="center">
   <a href="docs/screenshots/studio-suite-4k.png">
-    <img src="docs/screenshots/studio-suite-4k.png" alt="HyperPull v12.8.0 4K 4-Panel Studio Suite — Encrypted Private Vault, Multi-NIC Live Telemetry & Failover, Privacy-by-Default NVENC Converter, Local AI MCP & Native Rust QA" width="100%">
+    <img src="docs/screenshots/studio-suite-4k.png" alt="HyperPull v12.8.1 4K 4-Panel Studio Suite — Encrypted Private Vault, Multi-NIC Live Telemetry & Failover, Privacy-by-Default NVENC Converter, Local AI MCP & Native Rust QA" width="100%">
   </a>
   <sub><em>4K UHD Studio Bento — (01) Encrypted Private Vault (AES-256-GCM + DPAPI), (02) Multi-NIC Live Telemetry &amp; Auto-Failover, (03) CUDA NVENC Converter with Hidden-by-Default Privacy Gate, and (04) Local AI MCP Server &amp; Native Rust QA Gate.</em></sub>
 </div>
@@ -108,7 +108,7 @@ Whether you are evaluating systems engineering depth, product strategy, or learn
 
 HyperPull is engineered as a **strictly local-first application** (`127.0.0.1:49217` with per-session cryptographic Bearer authentication):
 
-* **Seekable AES-256-GCM Private Vault (`v12.8.0`, `Alt+V`):** Enable **Save to Vault** (`Ctrl+N`) or **Auto-Encrypt Incognito** (`Ctrl+,`) to write downloads directly into chunked `256 KiB` AES-256-GCM `.hpvault` files under `%LOCALAPPDATA%\HyperPull\PrivateVault`. Master keys are wrapped via Windows **DPAPI (`CryptProtectData`)** with optional constant-time **Vault PIN** protection. Plaintext headers/tails are overwritten with OS CSPRNG bytes before deletion, and in-app playback streams decrypted Range slices straight from RAM (`GET /api/v1/vault/stream/{id}`) with zero decrypted temp files.
+* **Seekable AES-256-GCM Private Vault (`v12.8.1`, `Alt+V`):** Enable **Save to Vault** (`Ctrl+N`) or **Auto-Encrypt Incognito** (`Ctrl+,`) to write downloads directly into chunked `256 KiB` AES-256-GCM `.hpvault` files under `%LOCALAPPDATA%\HyperPull\PrivateVault`. Master keys are wrapped via Windows **DPAPI (`CryptProtectData`)** with optional constant-time **Vault PIN** protection. Plaintext headers/tails are overwritten with OS CSPRNG bytes before deletion, and in-app playback streams decrypted Range slices straight from RAM (`GET /api/v1/vault/stream/{id}`) with zero decrypted temp files.
 * **On-Demand Local File Discovery:** Media Converter (`Ctrl+3`), Music Studio (`Ctrl+M` Tabs 1 & 3), Chapter Splitter (`Ctrl+H`), and Storage & Cleanup keep local filenames **hidden on open** (`Browse Files…` / `Discover Files` / `Hide`).
 * **Instant Privacy Mask (`Ctrl+Shift+P`):** One click (or shortcut) blurs all filenames, URLs, hostnames, paths, studio lists, vault rows, and activity logs across the entire UI without reloading.
 * **Strict Zero-Leak Isolation:** Vault routes are strictly loopback-only (`423 Locked` when locked, never mounted on LAN `:49218`). Incognito & vaulted transfers are excluded from **SQLite WAL**, **Activity Logs**, **LAN Remote & SSE**, **Local MCP**, **aria2 JSON-RPC**, and are masked in the floating **Tray Mini-Widget**.
@@ -158,7 +158,7 @@ Enable **Localhost MCP Server** in **More Tools → Debrid & MCP** (or Settings 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture-4k-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture-4k-light.png">
-    <img src="docs/screenshots/architecture-4k-dark.png" alt="HyperPull v12.8.0 4K Systems Architecture Blueprint" width="100%">
+    <img src="docs/screenshots/architecture-4k-dark.png" alt="HyperPull v12.8.1 4K Systems Architecture Blueprint" width="100%">
   </picture>
   <sub><em>4K Adaptive Systems Architecture Blueprint — Automatically matches your GitHub Light or Dark theme.</em></sub>
 </div>
@@ -170,7 +170,7 @@ Enable **Localhost MCP Server** in **More Tools → Debrid & MCP** (or Settings 
 flowchart LR
   subgraph Ingress["1. Capture & Control"]
     EXT["Chrome/Edge/Firefox MV3<br/>(stream_bridge.js Split-HLS)"]
-    UI["Sanzo Wada Web UI<br/>(15 Studios · Alt+V · Ctrl+Shift+P)"]
+    UI["Embedded Web UI<br/>(15 Studios · Alt+V · Ctrl+Shift+P)"]
     MCP["Local AI MCP / CLI QA / QR<br/>(JSON-RPC 2.0 · hyperpull-cli qa)"]
   end
 
@@ -213,7 +213,7 @@ flowchart LR
 | `tray/HyperPullTray.cs` | C# 5.0 (.NET Framework 4.x) | Single-EXE self-extractor with SHA-256 runtime stamp verification, System Tray, and floating Mini-Widget. |
 | `installer/HyperPullInstaller.cs` | C# 5.0 (WinForms · Per-Monitor DPI v2) | Zero-UAC portable GUI installer audited across a 12-case View × DPI matrix (`175%–263%`). |
 | `extension/` & `extension-firefox/` | JS (Manifest V3) | Live stream sniffer, `#EXT-X-MEDIA:TYPE=AUDIO` pairing, top-frame title capture, and incognito forwarding. |
-| `ui/index.html` & `ui/design-system.html` | HTML5 / CSS / Vanilla JS | Archival Sanzo Wada flat UI (`Deep Indigo` & `Warm Paper`), 15 studios, zero external CDN dependencies. |
+| `ui/index.html` & `ui/design-system.html` | HTML5 / CSS / Vanilla JS | Archival flat UI (`Deep Indigo` & `Warm Paper`), 15 studios, zero external CDN dependencies. |
 
 </details>
 
@@ -237,14 +237,14 @@ flowchart LR
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/benchmarks-4k-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/benchmarks-4k-light.png">
-    <img src="docs/screenshots/benchmarks-4k-dark.png" alt="HyperPull v12.8.0 4K Engineering Benchmarks & Resource Footprint Comparison" width="100%">
+    <img src="docs/screenshots/benchmarks-4k-dark.png" alt="HyperPull v12.8.1 4K Engineering Benchmarks & Resource Footprint Comparison" width="100%">
   </picture>
   <sub><em>4K Adaptive Engineering Footprint Comparison — Rust + Win32 vs Electron, JVM, and standard browser downloads.</em></sub>
 </div>
 
 ### How HyperPull Compares
 
-| Capability | **HyperPull v12.8.0** | IDM (Paid) | JDownloader 2 | Motrix (Electron) | yt-dlp CLI |
+| Capability | **HyperPull v12.8.1** | IDM (Paid) | JDownloader 2 | Motrix (Electron) | yt-dlp CLI |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **64-Lane Multi-NIC + Auto-Failover & Live Chart** | ✅ Native Rust | 32-lane (Single NIC) | ✅ | aria2c | External |
 | **AES-256-GCM + DPAPI Vault (Zero-Temp Stream)** | ✅ Built-in | ❌ | ❌ | ❌ | ❌ |
@@ -260,10 +260,10 @@ flowchart LR
 ## ⚡ 30-Second Quick Start
 
 ### 1. One-Click Install (Windows 10/11 x64 · Zero Admin Rights Required)
-1. Download **`HyperPull_Portable_Setup_v12.8.0.exe`** from the [**Latest Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest) (or standalone **`HyperPull.exe`** for zero-install portable use).
+1. Download **`HyperPull_Portable_Setup_v12.8.1.exe`** from the [**Latest Release**](https://github.com/shelkeswapnilb/HyperPull/releases/latest) (or standalone **`HyperPull.exe`** for zero-install portable use).
 2. *(Optional)* Verify your download against **`SHA256SUMS.txt`**:
    ```bat
-   certutil -hashfile HyperPull_Portable_Setup_v12.8.0.exe SHA256
+   certutil -hashfile HyperPull_Portable_Setup_v12.8.1.exe SHA256
    ```
 3. Run the installer — it unpacks the app, prepares the SHA-256 verified runtime, registers browser Native Messaging, and optionally installs `ffmpeg` / `yt-dlp` / `aria2c` via `winget`.
 4. Load the unpacked browser companion from `%LOCALAPPDATA%\HyperPull\App\extension` in `chrome://extensions` or `edge://extensions` (or `extension-firefox` in Firefox).
@@ -288,7 +288,7 @@ hyperpull-cli.exe qa
 Every public release on `shelkeswapnilb/HyperPull` is automatically built and gated by GitHub Actions:
 * **Zero-Warning Rust Gate:** `RUSTFLAGS="-D warnings" cargo test --workspace` (`168` automated unit & E2E tests covering NIST SP 800-38D AES-256-GCM vectors, `.hpvault` cross-chunk Range decryption, tamper detection, Multi-NIC automatic failover E2E, multi-lane 206 coalescing, HTTP 429 recovery, Split-HLS audio pairing, ISO 18004 QR Reed-Solomon, DPAPI roundtrips, and SSRF/Zip-Slip guards).
 * **Native Compiled QA Gate:** `hyperpull-cli.exe qa` + pure-ASCII `Run_Local_QA.cmd` verify all 11 live loopback endpoints (auth, privacy, Multi-NIC, locked `423` vault boundary, studios, MCP) without invoking PowerShell bypass flags.
-* **12-Case Per-Monitor DPI QA Gate:** `HyperPull_Portable_Setup_v12.8.0.exe --qa-audit` programmatically inspects all 4 installer views across `175%`, `219%`, and `263%` DPI scales with `0` overflows and `0` collisions.
+* **12-Case Per-Monitor DPI QA Gate:** `HyperPull_Portable_Setup_v12.8.1.exe --qa-audit` programmatically inspects all 4 installer views across `175%`, `219%`, and `263%` DPI scales with `0` overflows and `0` collisions.
 * **Cryptographic Release Integrity:** Automated `SHA256SUMS.txt` generation and CodeQL security scanning on every tag.
 
 ---
@@ -303,10 +303,10 @@ Every public release on `shelkeswapnilb/HyperPull` is automatically built and ga
 | [**CLI Reference**](docs/CLI_REFERENCE.md) | Every `hyperpull-cli.exe` command (including `qa`), flag & scripting recipe |
 | [**Benchmarks**](docs/BENCHMARKS.md) | Throughput methodology, memory footprint & NVENC transcode profiles |
 | [**How to Use**](docs/HOW_TO_USE.md) & [**FAQ**](docs/FAQ.md) | Step-by-step setup, keyboard shortcuts (`Alt+V`, `Ctrl+Shift+P`) & troubleshooting |
-| [**Security Policy**](SECURITY.md) & [**Changelog**](CHANGELOG.md) | Threat model, vulnerability reporting & full version history (`v1.0` → `v12.8.0`) |
+| [**Security Policy**](SECURITY.md) & [**Changelog**](CHANGELOG.md) | Threat model, vulnerability reporting & full version history (`v1.0` → `v12.8.1`) |
 
 ---
 
 <div align="center">
-  Built with Rust, Win32 FFI &amp; Sanzo Wada's archival color system by <a href="https://github.com/shelkeswapnilb"><strong>Swapnil Shelke</strong></a> · <a href="LICENSE">All Rights Reserved (Free for Personal Use)</a>.
+  Built with Rust &amp; Win32 FFI by <a href="https://github.com/shelkeswapnilb"><strong>Swapnil Shelke</strong></a> · <a href="LICENSE">All Rights Reserved (Free for Personal Use)</a>.
 </div>
